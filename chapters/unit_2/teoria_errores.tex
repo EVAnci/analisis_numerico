@@ -1,0 +1,159 @@
+\section{Teoría de errores}
+
+Antes de comenzar vamos a definir la notación que vamos a utilizar.
+
+\subsection{Simbología}
+
+\begin{itemize}
+  \item Valores exactos o reales: simbolizados con minúsculas: \(x,y,\pi\).
+  \item Valores aproximados: Simbolizados con mayúsculas: \(X,Y,\Pi\)
+\end{itemize}
+
+Con esto podemos definir los tipos de errores.
+
+\subsection{Tipos de error}
+
+\subsubsection{Error absoluto}
+
+\paragraph{Error absoluto} El error absoluto es el error que tiene el valor aproximado. Digamos, si tenemos un valor aproximado \(X\), entonces el error absoluto es:
+\[
+  \varepsilon = x - X
+\]
+
+\textbf{Ejemplo}: Supongamos que hemos medido con una regla (escalada en cm) un valor \(X=1 \texttt{cm}\). Como la menor escala de la regla es el milímetro, entonces hay un error de lectura de medida. Digamos que conocemos que la medida real del elemento es \(x=1.03\) entonces el error absoluto será de:
+\[
+  \varepsilon = x - X = 1.03 - 1 = 0.03
+\]
+Nótese que el error podría haber sido negativo. Digamos, por ejemplo si la medida real fuese de \(x=0.97\) entonces el error hubiese sido \(\varepsilon=-0.03\).
+
+\paragraph{Cota de error absoluto} Es muy raro que se conozcan los valores reales, y por lo tanto, si tomamos el ejemplo anterior y suponemos que no conocemos el valor de \(x\), por la mínima escala de la regla, podríamos decir que el valor real está entre \(0.95 \texttt{cm}\) y \(1.05 \texttt{cm}\). Digamos, es un intervalo donde seguro se encontrará el valor real. A esto se lo llama \emph{cota de error absoluto}. No es más que la distancia ``radial'' de los puntos extremos el valor real puede tomar con centro en el valor aproximado. Normalmente se simboliza como \(\Delta\).
+
+Matemáticamente es:
+\[
+\Delta \geq \left\lvert x - X\right\rvert = \left\lvert \varepsilon \right\rvert \quad \rightarrow \quad x = X \pm \Delta 
+\]
+¿Por qué mayor o igual? Veamos con el ejemplo que veníamos trabajando. 
+
+Como dijimos, si no conocemos el valor real, entonces, podríamos decir que como mucho estará alejado \(0.05\texttt{cm}\) del valor medido. Entonces \(\Delta = 0.05 \texttt{cm}\)
+
+Suponiendo la premisa inicial, donde el valor real era \(x=1.03\texttt{cm}\), entonces veamos qué sucede:
+\begin{align*}
+  0.05 \texttt{cm} \geq \left\lvert 1.03 - 1 \right\rvert [\texttt{cm}] = 0.03 \texttt{cm}
+\end{align*}
+Y el signo igual se debe a que el valor real puede tomar a lo menos \(0.95\texttt{cm}\) o a lo sumo \(1.05\texttt{cm}\). Esto es la cota de error absoluto.
+
+En otras palabras, queremos asegurar que el valor real esté contenido o \textit{acotado} en el intervalo:
+\[
+  x \in [X-\Delta,X+\Delta]
+\]
+¿Y qué tan grande debo hacer \(\Delta\)? Es una buena pregunta. La respuesta es más complicada de lo que parece. La realidad es que no depende de nosotros (que realizaremos los cálculos). Este valor depende del contexto por el cual se obtuvo el valor aproximado \(X\). En el ejemplo, como la regla tiene como mínima unidad de medida el milímetro, entonces medio milímetro es tomado como cota de error. En otros contextos, será otra cota de error.
+
+\subsubsection{Error relativo}
+
+El error absoluto nos da un valor de error en la misma unidad en la que se está trabajando. En el ejemplo anterior vimos que el error absoluto era de \(0.03\) \textbf{\texttt{cm}}. Esta forma de ver el error no nos permite saber si el error es grande o pequeño, solo nos muestra el valor crudo. Para poder saber qué tan grande o pequeño es un error usamos el \emph{error relativo}.
+
+\paragraph{Error relativo} Es el error absoluto por unidad de valor exacto 
+\[
+  \rho = \frac{\varepsilon}{x} = \frac{x-X}{x}
+\]
+
+\textbf{Ejemplo}: Siguiendo con el ejemplo de la medida con regla en centímetros, entonces, tendríamos lo siguiente:
+\begin{itemize}
+  \item Valor medido (valor aproximado): \(X = 1\)\texttt{cm}
+  \item Valor real (supuesto en el ejemplo): \(x = 1.03\)\texttt{cm}
+  \item Error absoluto: \(\varepsilon = 0.03\)\texttt{cm}
+  \item Cota de error absoluto: \(\Delta = \pm 0.05\)\texttt{cm} (por el instrumento de medida)
+  \item Error relativo: \(\rho = 0.03/1.03 \approx 0.029\)
+\end{itemize}
+Y como vemos, el error relativo nos indica qué tanto error tiene la ``medida'' que realizamos. Una forma usual de representar el error relativo es como \emph{error relativo porcentual}:
+\[
+  \rho \cdot 100\% = 2.9\%
+\]
+Véase que este error ya no presenta unidades, es una cantidad adimensional. En el caso de este ejemplo no podemos decir si el error es grande o pequeño, ya que no hemos dicho con qué precisión se quiere trabajar. Digamos, si se espera una precisión del \(10\%\) entonces el error en nuestra medida es pequeño. Si se quiere trabajar con un error no mayor al \(1\%\), entonces nuestro error es grande.
+
+La cantidad de error aceptable depende de cada problema en particular. Digamos si se está trabajando en una construcción de un puente, entonces un error del \(2.9\%\) en escala de centímetro es un error bajo. Por otro lado, si se está realizando esta misma medida en el contexto de una cirugía ocular, un error de esta magnitud implicaría graves consecuencias. En ese contexto el error es muy grande.
+
+\paragraph{Cota de error relativo} Es un concepto parecido al de \textit{cota de error absoluto}. La cota de error relativo nos permite tener una estimación del error relativo cuando \textbf{no se conoce \textit{x}}. La cota de error relativa es:
+\[
+  \left\lvert \rho \right\rvert = \left\lvert \frac{x-X}{x} \right\rvert
+\]
+Pero aquí hay un problema: si no sabemos \(x\), no podemos calcular esta expresión directamente, ya que el denominador depende de un valor que desconocemos.
+
+Entonces, se busca una cota superior del error relativo, usando solamente lo que sí sabemos: \(X\) y \(\Delta\). Como en la mayoría de los casos se asume que \(x\approx X\), se puede aproximar el denominador usando el valor absoluto de la aproximación:
+\[
+\left\lvert \frac{x-X}{x} \right\rvert \approx \left\lvert \frac{x-X}{X} \right\rvert \leq \frac{\Delta}{\lvert X\rvert}
+\]
+Esta es una estimación superior del error relativo, y tiene sentido solo si \(X\) es una buena aproximación de \(x\), es decir, si el error es pequeño.
+
+\subsection{Propagación del error}
+
+En esta sección veremos cómo se propagan los errores de la entrada al realizar operaciones matemáticas.
+
+\subsubsection{Suma}
+
+Se tienen dos aproximaciones \(X\) e \(Y\) de dos valores reales \(x\) e \(y\) junto con sus respectivos errores absolutos \(\varepsilon_x\) y \(\varepsilon_y\). Entonces:
+\begin{align*}
+  x + y &= (X + \varepsilon_x) + (Y + \varepsilon_y) \\
+  x + y &= X + Y + (\varepsilon_x + \varepsilon_y) \\ 
+  \varepsilon_x + \varepsilon_y = (x+y) - (X+Y)
+\end{align*}
+Entonces el error de la suma es la suma de los errores: 
+\begin{align*}
+  \boxed{\varepsilon_{x+y} = \varepsilon_x + \varepsilon_y}
+\end{align*}
+\begin{itemize}
+  \item En la suma se \textbf{suman} los errores absolutos
+  \item En la práctica sucede que no se conocen los errores absolutos, por lo tanto se suman las cotas de error absoluto
+  \item El mismo comportamiento si se trata de una resta
+\end{itemize}
+
+\subsubsection{Multiplicación}
+
+Siguiendo con la misma nomenclatura, entonces la multiplicación de dos valores \(x\) e \(y\) es:
+\begin{align*}
+  \text{Llamemos} \quad p = x\cdot y& \\ 
+  x\cdot y& = (X + \varepsilon_x) \cdot (Y + \varepsilon_y)\\
+  x \cdot y& = XY + X\varepsilon_y + Y\varepsilon_x + \varepsilon_x \varepsilon_y
+\end{align*}
+Si despejamos el producto de los valores aproximados \(XY\) resulta:
+\begin{align*}
+  XY = xy - X\varepsilon_y - Y\varepsilon_x - \varepsilon_x \varepsilon_y
+\end{align*}
+Llamemos al producto de los valores aproximados \(P=X Y\). El error absoluto del producto de los valores reales \(p=xy\) será:
+\begin{align*}
+  p &= P + \varepsilon_p \qquad (\text{despejamos }\varepsilon_p) \\[3pt]
+  \varepsilon_p &= p - P = (x\cdot y) - (X \cdot Y) \\
+  \varepsilon_p &= xy - (xy - X\varepsilon_y - Y\varepsilon_x - \varepsilon_x \varepsilon_y) \\ 
+  \varepsilon_p &= X\varepsilon_y + Y\varepsilon_x + \varepsilon_x \varepsilon_y
+\end{align*}
+Recordando, tenemos que la cota de error absoluto de un valor real cualquiera \(a\) es  \(\left\lvert a-A\right\rvert = \left\lvert \varepsilon_a\right\rvert \leq \Delta_a\). Entonces, como conocemos la expresión del error absoluto podemos averiguar la expresión de la cota de error absoluto para el producto. Esto lo hacemos porque, en la práctica en general no se conocen los valores del error absoluto.
+
+\paragraph{Cota de error absoluto} La expresión que obtuvimos para el error absoluto del producto es:
+\begin{align*}
+  \varepsilon_p = X\varepsilon_y + Y\varepsilon_x + \varepsilon_x\varepsilon_y
+\end{align*}
+Aplicando el valor absoluto en ambos miembros 
+\begin{align*}
+  \left\lvert \varepsilon_p \right\rvert = \left\lvert X\varepsilon_y + Y\varepsilon_x + \varepsilon_x\varepsilon_y \right\rvert
+\end{align*}
+Aplicando la propiedad de la desigualdad triangular, obtenemos la cota de error absoluto:
+\begin{align*}
+   \left\lvert \varepsilon_p\right\rvert \leq \left\lvert X\varepsilon_y\right\rvert + 
+   \left\lvert Y\varepsilon_x \right\rvert + 
+   \left\lvert \varepsilon_x\varepsilon_y\right\rvert
+\end{align*}
+Y eso nos da una cota para el error absoluto del producto, porque no podemos evaluar exactamente el valor de \(\varepsilon_p\), pero sí queremos tener una garantía superior de qué tan grande puede llegar a ser.
+
+¿Y qué pasa con los errores absolutos de \(x\) e \(y\)? Tampoco podemos conocerlos, entonces lo que hacemos es trabajar con las cotas de error de estos valores. Como se cumple que:
+\[
+  \left\lvert \varepsilon_x\right\rvert \leq \Delta_x \qquad \left\lvert \varepsilon_y\right\rvert \leq \Delta_y
+\]
+Entonce también se cumple que:
+\begin{align*}
+  \varepsilon_p \leq \left\lvert X\right\rvert \Delta_y + \left\lvert Y \right\rvert \Delta_x
+  + \Delta_x \Delta_y 
+\end{align*}
+Como el término de errores cuadrático \(\Delta_x\Delta_y\) es muy pequeño si los errores son pequeños pueden descartarse en la práctica, resultando:
+\begin{align*}
+  \left\lvert \varepsilon_p\right\rvert \lessapprox \left\lvert X\right\rvert \Delta_y + \left\lvert Y \right\rvert \Delta_x 
+\end{align*}
