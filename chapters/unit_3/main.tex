@@ -39,9 +39,9 @@ Vamos a partir de la expresión del teorema 2:
 \]
 
 Vimos en álgebra lineal que una propiedad del producto escalar dice:
-\[
+\begin{property} \label{prop:suma_distributiva_producto_escalar}
   \left\langle a+b,c\right\rangle = \left\langle a,c\right\rangle + \left\langle b,c\right\rangle
-\]
+\end{property}
 Entonces podemos desdoblar la expresión del teorema:
 \[
   \left\langle u-\varphi^\ast, \varphi\right\rangle = 0 \quad \left\langle u,\varphi\right\rangle - \left\langle \varphi^\ast, \varphi\right\rangle = 0
@@ -64,10 +64,10 @@ Ahora vamos a reemplazar esas expresiones de \(\varphi\) y \(\varphi^\ast\):
   \left\langle u, \sum_{j=1}^n b_j \varphi_j \right\rangle - \left\langle \sum_{i=1}^n a_i \varphi_i, \sum_{j=1}^n b_j \varphi_j\right\rangle = 0
 \end{align*}
 Vimos también en álgebra lineal que otra propiedad del producto escalar dice:
-\[
+\begin{property} \label{prop:t_en_producto_escalar}
   \left\langle a,t\cdot b\right\rangle = t\cdot \left\langle a,b\right\rangle \quad \forall t \in \mathbb{R}
-\]
-Entonces:
+\end{property}
+Entonces si aplicamos las propiedades \ref{prop:suma_distributiva_producto_escalar} y \ref{prop:t_en_producto_escalar} sucesivamente obtenemos:
 \[
   \sum_{j=1}^n b_j \left[ \left\langle u,\varphi_j \right\rangle - \left\langle \sum_{i=1}^n a_i\varphi_i, \varphi_j \right\rangle \right] = 0
 \]
