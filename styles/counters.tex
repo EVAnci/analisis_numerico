@@ -1,9 +1,11 @@
-
 \newcounter{prop}
 \renewcommand{\theprop}{P\arabic{prop}}
 
 \newenvironment{property}
   {\refstepcounter{prop}\begin{equation}}
   {\tag{\theprop}\end{equation}}
+
+\newtheorem{definition}{Definición}[section]
+\renewcommand{\thedefinition}{D\thesection.\arabic{definition}}
 
 \numberwithin{equation}{section}
