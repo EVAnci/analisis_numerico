@@ -16,7 +16,7 @@ Supongamos que la función \(f\) es continua en alguna vecindad de \(\alpha\) qu
 
 Entonces \(\lim_{n \to \infty} f(x_n) = f(\alpha) = 0\) y así, dado cualquier número positivo \(\varepsilon\), existe \(N \in \mathbb{N} = \{0,1,2,\cdots\}\) tal que para todo \(n \geq N\) se tiene que \(\left\lvert f(x_n)\right\rvert < \varepsilon\).
 
-Teniendo en cuenta lo anterior, dado un número \(\varepsilon > 0\) adecuadamente pequeño, la cual llamaremos  \textit{tolerancia} (denotaremos Tol a la tolerancia), podríamos escoger como aproximación de la raíz \alpha al término \(x_N\) de la sucesión mencionada, donde \(N\) es el menor entero no negativo que satisface: \(\left\lvert f(x_n) \right\rvert < \varepsilon\).
+Teniendo en cuenta lo anterior, dado un número \(\varepsilon > 0\) adecuadamente pequeño, la cual llamaremos  \hl{\textit{tolerancia}} (denotaremos Tol a la tolerancia), podríamos escoger como aproximación de la raíz \(\alpha\) al término \(x_N\) de la sucesión mencionada, donde \(N\) es el menor entero no negativo que satisface: \(\left\lvert f(x_n) \right\rvert < \varepsilon\).
 
 También podríamos tomar como aproximación de la raíz \(\alpha\) al término \(x_N\) de la sucesión mencionada, donde \(N\) es el menor entero no negativo tal que:
 \[
@@ -30,6 +30,60 @@ También podríamos tomar como aproximación de la raíz \(\alpha\) al término 
 
 Pues bien, para una tolerancia \(\varepsilon > 0\) previamente escogida, cualquiera de los tres criterios mencionados, se adoptará como criterio para obtener una aproximación de una raíz \(\alpha\).
 
-Ahora, en cuanto a los criterios de aproximación anteriores, es fácil ver que el hecho de que \(\left\lvert f(x_n)\right\rvert < \varepsilon\) o \(\left\lvert x_n - x_{n-1}\right\rvert < \varepsilon\) no necesariamente indica que \(x\) esté muy cerca de \(\alpha\), como puede apreciarse en la siguiente figura de la izquierda. También una ecuación como indica la gráfica \ref{fig:} puede necesitar una gran cantidad de cálculos para obtener una aproximación determinada.
+Ahora, en cuanto a los criterios de aproximación anteriores, es fácil ver que el hecho de que \(\left\lvert f(x_n)\right\rvert < \varepsilon\) o \(\left\lvert x_n - x_{n-1}\right\rvert < \varepsilon\) no necesariamente indica que \(x\) esté muy cerca de \(\alpha\), como puede apreciarse en el gráfico \ref{fig:x_n lejos}. También una ecuación como indica la gráfica \ref{fig:costosa de calcular} puede necesitar una gran cantidad de cálculos para obtener una aproximación determinada.
 
+
+\begin{figure}[ht]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.8]
+      \draw (2,0.65) node {$f(x)$};
+      \draw [->,gray] (0,0) -- (6.25,0) node [below] {\small $x$};
+      \draw [semithick, red] 
+         (0,1) to [out=-60,in=120] (0.5,0) 
+         to [out=-60,in=180] (1.5,-1) 
+         to [out=0,in=-165] (4,-0.3) 
+         to [out=15,in=180] (6,-0.04);
+      \fill (0.5,0) circle (1.6pt) node [above right] {$\alpha$};
+      \fill (5.5,0) circle (1.6pt) node [above] {$x_N$};
+    \end{tikzpicture}
+    \caption{Gráfico 1: Ejemplo de $x_N$ alejado}
+    \label{fig:x_n lejos}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \draw (2.3,2) node {$(x-1)^{10}$};
+      \begin{axis}[
+        width=6cm, height=4cm, 
+        xlabel={$x$},
+        ylabel={$y$},
+        xmin=0.5, xmax=1.5,
+        ymin=0, ymax=0.001,
+        axis lines=center,
+        samples=200,
+        domain=0.5:1.5,
+        xtick={1},
+        xticklabels={$\alpha = 1$},
+        scaled y ticks=false,
+        ytick={0.001},
+        yticklabels={1}
+      ]
+        \addplot[blue, semithick] {(x-1)^10};
+        \addplot[only marks, mark=*, mark size=1pt] coordinates {(1,0) (1.35,0)};
+        \node at (axis cs:1.35,0) [above left] {$x_N$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Gráfico 2: Ejemplo de $f(x_n)$ pequeño}
+    \label{fig:costosa de calcular}
+  \end{subfigure}
+  
+  \caption{Ejemplificación de casos}
+\end{figure}
+
+Se sigue de lo anterior que cualquiera de los criterios i), ii), iii) puede no darnos una idea clara de la distancia real \(\left\lvert \alpha - x_n\right\rvert\).
+
+Por otra parte, para garantizar que una sucesión, generada por un determinado método numérico, converge a la raíz buscada, la función \(f\) en cuestión deberá satisfacer ciertas condiciones:
 

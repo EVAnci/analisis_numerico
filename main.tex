@@ -1,9 +1,16 @@
 \documentclass{article}
 
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{amsthm}
+\usepackage{amsmath}          % for equation,align environments
+\usepackage{amssymb}          % math simbols
+\usepackage{amsthm}           % theorem, definitions and more environments and numeration
 \usepackage[main=spanish]{babel}
+\usepackage{tikz}             % make graphs
+\usepackage{pgfplots}         % axis environment in \tikzpicture environment
+\usepackage{subcaption}       % subfigure environment
+\usepackage{soul,color}       % stuff like \hl, \st, \so
+
+% this config is very important for tikz proper working in an spanish envirnoment
+\usetikzlibrary{babel}
 
 \input{styles/counters.tex}
 
