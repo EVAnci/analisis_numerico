@@ -220,17 +220,28 @@ Para empezar tomamos \(a_1=a, b_1=b\) y \(x_1\) es el punto medio de \([a,b]\), 
 
 \begin{figure}[ht]
   \centering
-  \begin{tikzpicture}[scale=0.8]
-    \draw (2,0.65) node {$f(x)$};
+  \begin{tikzpicture}
+    \draw (3.5,1) node {$f(x)$};
     \draw [->,gray] (0,0) -- (6.25,0) node [below] {\small $x$};
     \draw [semithick, red] 
        (0,1) to [out=-5,in=145] (6,-1); 
-    \draw [dashed, grey] (0,0) to (0,1);
-    \draw [dashed, grey] (6,0) to (6,-1);
-    \fill (4.31,0) circle (1.6pt) node [above right] {$\alpha$};
-    \fill (5.5,0) circle (1.6pt) node [above] {$x_N$};
-    \fill (0,) 
+    \draw [dashed, gray] (0,0) to (0,1);
+    \draw [dashed, gray] (6,0) to (6,-1);
+    \fill (4.31,0) circle (1.6pt) node [above] {$\alpha$};
+    \fill (0,0) circle (1.6pt) node [below] {$a=a_1$};
+    \fill (6,0) circle (1.6pt) node [above] {$b=b_1$};
+    \fill (3,0) circle (1.6pt) node [below] {$x_1$};
+    \fill (4.7,0) circle (1.6pt) node [above right] {$x_2$};
   \end{tikzpicture}
   \caption{Vista gráfica de la raíz}
   \label{fig:biseccion}
 \end{figure}
+
+Cada intervalo podemos formarlo tomando:
+\[
+  \left\lvert \alpha - x_1\right\rvert \leq \frac{b_1 - a_1}{2} = \frac{b-a}{2}
+\]
+
+Si \(f(a_1)f(x_1) \leq 0\), entonces \(\alpha \in (a_1,b_1)\) y tomamos \(a_1\)
+
+Si \(f(x_1) = 0\) o \(\frac{b_1 - a_1}{2} < \varepsilon\), entonces el proceso termina.
