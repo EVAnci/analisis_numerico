@@ -3,7 +3,7 @@
 \usepackage{amsmath}          % for equation,align environments
 \usepackage{amssymb}          % math simbols
 \usepackage{amsthm}           % theorem, definitions and more environments and numeration
-\usepackage[main=spanish]{babel}
+\usepackage[spanish,shorthands=off]{babel}
 \usepackage{tikz}             % make graphs
 \usepackage{pgfplots}         % axis environment in \tikzpicture environment
 \usepackage{subcaption}       % subfigure environment
@@ -11,6 +11,9 @@
 
 % this config is very important for tikz proper working in an spanish envirnoment
 \usetikzlibrary{babel}
+% this line is recomended by the pgfplots lastes stable version
+% see https://pgfplots.sourceforge.net/pgfplots.pdf
+\pgfplotsset{compat=1.18}
 
 \input{styles/counters.tex}
 
