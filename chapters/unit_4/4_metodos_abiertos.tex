@@ -1,0 +1,102 @@
+\subsection{Métodos abiertos}
+
+A diferencia de los métodos cerrados que requieren de un intervalo que encierre la raíz buscada, los métodos abiertos, que se verán requieren de un solo valor o de dos valores iniciales que no necesariamente encierren dicha raíz, esto hace que algunas veces las sucesiones generadas por estos métodos sean divergentes, pero tienen la ventaja de que cuando convergen lo hacen más rápidamente que las sucesiones generadas por los métodos cerrados.
+
+\subsubsection{Método de punto fijo}
+
+
+El método de punto fijo (también llamado método de primer orden) es una técnica iterativa para aproximar una raíz de una función $f(x) = 0$, transformando el problema en la búsqueda de un punto fijo de otra función. La idea del método es:
+
+Un punto fijo de una función $g(x)$ es un valor $\alpha$ que satisface:
+$$
+g(\alpha) = \alpha
+$$
+Si tenemos $f(x) = 0$, podemos reformularlo como:
+$$
+x = g(x)
+$$
+para alguna función $g$ derivada de $f$. Por ejemplo, si $f(x) = x^2 - 4$, podemos escribir:
+$$
+x = g(x) = \frac{4}{x}
+$$
+Entonces, una raíz de $f$ es también un punto fijo de $g$.
+
+En otras palabras, dada una ecuación $f(x) = 0$ tenemos que transformarla, en otra equivalente del tipo $x = g(x)$. En este caso se tiene que \(\alpha\) es raíz de $f(x) = 0 \Leftrightarrow f (\alpha) = 0 \Leftrightarrow \alpha =f (\alpha) \Leftrightarrow \alpha \text{ es raíz de } x = g(x)$.
+
+Para lograrlo disponemos de dos procedimientos: despejar $x$, o sumar $x$ a ambos miembros de $f(x) = 0$.
+
+Dada la aproximación $x_i$, la siguiente iteración se calcula con la fórmula $x_{i+1} = g (x_i)$.
+
+Supongamos que la raíz verdadera es $x_r$ es decir $x_r = g (x_r)$. Restando las dos últimas ecuaciones tenemos $x_r - x_{i+1} = g (x_r) - g (x_i)$.
+
+Por el teorema del valor medio para derivadas, sabemos que si \(g(x)\) es continua en \(\[a,b\]\) y diferenciable en \((a,b)\) entonces existe un \(\xi \in (a,b)\) tal que \(g'(\xi)=\frac{g(b)-g(a)}{b-a}\).
+
+En nuestro caso, existe \(\xi\) en el intervalo determinado por \(x_i\) y \(x_r\) tal que \(g(\xi) = \frac{g(x_r)-g(x_i)}{x_r-x_i}\), de aquí tenemos que:
+\[
+  g(x_r) - g(x_i) = g'(\xi) (x_r-x_i) \quad \text{o bien} \quad x_r - x_{i+1} = g'(\xi) (x_r-x_i)
+\]
+tomando el valor en ambos lados:
+\[
+  \left\lvert x_r - x_{i+1}\right\rvert = \left\lvert g'(\xi)\right\rvert \left\lvert x_r - x_i\right\rvert
+\]
+Observe que el término \(\lvert x_r -x_{i+1} \rvert\) es el error absoluto en la iteración \(i+1\) mientras que \(\lvert x_r - x_i \rvert\) corresponde al error absoluto en la iteración \(i\). Por lo tanto, solamente si \(g'(\xi) < 1\), entonces se disminuirá el error en la siguiente iteración (convergencia), de lo contrario irá en aumento (diverge).
+
+
+paragraph{}2. Iteración del método
+
+A partir de un valor inicial $x_0$ (una estimación inicial), generamos una sucesión:
+
+$$
+x_{n+1} = g(x_n),
+$$
+
+con la esperanza de que $x_n \to \alpha$, donde $\alpha$ es un punto fijo.
+
+---
+
+paragraph{}3. Condición de convergencia
+
+El método converge si $g$ es una contracción en un intervalo que contiene $\alpha$.
+En términos prácticos:
+
+* Si $g$ es continua en $[a,b]$,
+* $g([a,b]) \subset [a,b]$ (la función no sale del intervalo),
+* Y $|g'(x)| < 1$ para todo $ x \in [a,b]$,
+
+entonces la iteración $x_{n+1} = g(x_n)$ converge al único punto fijo $\alpha \in [a,b]$.
+
+---
+
+paragraph{}4. Error y velocidad de convergencia
+
+Si $g$ es diferenciable y $|g'(\alpha)| = \lambda < 1$, se puede estimar el error:
+
+$$
+|x_{n+1} - \alpha| \le \lambda |x_n - \alpha|.
+$$
+
+Esto muestra que la convergencia es lineal, con razón $\lambda$.
+
+---
+
+paragraph{}5. Ejemplo simple
+
+Queremos resolver $f(x) = x^2 - 4 = 0$, cuya raíz positiva es $\alpha = 2$.
+
+Podemos reformularla como:
+
+$$
+x = g(x) = \frac{x + \frac{4}{x}}{2},
+$$
+
+(esto es, en realidad, el método de Newton para $x^2-4$, pero cumple la forma $x=g(x)$).
+
+Partiendo de $x_0 = 3$:
+
+* $x_1 = g(3) = \frac{3 + \frac{4}{3}}{2} \approx 2.1667$,
+* $x_2 = g(x_1) = \frac{2.1667 + \frac{4}{2.1667}}{2} \approx 2.0064$,
+* $x_3 = g(x_2) \approx 2.0000.$
+
+\subsubsection{Método de las tangentes}
+
+\subsubsection{Método de las secantes}

@@ -225,11 +225,11 @@ Es similar al método de Bisección, pero en lugar de usar el punto medio, utili
   \item Trazamos la recta (la ``cuerda'') que une los puntos $(a, f(a))$ y $(b, f(b))$ en el plano.
   \item Calculamos la intersección $x_1$ de esta recta con el eje $x$; esa será nuestra primera aproximación de la raíz.
 \end{enumerate}
-En otras palabras, empezamos tomando \(a_1=a,b_1=b\) y encontramos la primera aproximación de la raíz, \(x_1\), como la intersección con el eje \(x\), de la recta secante a la curva que pasa por los puntos \((a_1,f(a_1))\) y \((b_1,f(b_1)))\):
+En otras palabras, empezamos tomando \(a_1=a,b_1=b\) y encontramos la primera aproximación de la raíz, \(x_1\), como la intersección con el eje \(x\), de la recta secante a la curva que pasa por los puntos \((a_1,f(a_1))\) y \((b_1,f(b_1)))\). Esto se hace usando la siguiente formula:
 \[
   x_1 = a_1 - \frac{(b_1-a_1)f(a_1)}{f(b_1)-f(a_1)} = \frac{a_1f(b_1)-b_1f(a_1)}{f(b_1) -f(a_1)}
 \]
-Si \(f(x_1)=0\), entonces \(\alpha = x_1\) y el proceso termina.
+Más adelante veremos de donde sale esta fórmula. Ahora, si \(f(x_1)=0\), entonces \(\alpha = x_1\) y el proceso termina.
 
 Si \(f(a_1)f(x_1)<0\) entonces \(\alpha \in (a_1,x_1)\) y tomamos \(a_2=a_1,b_2=x_1\), de lo contrario tomamos \(a_2=x_1, b_2=b_1\).
 
@@ -239,7 +239,7 @@ Aplicamos nuevamente el proceso anterior al intervalo \([a_2,b_2]\), es decir, h
 \]
 Después de la \((n-1)\)-ésima iteración, tenemos \(\alpha \in (a_n,b_n)\) y tomamos:
 \begin{equation*}
-  \boxed{x_n = a_n - \frac{(b_n-a_n)f(a_n)}{f(b_n)-f(a_n)}=\frac{a_nf(b_n)-b_nf(a_n)}{f(b_n-f(a_n)}}
+  \boxed{x_n = a_n - \frac{(b_n-a_n)f(a_n)}{f(b_n)-f(a_n)}=\frac{a_nf(b_n)-b_nf(a_n)}{f(b_n)-f(a_n)}}
 \end{equation*}
 Observe que en el denominador de la expresión anterior nunca se resta, pues \(f(a_n)f(b_n)<0\).
 \begin{figure}[ht]
@@ -264,19 +264,25 @@ Observe que en el denominador de la expresión anterior nunca se resta, pues \(f
 
 Este método tiene la desventaja, con respecto al método de Bisección, que la longitud del subintervalo que contiene a la raíz en general no tiende a cero, porque la mayoría de las gráficas de las funciones son cóncavas (hacia arriba o hacia abajo) en la vecindad de la raíz, lo que hace que uno de los extremos de los subintervalos se aproxime a la raíz, mientras que el otro permanece fijo.
 
-Por lo anterior, la longitud del subintervalo \([a_n,b_n]\) no puede tomarse como un criterio de aproximación a la raíz; se requiere una tolerancia en el valor de la función en la aproximación \(x_n\), es decir, \(\lvert f(x_n) \rvert < \varepsilon\) o \(\lvert x_n - x_{n-1} < \varepsilon\) para alguna tolerancia \(\varepsilon> 0\) previamente escogida. El procedimiento termina cuando se alcance la tolerancia o un número máximo de iteraciones previamente establecido. 
+Por lo anterior, la longitud del subintervalo \([a_n,b_n]\) no puede tomarse como un criterio de aproximación a la raíz; se requiere una tolerancia en el valor de la función en la aproximación \(x_n\), es decir, \(\lvert f(x_n) \rvert < \varepsilon\) o \(\lvert x_n - x_{n-1}\rvert < \varepsilon\) para alguna tolerancia \(\varepsilon> 0\) previamente escogida. El procedimiento termina cuando se alcance la tolerancia o un número máximo de iteraciones previamente establecido. 
 
 \paragraph{Fórmula de la posición falsa}
 
 La ecuación de la recta entre los puntos $(a,f(a))$ y $(b,f(b))$ es:
 $$
-y = f(a) + \frac{f(b) - f(a)}{b-a} (x-a).
+y = f(a) + \frac{f(b) - f(a)}{b-a} (x-a)
 $$
 La intersección con el eje $x$ se da cuando $y = 0$. Resolviendo para $x$, obtenemos:
-$$
-x_1 = b - \frac{f(b)(b-a)}{f(b) - f(a)}.
-$$
-Esta expresión es simétrica; también se puede escribir con $a$ como hicimos anteriormente.
+\begin{align*} 
+  0 &= f(a)+\frac{f(b)-f(a)}{b-a} (x-a)\\ 
+  -f(a)\frac{b-a}{f(b)-f(a)} &= x-a\\ 
+  x &= a - \frac{f(a)(b-a)}{f(b) - f(a)}
+\end{align*}
+
+Esta expresión es simétrica; también se puede escribir con $b$:
+\[
+  x_n = b - \frac{f(b)(b-a)}{f(b)-f(a)}
+\]
 
 \paragraph{Procedimiento de las iteraciones}
 
@@ -308,3 +314,38 @@ Queremos resolver $f(x) = x^2 - 4 = 0$ en $[1,3]$.
 Como $f(1.75) < 0$, reemplazamos $a := 1.75$.
 
 3. Segunda aproximación: \(x_2 = 3 - \frac{f(3)(3-1.75)}{f(3) - f(1.75)}\). Y continuamos.
+
+\paragraph{Error del método}
+
+
+En el método de la posición falsa, el cálculo del error no es tan directo como en la bisección, porque los intervalos no se reducen exactamente a la mitad. Sin embargo, podemos estimar el error de forma similar, ya que siempre mantenemos un intervalo $[a_n, b_n]$ que contiene la raíz $\alpha$.
+
+\paragraph{1. Cota de error usando el intervalo}
+
+En la iteración $n$, la raíz $\alpha$ siempre está dentro del intervalo actual $[a_n, b_n]$.
+Si tomamos $x_n$ como la aproximación de la raíz (la intersección de la cuerda con el eje $x$), podemos acotar el error absoluto:
+$$
+|x_n - \alpha| \le \frac{b_n - a_n}{2}.
+$$
+Esta es una cota segura, aunque no siempre es la mejor, porque $x_n$ puede estar más cerca de $\alpha$ que el punto medio del intervalo.
+
+\paragraph{2. Error aproximado entre iteraciones}
+
+Una forma más práctica de estimar el error, cuando no conocemos $\alpha$, es considerar la diferencia entre dos iteraciones consecutivas:
+$$
+e_n \approx |x_n - x_{n-1}|.
+$$
+Este valor tiende a cero cuando $x_n \to \alpha$, y sirve como criterio de parada en la práctica:
+$$
+|x_n - x_{n-1}| < \varepsilon,
+$$
+donde $\varepsilon$ es la tolerancia deseada. Este es el error que en general usaremos para nuestros cálculos.
+
+\paragraph{3. Orden de convergencia}
+
+A diferencia de la bisección, donde el error decrece como $(b_1 - a_1)/2^n$, en la posición falsa la tasa de reducción no es constante ni uniforme. El método es lineal, es decir:
+$$
+|x_{n+1} - \alpha| \le C |x_n - \alpha|,
+$$
+con una constante $C < 1$ que depende de la función $f$ en el intervalo.
+
