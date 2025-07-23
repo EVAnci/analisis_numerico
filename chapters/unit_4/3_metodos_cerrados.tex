@@ -127,3 +127,88 @@ La precisión o el error \(\varepsilon_n\) asociado a cada iteración se puede c
 \[
   \varepsilon_n = \frac{b_n-a_n}{2}
 \]
+
+\paragraph{Demostración: convergencia del método}
+
+%---------------------------------------------
+% Longitud del intervalo en la iteración n
+%---------------------------------------------
+\begin{proposition}[Reducción geométrica del intervalo en bisección]
+Sea $f$ continua en $[a_1,b_1]$ y supongamos $f(a_1)f(b_1)<0$.
+Construyamos recursivamente los intervalos $[a_n,b_n]$ del método de bisección:
+en el paso $n$, definimos
+\[
+x_n = \frac{a_n + b_n}{2},
+\]
+y tomamos como $[a_{n+1},b_{n+1}]$ aquel subintervalo de $[a_n,b_n]$
+(en concreto, $[a_n,x_n]$ o $[x_n,b_n]$) en el que $f$ cambia de signo.
+Entonces, para todo $n \ge 1$ se cumple
+\[
+b_n - a_n \;=\; \frac{b_1 - a_1}{2^{\,n-1}}.
+\]
+\end{proposition}
+
+\begin{proof}
+Para $n=1$ la igualdad es trivial:
+$b_1-a_1 = (b_1-a_1)/2^{\,0}$.
+
+Supongamos que la fórmula vale para algún $k \ge 1$, es decir
+\[
+b_k - a_k = \frac{b_1 - a_1}{2^{\,k-1}}.
+\]
+En la iteración $k$, el punto medio es
+$x_k = \dfrac{a_k + b_k}{2}$,
+y por construcción el siguiente intervalo $[a_{k+1},b_{k+1}]$
+es una de las dos mitades: o bien $[a_k,x_k]$ o bien $[x_k,b_k]$.
+En cualquier caso,
+\[
+b_{k+1} - a_{k+1} = \frac{b_k - a_k}{2}.
+\]
+Sustituyendo la hipótesis inductiva,
+\[
+b_{k+1} - a_{k+1}
+= \frac{1}{2}\,\frac{b_1 - a_1}{2^{\,k-1}}
+= \frac{b_1 - a_1}{2^{\,k}}.
+\]
+Esto establece la fórmula para $k+1$.
+Por inducción, la igualdad vale para todo $n\ge 1$.
+\end{proof}
+
+%---------------------------------------------
+% Cota de error para el punto medio
+%---------------------------------------------
+\begin{corollary}[Cota de error del punto medio en bisección]
+Sea $\alpha$ una raíz de $f$ en $[a_1,b_1]$ (garantizada por $f(a_1)f(b_1)<0$
+y continuidad). En la iteración $n$, el aproximante de bisección es
+\[
+x_n = \frac{a_n + b_n}{2}.
+\]
+Entonces
+\[
+|x_n - \alpha| \;\le\; \frac{b_n - a_n}{2}
+= \frac{1}{2}\,\frac{b_1 - a_1}{2^{\,n-1}}
+= \frac{b_1 - a_1}{2^{\,n}}.
+\]
+\end{corollary}
+
+\begin{proof}
+Como $\alpha \in [a_n,b_n]$, la distancia de $\alpha$ al punto medio
+no puede exceder la mitad de la longitud del intervalo:
+$|x_n - \alpha| \le (b_n - a_n)/2$.
+El resultado sigue sustituyendo la expresión del Proposición anterior.
+\end{proof}
+
+%---------------------------------------------
+% Consecuencia práctica: criterio de parada
+%---------------------------------------------
+\begin{remark}[Criterio de parada]
+Si se desea asegurar un error no mayor que $\varepsilon>0$
+(es decir, $|x_n-\alpha|\le \varepsilon$),
+basta pedir
+\[
+\frac{b_1 - a_1}{2^{\,n}} \le \varepsilon
+\quad\Longleftrightarrow\quad
+n \ge \log_2\!\left(\frac{b_1 - a_1}{\varepsilon}\right).
+\]
+En la práctica se toma $n = \left\lceil \log_2\!\big((b_1-a_1)/\varepsilon\big) \right\rceil$.
+\end{remark}
