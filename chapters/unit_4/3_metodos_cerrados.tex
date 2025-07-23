@@ -266,70 +266,45 @@ Este método tiene la desventaja, con respecto al método de Bisección, que la 
 
 Por lo anterior, la longitud del subintervalo \([a_n,b_n]\) no puede tomarse como un criterio de aproximación a la raíz; se requiere una tolerancia en el valor de la función en la aproximación \(x_n\), es decir, \(\lvert f(x_n) \rvert < \varepsilon\) o \(\lvert x_n - x_{n-1} < \varepsilon\) para alguna tolerancia \(\varepsilon> 0\) previamente escogida. El procedimiento termina cuando se alcance la tolerancia o un número máximo de iteraciones previamente establecido. 
 
-% ## Fórmula de la posición falsa
+\paragraph{Fórmula de la posición falsa}
 
-% La ecuación de la recta entre los puntos $(a,f(a))$ y $(b,f(b))$ es:
+La ecuación de la recta entre los puntos $(a,f(a))$ y $(b,f(b))$ es:
+$$
+y = f(a) + \frac{f(b) - f(a)}{b-a} (x-a).
+$$
+La intersección con el eje $x$ se da cuando $y = 0$. Resolviendo para $x$, obtenemos:
+$$
+x_1 = b - \frac{f(b)(b-a)}{f(b) - f(a)}.
+$$
+Esta expresión es simétrica; también se puede escribir con $a$ como hicimos anteriormente.
 
-% $$
-% y = f(a) + \frac{f(b) - f(a)}{b-a} (x-a).
-% $$
+\paragraph{Procedimiento de las iteraciones}
 
-% La intersección con el eje $x$ se da cuando $y = 0$. Resolviendo para $x$, obtenemos:
+\begin{enumerate}
+  \item Calculamos $x_1$ con la fórmula anterior.
+  \item Evaluamos $f(x_1)$.
+    \begin{itemize}
+      \item Si $f(x_1)=0$, encontramos la raíz exacta.
+      \item Si $f(x_1)$ tiene el mismo signo que $f(a)$, reemplazamos $a := x_1$.
+      \item Si $f(x_1)$ tiene el mismo signo que $f(b)$, reemplazamos $b := x_1$.
+    \end{itemize}
+  \item Calculamos $x_2$ con el nuevo intervalo $[a,b]$ y repetimos.
+\end{enumerate}
 
-% $$
-% x_1 = b - \frac{f(b)(b-a)}{f(b) - f(a)}.
-% $$
+\paragraph{Ejemplo sencillo}
 
-% (Esta expresión es simétrica; también se puede escribir con $a$.)
+Queremos resolver $f(x) = x^2 - 4 = 0$ en $[1,3]$.
 
-% ---
+1. Valores \(f(1) = -3, \quad f(3) = 5\).
 
-% ## Iteraciones
+2. Primera aproximación:
 
-% 1. Calculamos $x_1$ con la fórmula anterior.
-% 2. Evaluamos $f(x_1)$.
+\begin{align*}
+  x_1 &= 3 - \frac{f(3)(3-1)}{f(3) - f(1)}\\
+      &= 3 - \frac{5 \cdot 2}{5 - (-3)}\\
+      &= 3 - \frac{10}{8}\\
+      &= 1.75.
+\end{align*}
+Como $f(1.75) < 0$, reemplazamos $a := 1.75$.
 
-%    * Si $f(x_1)=0$, encontramos la raíz exacta.
-%    * Si $f(x_1)$ tiene el mismo signo que $f(a)$, reemplazamos $a := x_1$.
-%    * Si $f(x_1)$ tiene el mismo signo que $f(b)$, reemplazamos $b := x_1$.
-% 3. Calculamos $x_2$ con el nuevo intervalo $[a,b]$ y repetimos.
-
-% ---
-
-% ## Diferencia con el método de bisección
-
-% * El método de bisección reduce el intervalo siempre a la mitad, sin importar la forma de $f$.
-% * En cambio, la posición falsa elige un punto más cercano a la raíz, usando la pendiente de la recta entre los extremos.
-%   Esto puede acelerar la convergencia en muchos casos, aunque si la función es muy curvada, puede quedarse “atascada” en un extremo (la convergencia es lineal, no siempre mejor que bisección).
-
-% ---
-
-% ## Ejemplo sencillo
-
-% Queremos resolver $f(x) = x^2 - 4 = 0$ en $[1,3]$.
-
-% 1. Valores iniciales:
-
-%    $$
-%    f(1) = -3, \quad f(3) = 5.
-%    $$
-
-% 2. Primera aproximación:
-
-%    $$
-%    x_1 = 3 - \frac{f(3)(3-1)}{f(3) - f(1)}
-%        = 3 - \frac{5 \cdot 2}{5 - (-3)}
-%        = 3 - \frac{10}{8}
-%        = 1.75.
-%    $$
-
-%    Como $f(1.75) < 0$, reemplazamos $a := 1.75$.
-
-% 3. Segunda aproximación:
-
-%    $$
-%    x_2 = 3 - \frac{f(3)(3-1.75)}{f(3) - f(1.75)}.
-%    $$
-
-%    Y continuamos.
-
+3. Segunda aproximación: \(x_2 = 3 - \frac{f(3)(3-1.75)}{f(3) - f(1.75)}\). Y continuamos.
