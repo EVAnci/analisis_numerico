@@ -1,0 +1,117 @@
+\subsection{Separación de raices}
+
+Por lo general para aplicar un método numérico necesitamos de una aproximación inicial de la raíz buscada o bien de un intervalo que contenga dicha raíz. \hl{Para separar en intervalos las raíces de una ecuación no lineal hay diferentes procedimientos}. Mencionamos:
+Tener presente una serie de resultados del análisis matemático, que facilitan el conocimiento de la ubicación de las raíces. Estos son:
+\begin{itemize}
+  \item Si $f(x)$ tiene distintos signos en dos puntos de abscisas $a$ y $b$, se anula por lo menos una vez en el intervalo $(a,b)$ y en general un número impar de veces.
+  \item Si $f(x)$ tiene igual signo en dos puntos de abscisas $a$ y $b$, puede no tener raíces en el intervalo $(a,b)$ o bien se anula un número par de veces.
+  \item Si $f(x)$ es constantemente creciente o decreciente en un intervalo $(a,b)$, es decir si la derivada tiene un signo determinado y el signo de $f(a)\neq$ signo de $f(b)$ existirá en dicho intervalo una única raíz, mientras que si el signo $f(a) =$ signo de $f(b)$ no hay raíz en dicho intervalo. 
+\end{itemize}
+En este punto veremos como es posible calcular intervalos parciales de un intervalo total, en cada uno de los cuales la derivada tiene un signo determinado. Para ello consideremos una función continua en un intervalo $(a,b)$ con $f'(x)$ continua como lo indica la siguiente figura:
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[scale=1]
+  % Draw equation as part of the TikZ picture
+
+  \draw (3,1.65) node {$f(x)$};
+  \draw [->,gray] (-0.5,0) -- (6.25,0) node [below] {\small $x$};
+  \draw [->,gray] (-0.25,-0.25) -- (-0.25,2) node [left] {\small $y$};
+
+  \draw [dashed] (0,0) to (0,0.4);
+  \draw [dashed] (6,0) to (6,-0.5);
+  % Draw a wavy curve through the (x_n)
+  \draw [semithick, red]  
+     (0,0.4) to [out=45,in=180] (0.5,1) 
+     to [out=0,in=180] (1.3,-0.6) 
+     to [out=0,in=180] (2,0.8) 
+     to [out=0,in=180] (2.5,0.2) 
+     to [out=0,in=180] (3.2,1.2) 
+     to [out=0,in=180] (4,0) 
+     to [out=0,in=180] (4.8,0.9)
+     to [out=0,in=180] (5.4,0.4)
+     to [out=0,in=120] (6,-0.5);
+
+  \fill (0,0) circle (1.6pt) node [below=5pt] {$a$};
+  \fill (6,0) circle (1.6pt) node [above=5pt] {$b$};
+  % Label the (x_n) with a loop
+  \foreach \n/\x/\y in {1/0.5/1, 3/2/0.8, 4/2.5/0.2, 5/3.2/1.2, 6/4/0, 7/4.8/0.9, 8/5.4/0.4}
+  {
+     \fill (\x,0) circle (1.6pt) node [below=3pt] {$a_{\n}$};
+     \draw [dashed, gray] (\x,0) to (\x,\y);
+     \draw [thin, gray] (\x-0.3,\y) to (\x+0.3,\y);
+  }
+  \fill (1.3,0) circle (1.6pt) node [above=3pt] {$a_2$};
+  \draw [dashed, gray] (1.3,0) to (1.3,-0.6);
+  \draw [thin, gray] (1,-0.6) to (1.6,-0.6);
+  \end{tikzpicture}
+  \caption{Función de ejemplo}
+  \label{fig:f_ejemplo}
+\end{figure}
+
+Consideremos, una función continua en un intervalo $(a,b)$ con $f'(x)$ se anula en los puntos \(a_1, a_2, \cdots, a_8\) en ellos la tangente a \(f(x)\) es paralela al eje \(x\) (máximos, mínimos, puntos de inflexión).
+
+Entre cada dos raíces de \(f'(x)\), la \(f(x)\) es creciente o decreciente, por lo tanto en el intervalo \((a_3,a_4)\) no hay ninguna raíz porque tienen el mismo signo.
+
+\paragraph{Ejercicio} separar las raíces de la ecuación \(x^3-3x-1=0\), \(f'(x)=3(x^2-1)\), por lo que \(f'(x)\) se anula en \(x=1\) y \(x=-1\), por ser \(f(-1)=1\) y \(f(1)=-3\), hay una sola raíz en \((-1,1)\). Además como \(f(0)=-1\) esa raíz se encuentra entre \((-1,0)\). Además si calculamos \(f(2) = 1\) y \(f(-2)=-3\), las tres raíces se encuentran en los siguientes intervalos: \((-2,-1),(-1,0)\) y \((1,2)\).
+
+\paragraph{Método semigráfico} Supongamos que estamos interesados en encontrar todas las raíces de la ecuación \(3x^2-e^x=0\), en esta situación podríamos graficar la función \(f(x)=3x^2\) y la función \(f(x)=e^x\) y donde se corten estarán las raíces de la ecuación \(3x^2-e^x=0\). Como muestra el gráfico \ref{fig:ejemplo_semigráfico}
+
+\paragraph{Método gráfico} Cuando tenemos la posibilidad de graficar la función como lo muestra el gráfico \ref{fig:ejemplo_grafico}.
+
+\begin{figure}[ht]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=6cm, height=6cm, 
+        xlabel={$x$},
+        ylabel={$y$},
+        xmin=-1, xmax=5,
+        ymin=-5, ymax=50,
+        axis lines=center,
+      ]
+        \addplot[blue, semithick, samples=50, domain=-1:5] {3*x^2};
+        \node[blue] at (axis cs:1.7,30) {$f(x)=3x^2$};
+        \addplot[red, semithick, samples=50, domain=-1:5] {exp(x)};
+        \node[red] at (axis cs:3.5,10) {$g(x)=e^x$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Funciones separadas}
+    \label{fig:ejemplo_semigráfico}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=6cm, height=6cm, 
+        xlabel={$x$},
+        ylabel={$y$},
+        xmin=-1, xmax=5,
+        ymin=-2.2, ymax=8.2,
+        axis lines=center,
+      ]
+        \node[teal] at (axis cs:2.3,7.5) {$f(x)=3x^2 - e^x$};
+        \addplot[teal, semithick, samples=80, domain=-1:5] {3*x^2-exp(x)};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Función original}
+    \label{fig:ejemplo_grafico}
+  \end{subfigure}
+  
+  \caption{Método semigráfico contra método gráfico}
+\end{figure}
+
+La mayoría de los métodos que calculan las raíces de una ecuación no lineal responden a la siguiente forma: \(x_{n+1}=g(X_n)\), para una función \(g\) adecuada y una aproximación conocida \(x_0\).
+
+Los métodos iterativos necesitan al menos una aproximación inicial de la raíz. La mayor cercanía de \(x_0\) mejora la posibilidad de convergencia del método.
+
+El problema de como tener una buena aproximación puede resolverse:
+\begin{enumerate}
+  \item Siguiendo un estudio analítico de la ecuación (tabla de valores)
+  \item Valiéndose del conocimiento que se tenga del problema.
+  \item Procedimiento gráfico que muestre el comportamiento de la función.
+\end{enumerate}
+
+Una regla práctica establece que, mientras más rápidamente converge un método a la raíz, se requiera una mejor estimación de \(x_0\). Es una buena idea iniciar el proceso con un método simple y mejorada \(x_0\) emplear un método de mayor velocidad de convergencia para aumentar la precisión.
