@@ -241,4 +241,92 @@ Partiendo de $x_0 = 3$:
 
 \subsubsection{Método de las tangentes}
 
+
+El método de las tangentes, también conocido como el método de Newton-Raphson-Fourier, es un procedimiento iterativo para encontrar raíces reales de una función \( f(x) \), siempre que \( f \) sea derivable. A partir de una estimación inicial \( x_0 \), se genera una sucesión definida por:
+
+\[
+x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}.
+\]
+
+Esta fórmula proviene de aproximar la función \( f(x) \) por la recta tangente en el punto \( x_n \). La intersección de esa recta con el eje \( x \) se toma como la siguiente aproximación \( x_{n+1} \).
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=10cm, height=6cm, 
+      ylabel={$y$},
+      xmin=-1.25, xmax=5,
+      ymin=-1.25, ymax=5,
+      axis lines=center,
+    ]
+      \addplot[blue, semithick, samples=50, domain=-1:5] {0.25*x^2-1};
+      \node[blue] at (axis cs:2,3) {$f(x)=\frac{1}{4}x^2-1$};
+      \addplot[red, thin, dashed, samples=10, domain=-1:5] {2*x-5};
+      \addplot[orange, thin, dashed, samples=10, domain=-1:5] {1.25*x-2.56};
+      \addplot[only marks, mark=*, mark size=1pt] coordinates {(2.5,0) (2,0)};
+      \node at (axis cs:2.5,0) [above right] {$x_1=2.5$};
+      \node at (axis cs:2,0) [above left] {$x_2 \approx 2$};
+    \end{axis}
+  \end{tikzpicture}
+\end{figure}
+
+\vspace{0.5em}
+\textbf{Deducción geométrica:} Sea \( y = f(x) \), y se considera la recta tangente en \( x_n \), de ecuación:
+
+\[
+y = f(x_n) + f'(x_n)(x - x_n).
+\]
+
+Buscamos el punto donde la tangente corta al eje \( x \), es decir, cuando \( y = 0 \):
+
+\[
+0 = f(x_n) + f'(x_n)(x_{n+1} - x_n) \quad \Rightarrow \quad x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}.
+\]
+
+\paragraph{Requisitos de aplicabilidad:}
+
+Para aplicar el método, se necesita que:
+
+\begin{itemize} 
+  \item \( f \) sea derivable en un entorno de la raíz buscada,
+  \item \( f'(\alpha) \ne 0 \), donde \( \alpha \) es la raíz,
+  \item La estimación inicial \( x_0 \) esté suficientemente cerca de \( \alpha \),
+  \item \( f'' \) exista y sea continua en un entorno de \( \alpha \) (para garantizar convergencia cuadrática).
+\end{itemize}
+
+\paragraph{Convergencia:}
+
+Si \( f \) es dos veces continuamente derivable y \( \alpha \) es una raíz simple (es decir, \( f(\alpha) = 0 \), \( f'(\alpha) \ne 0 \)), entonces, para \( x_0 \) suficientemente cercano a \( \alpha \), la sucesión \( (x_n) \) converge a \( \alpha \) y lo hace con \textbf{convergencia cuadrática}:
+
+\[
+\lim_{n \to \infty} \frac{|x_{n+1} - \alpha|}{|x_n - \alpha|^2} = \mu > 0.
+\]
+
+Esto significa que el número de cifras correctas se duplica aproximadamente en cada iteración, lo que convierte al método de Newton en uno de los más rápidos cuando se aplica correctamente.
+
+\subsubsection*{Ejemplo: hallar la raíz de \( f(x) = x^3 + x - 1 \)}
+
+Tomamos:
+\[
+f(x) = x^3 + x - 1, \qquad f'(x) = 3x^2 + 1.
+\]
+
+Aplicamos el método de Newton con \( x_0 = 0.5 \):
+
+\begin{align*}
+x_1 &= 0.5 - \frac{f(0.5)}{f'(0.5)} = 0.5 - \frac{0.5^3 + 0.5 - 1}{3(0.5)^2 + 1} = 0.5 - \frac{0.625 - 1}{0.75 + 1} \\
+&= 0.5 - \frac{-0.375}{1.75} \approx 0.5 + 0.2143 = 0.7143. \\
+x_2 &= 0.7143 - \frac{f(0.7143)}{f'(0.7143)} \approx 0.6832\cdots 
+\end{align*}
+
+Y así sucesivamente.
+
+\subsubsection*{Ventajas y desventajas}
+
+\begin{itemize}
+\item \textbf{Ventaja:} rápida convergencia (cuadrática) cerca de la raíz.
+\item \textbf{Desventaja:} requiere conocer y evaluar la derivada \( f'(x) \); si la estimación inicial está lejos o si la derivada se anula, el método puede diverger.
+\end{itemize}
+
 \subsubsection{Método de las secantes}
