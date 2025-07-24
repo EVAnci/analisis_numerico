@@ -5,7 +5,7 @@ A diferencia de los métodos cerrados que requieren de un intervalo que encierre
 \subsubsection{Método de punto fijo}
 
 
-El método de punto fijo (también llamado método de primer orden) es una técnica iterativa para aproximar una raíz de una función $f(x) = 0$, transformando el problema en la búsqueda de un punto fijo de otra función. La idea del método es:
+El método de punto fijo (también llamado método de primer orden) es una técnica iterativa para aproximar una raíz de una función $f(x) = 0$, transformando el problema en la búsqueda de un \textbf{punto fijo} de otra función. 
 
 Un punto fijo de una función $g(x)$ es un valor $\alpha$ que satisface:
 $$
@@ -15,87 +15,229 @@ Si tenemos $f(x) = 0$, podemos reformularlo como:
 $$
 x = g(x)
 $$
-para alguna función $g$ derivada de $f$. Por ejemplo, si $f(x) = x^2 - 4$, podemos escribir:
-$$
-x = g(x) = \frac{4}{x}
-$$
+para alguna función $g$ obtenida de $f$. Por ejemplo, si $f(x) = x^2 - 4$, podemos escribir:
+\begin{align*}
+  x^2 - 4 &= 0 \\
+  x\cdot x &= 4 \\ 
+  x &= \frac{4}{x} \quad \rightarrow \quad g(x) = \frac{4}{x}
+\end{align*}
 Entonces, una raíz de $f$ es también un punto fijo de $g$.
 
-En otras palabras, dada una ecuación $f(x) = 0$ tenemos que transformarla, en otra equivalente del tipo $x = g(x)$. En este caso se tiene que \(\alpha\) es raíz de $f(x) = 0 \Leftrightarrow f (\alpha) = 0 \Leftrightarrow \alpha =f (\alpha) \Leftrightarrow \alpha \text{ es raíz de } x = g(x)$.
+Para lograrlo disponemos de dos procedimientos:
+\begin{enumerate}
+  \item despejar $x$, o 
+  \item sumar $x$ a ambos miembros de $f(x) = 0$.
+\end{enumerate}
 
-Para lograrlo disponemos de dos procedimientos: despejar $x$, o sumar $x$ a ambos miembros de $f(x) = 0$.
+\subsubsection*{Condición de convergencia del método de punto fijo}
 
-Dada la aproximación $x_i$, la siguiente iteración se calcula con la fórmula $x_{i+1} = g (x_i)$.
+Dado un problema \( f(x) = 0 \), el método de punto fijo consiste en encontrar una función \( g(x) \) tal que
+\[
+f(x) = 0 \quad \Longleftrightarrow \quad x = g(x).
+\]
+La iteración se define por
+\[
+x_{n+1} = g(x_n),
+\]
+y bajo ciertas condiciones, la sucesión \( (x_n) \) converge a una raíz \( \alpha \) tal que \( \alpha = g(\alpha) \), es decir, un punto fijo de \( g \).
 
-Supongamos que la raíz verdadera es $x_r$ es decir $x_r = g (x_r)$. Restando las dos últimas ecuaciones tenemos $x_r - x_{i+1} = g (x_r) - g (x_i)$.
+Una condición suficiente para la convergencia local del método es:
+\begin{center}
+  \textit{Si existe un intervalo cerrado \( I \) que contiene a \( \alpha \), tal que:}
+  \begin{enumerate}
+    \item \( g \) es continua en \( I \),
+    \item \( g \) es derivable en \( I \),
+    \item \( |g'(x)| \le k < 1 \) para todo \( x \in I \),
+  \end{enumerate}
+  \textit{entonces, el método de punto fijo converge para cualquier \( x_0 \in I \).}
+\end{center}
 
-Por el teorema del valor medio para derivadas, sabemos que si \(g(x)\) es continua en \(\[a,b\]\) y diferenciable en \((a,b)\) entonces existe un \(\xi \in (a,b)\) tal que \(g'(\xi)=\frac{g(b)-g(a)}{b-a}\).
+La interpretación de esta condición es que si la pendiente de \( g \) es suficientemente ``suave'' (menor a 1 en valor absoluto), la iteración se acerca al punto fijo \( \alpha \). En cambio, si \( |g'(x)| \ge 1 \), puede ocurrir divergencia.
+
+\paragraph{Demostración de la tercera condición} 
+
+Dada una aproximación $x_i$, la siguiente iteración se calcula con la fórmula $x_{i+1} = g (x_i)$.
+
+Supongamos que la raíz verdadera es $x_r$ es decir $x_r = g (x_r)$ (ya que $x_r$ es un punto fijo de $g(x)$). Restando las dos últimas ecuaciones tenemos.
+\[
+  x_r - x_{i+1} = g(x_r) - g(x_i)
+\]
+
+Por el teorema del valor medio para derivadas, sabemos que si \(g(x)\) es continua en \([a,b]\) y diferenciable en \((a,b)\) (es decir, es una curva suave), entonces existe un \(\xi \in (a,b)\) tal que \(g'(\xi)=\frac{g(b)-g(a)}{b-a}\).
 
 En nuestro caso, existe \(\xi\) en el intervalo determinado por \(x_i\) y \(x_r\) tal que \(g(\xi) = \frac{g(x_r)-g(x_i)}{x_r-x_i}\), de aquí tenemos que:
 \[
   g(x_r) - g(x_i) = g'(\xi) (x_r-x_i) \quad \text{o bien} \quad x_r - x_{i+1} = g'(\xi) (x_r-x_i)
 \]
-tomando el valor en ambos lados:
+tomando el valor (aplicamos valor absoluto) en ambos lados:
 \[
   \left\lvert x_r - x_{i+1}\right\rvert = \left\lvert g'(\xi)\right\rvert \left\lvert x_r - x_i\right\rvert
 \]
 Observe que el término \(\lvert x_r -x_{i+1} \rvert\) es el error absoluto en la iteración \(i+1\) mientras que \(\lvert x_r - x_i \rvert\) corresponde al error absoluto en la iteración \(i\). Por lo tanto, solamente si \(g'(\xi) < 1\), entonces se disminuirá el error en la siguiente iteración (convergencia), de lo contrario irá en aumento (diverge).
 
+\subsubsection*{Ejemplo sin conocer la raíz exacta}
 
-paragraph{}2. Iteración del método
+Sea la ecuación:
+\[
+f(x) = x^3 + x - 1 = 0.
+\]
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        width=6cm, height=6cm, 
+        xlabel={$x$},
+        ylabel={$y$},
+        xmin=-1.25, xmax=2.25,
+        ymin=-1.25, ymax=2.25,
+        axis lines=center,
+      ]
+        \addplot[blue, semithick, samples=35, domain=-1:2] {x^3 + x - 1};
+    \end{axis}
+  \end{tikzpicture}
+\end{figure}
+
+Queremos aplicar el método de punto fijo. Una forma de obtener \( g(x) \) es despejando \( x \):
+\[
+x = 1 - x^3 \quad \Longrightarrow \quad g(x) = 1 - x^3.
+\]
+
+Estudiamos ahora si esta elección de \( g \) cumple las condiciones de convergencia.
+
+Derivamos:
+\[
+g'(x) = -3x^2
+\]
+
+Buscamos un intervalo que contenga la raíz. Observamos que
+\[
+f(0) = -1 < 0, \quad f(1) = 1 > 0 \quad \Rightarrow \quad \text{hay una raíz en } (0,1)
+\]
+
+Estudiamos el valor de \( |g'(x)| \) en \( [0,1] \):
+\[
+|g'(x)| = 3x^2 \le 3 \cdot 1^2 = 3
+\]
+
+Este valor es mayor que 1, por lo tanto no se garantiza la convergencia del método en este caso.
+
+Veamos ahora otra elección más adecuada. Supongamos que reescribimos:
+\[
+x = \sqrt[3]{1 - x} \quad \Rightarrow \quad g(x) = \sqrt[3]{1 - x}
+\]
+
+Derivamos:
+\[
+g'(x) = \frac{d}{dx} (1 - x)^{1/3} = \frac{-1}{3 (1 - x)^{2/3}}
+\]
+Ahora, no podemos usar el intervalo \([0,1]\), ya que \(g'(x)\) no está definida en \(x=1\). Sin embargo podemos modificar el intervalo, evaluemos \(f(0.8)\):
+\[
+  f(0.8) = (0.8)^3 + 0.8 - 1 = 0.312 
+\]
+Entonces podemos reemplazar el intervalo \([0,1]\) por \([0,0.8]\). Veamos gráficamente a \(g(x)\) y su derivada:
+\begin{figure}[ht]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=6cm, height=6cm, 
+        xlabel={$x$},
+        ylabel={$y$},
+        xmin=-1.25, xmax=2.25,
+        ymin=-1.25, ymax=2.25,
+        axis lines=center,
+      ] 
+      \addplot[red, semithick, samples=80, domain=-1:1]
+          { (1 - x)^(1/3) };
+        \addplot[red, semithick, samples=80, domain=1:2]
+          { -((x - 1)^(1/3)) };
+      \end{axis}
+    \end{tikzpicture}
+    \caption{\(g(x)=\sqrt[3]{1-x}\)}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=6cm, height=6cm, 
+        xlabel={$x$},
+        ylabel={$y$},
+        xmin=-1.75, xmax=1.5,
+        ymin=-1.75, ymax=1.5,
+        axis lines=center,
+      ]
+        \addplot[teal, semithick, samples=100, domain=-2:1] {-1/(3*(1-x)^(2/3))};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{$ g'(x)=\frac{-1}{3(1-x)^{2/3}} $}
+  \end{subfigure}
+  
+  \caption{Vista gráfica de $g(x)$ y $g'(x)$}
+\end{figure}
+
+\noindent Si vemos a \(g'(x)\), observamos que en el intervalo \( [0, 0.8] \), el denominador se mantiene positivo y, si tomamos el valor absoluto:
+\[
+|g'(x)| = \frac{1}{3 (1 - x)^{2/3}}
+\]
+
+En particular, evaluando en \( x = 0.5 \), se tiene:
+\[
+|g'(0.5)| = \frac{1}{3 \cdot (0.5)^{2/3}} \approx \frac{1}{3 \cdot 0.63} \approx 0.53
+\]
+
+Como este valor es menor que 1 y la derivada es continua, podemos acotar la derivada en un intervalo alrededor de \( x = 0.5 \) y concluir que el método converge en dicho intervalo.
+
+Aunque no conozcamos exactamente la raíz \( \alpha \), podemos garantizar la convergencia del método de punto fijo verificando que \( |g'(x)| < 1 \) en un intervalo donde sepamos que se encuentra la raíz. Para eso, basta:
+\begin{itemize}
+\item Aproximar la raíz (por ejemplo, con el Método de Bolzano),
+\item Evaluar la derivada \( g'(x) \) en ese intervalo,
+\item Asegurar que su valor absoluto está acotado por una constante menor que 1.
+\end{itemize}
+
+\subsubsection*{2. Iteración del método}
 
 A partir de un valor inicial $x_0$ (una estimación inicial), generamos una sucesión:
-
 $$
 x_{n+1} = g(x_n),
 $$
-
 con la esperanza de que $x_n \to \alpha$, donde $\alpha$ es un punto fijo.
 
----
-
-paragraph{}3. Condición de convergencia
+\subsubsection*{3. Condición de convergencia}
 
 El método converge si $g$ es una contracción en un intervalo que contiene $\alpha$.
 En términos prácticos:
+\begin{itemize}
+  \item Si $g$ es continua en $[a,b]$,
+  \item $g([a,b]) \subset [a,b]$ (la función no sale del intervalo),
+  \item Y $|g'(x)| < 1$ para todo $ x \in [a,b]$, entonces la iteración $x_{n+1} = g(x_n)$ converge al único punto fijo $\alpha \in [a,b]$.
+\end{itemize}
 
-* Si $g$ es continua en $[a,b]$,
-* $g([a,b]) \subset [a,b]$ (la función no sale del intervalo),
-* Y $|g'(x)| < 1$ para todo $ x \in [a,b]$,
-
-entonces la iteración $x_{n+1} = g(x_n)$ converge al único punto fijo $\alpha \in [a,b]$.
-
----
-
-paragraph{}4. Error y velocidad de convergencia
+\subsubsection*{4. Error y velocidad de convergencia}
 
 Si $g$ es diferenciable y $|g'(\alpha)| = \lambda < 1$, se puede estimar el error:
-
 $$
 |x_{n+1} - \alpha| \le \lambda |x_n - \alpha|.
 $$
-
 Esto muestra que la convergencia es lineal, con razón $\lambda$.
 
----
-
-paragraph{}5. Ejemplo simple
+\subsubsection*{5. Ejemplo simple}
 
 Queremos resolver $f(x) = x^2 - 4 = 0$, cuya raíz positiva es $\alpha = 2$.
 
 Podemos reformularla como:
-
 $$
 x = g(x) = \frac{x + \frac{4}{x}}{2},
 $$
-
 (esto es, en realidad, el método de Newton para $x^2-4$, pero cumple la forma $x=g(x)$).
 
 Partiendo de $x_0 = 3$:
-
-* $x_1 = g(3) = \frac{3 + \frac{4}{3}}{2} \approx 2.1667$,
-* $x_2 = g(x_1) = \frac{2.1667 + \frac{4}{2.1667}}{2} \approx 2.0064$,
-* $x_3 = g(x_2) \approx 2.0000.$
+\begin{itemize}
+  \item $x_1 = g(3) = \frac{3 + \frac{4}{3}}{2} \approx 2.1667$,
+  \item $x_2 = g(x_1) = \frac{2.1667 + \frac{4}{2.1667}}{2} \approx 2.0064$,
+  \item $x_3 = g(x_2) \approx 2.0000.$
+\end{itemize}
 
 \subsubsection{Método de las tangentes}
 

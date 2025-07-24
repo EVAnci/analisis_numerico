@@ -1,5 +1,94 @@
 # Programas para la calculadora Casio CFX-9850G
 
+Estos programas son para análisis numérico. Tienen algunos requisitos antes de poder ser usados.
+
+Se usarán los siguientes símbolos importantes
+- `↲` indica un salto de linea. Tecla `EXE`
+- `⊳` indica output. Apartado `PRGM`, `F5`
+
+## Jacobi
+
+Este programa requiere una lista del tamaño de la matriz asociada. Digamos si la matriz asociada al SEL es de $3\times 3$ entonces se requiere una lista de tamaño 3.
+
+```json
+Fill(0,List 1)↲
+"VARS 0,0,0"↲
+X→0:Y→0:Z→0 ↲                       # Se colocan 3 variables en cero. Si el sistema tiene 4 variables se añade 1
+"ITERATIONS":?→C↲
+For 1→I To C↲
+"ITERATION":I⊳
+(1/a_11)×(b_1 - a_12 Y - a_13 Z)→S⊳ # Se despeja X
+(1/a_22)×(b_2 - a_21 X - a_23 Z)→T⊳  # Se despeja Y
+(1/a_33)×(b_3 - a_31 X - a_32 Y)→U⊳  # Se despeja Z
+Abs (S-X)→List 1[1]↲
+Abs (T-Y)→List 1[2]↲
+Abs (U-Z)→List 1[3]↲
+"ERR"↲
+Max(List 1)⊳
+S→X:T→Y:U→Z↲
+Next↲
+"EOF"
+```
+
+## Gauss Seidel
+
+Del mismo modo que Jacobi:
+
+```json
+Fill(0,List 1)↲
+"VARS 0,0,0"↲
+X→0:Y→0:Z→0 ↲                       # Se colocan 3 variables en cero. Si el sistema tiene 4 variables se añade 1
+"ITERATIONS":?→C↲
+For 1→I To C↲
+"ITERATION":I⊳
+X→S:Y→T:Z→U↲
+(1/a_11)×(b_1 - a_12 Y - a_13 Z)→X⊳  # Se despeja X
+(1/a_22)×(b_2 - a_21 X - a_23 Z)→Y⊳  # Se despeja Y
+(1/a_33)×(b_3 - a_31 X - a_32 Y)→Z⊳  # Se despeja Z
+Abs (X-S)→List 1[1]↲
+Abs (Y-T)→List 1[2]↲
+Abs (Z-U)→List 1[3]↲
+"ERR"↲
+Max(List 1)⊳
+Next↲
+"EOF"
+```
+
+## Condicionamiento Norma 1
+
+En este programa se usa `Mat→List(A,I)`. Esto se obtiene con la siguiente combinación de teclas:
+1. `OPTN`
+2. `F2`
+3. `F2`
+Básicamente con esto se entra al entorno matriz, y se busca la iésima fila.
+
+```json
+"DIM SEL":?→K↲
+Fill(0,List 1)↲
+Fill(0,List 2)↲
+"MAT A":Mat A⊳
+For 1→I To K↲
+Sum Abs Mat→List(A,I)⊳
+Ans→List 1[I]↲
+Next↲
+Fill(0,Mat B)↲
+"MAT A⁻¹":Mat A⁻¹→Mat B↲
+Mat B⊳
+For 1→I To K↲
+Sum Abs Mat→List(B,I)⊳
+Ans→List 2[I]↲
+Next↲
+"CONDICIONAM"↲
+Max(List 1)×Max(List 2)⊳
+"EOF"
+```
+
+## Ecuaciones no lineales
+
+### Método de Bolzano
+
+Este programa requiere que se carge la función a aproximar en otro programa que se llame "FUNC ENL"
+
 ```json
 "INTERVALO INF"?->A
 "INTERVALO SUP"?->B
