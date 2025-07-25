@@ -31,7 +31,7 @@ Para lograrlo disponemos de dos procedimientos:
 
 \subsubsection*{Condición de convergencia del método de punto fijo}
 
-Dado un problema \( f(x) = 0 \), el método de punto fijo consiste en encontrar una función \( g(x) \) tal que
+Como ya vimos, dado un problema \( f(x) = 0 \), el método de punto fijo consiste en encontrar una función \( g(x) \) tal que
 \[
 f(x) = 0 \quad \Longleftrightarrow \quad x = g(x).
 \]
@@ -41,7 +41,7 @@ x_{n+1} = g(x_n),
 \]
 y bajo ciertas condiciones, la sucesión \( (x_n) \) converge a una raíz \( \alpha \) tal que \( \alpha = g(\alpha) \), es decir, un punto fijo de \( g \).
 
-Una condición suficiente para la convergencia local del método es:
+Una condición suficiente para la convergencia \textbf{local} del método es:
 \begin{center}
   \textit{Si existe un intervalo cerrado \( I \) que contiene a \( \alpha \), tal que:}
   \begin{enumerate}
@@ -65,7 +65,7 @@ Supongamos que la raíz verdadera es $x_r$ es decir $x_r = g (x_r)$ (ya que $x_r
 
 Por el teorema del valor medio para derivadas, sabemos que si \(g(x)\) es continua en \([a,b]\) y diferenciable en \((a,b)\) (es decir, es una curva suave), entonces existe un \(\xi \in (a,b)\) tal que \(g'(\xi)=\frac{g(b)-g(a)}{b-a}\).
 
-En nuestro caso, existe \(\xi\) en el intervalo determinado por \(x_i\) y \(x_r\) tal que \(g(\xi) = \frac{g(x_r)-g(x_i)}{x_r-x_i}\), de aquí tenemos que:
+En nuestro caso, existe \(\xi\)\footnote{\(\xi\): letra griega \textit{xi}.} en el intervalo determinado por \(x_i\) y \(x_r\) tal que \(g'(\xi) = \frac{g(x_r)-g(x_i)}{x_r-x_i}\), de aquí tenemos que:
 \[
   g(x_r) - g(x_i) = g'(\xi) (x_r-x_i) \quad \text{o bien} \quad x_r - x_{i+1} = g'(\xi) (x_r-x_i)
 \]
@@ -259,7 +259,7 @@ Vea esta similitud: ¿Qué pasa si decimos que llamamos \(g(x)=x_n - \frac{f(x_n
 
 La fórmula \ref{eq:newton_raphson_fourier} proviene de aproximar la función \( f(x) \) por la recta tangente en el punto \( x_n \). La intersección de esa recta con el eje \( x \) se toma como la siguiente aproximación \( x_{n+1} \).
 
-Supongamos la función \(f(x)= \frac{1}{4}x^2-1\) cuyas raíces son \(-2\) y \(2\). Digamos que queremos aproximar la raíz \(\alpha = 2\) y sabemos que se encuentra en el intervalo \([1,4]\). Al tomar \(x_0 = 4\), y aproximar con dos iteraciónes resulta:
+Supongamos la función \(f(x)= \frac{1}{4}x^2-1\) cuyas raíces son \(-2\) y \(2\). Digamos que queremos aproximar la raíz \(\alpha = 2\) y sabemos que se encuentra en el intervalo \([1,4]\). Al tomar \(x_0 = 4\), y aproximar con dos iteraciones, se obtiene el resultado de la figura \ref{fig:ej_aprox_nrf}
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}
@@ -280,6 +280,7 @@ Supongamos la función \(f(x)= \frac{1}{4}x^2-1\) cuyas raíces son \(-2\) y \(2
     \end{axis}
   \end{tikzpicture}
   \caption{Con dos iteraciones se ha obtenido prácticamente el valor de la raíz, con un error muy pequeño comparado con otros métodos}
+  \label{fig:ej_aprox_nrf}
 \end{figure}
 
 \vspace{0.5em}
@@ -310,7 +311,7 @@ Para aplicar el método, se necesita que:
 
 Para poder aplicar el método es necesario conocer un valor de la función en la cercanía de la raíz y que cumpla con la condición de convergencia \((\lvert g'(x) \rvert < 1)\), ya que el método de las tangentes puede verse como un caso particular de punto fijo.
 
-En general si conocemos un punto solamente en la vecindad de la raíz, debemos estudiar la convergencia, es decir, \(\lvert g'(x) \rvert < 1\). Entonces:
+En general si conocemos solamente un punto en la vecindad de la raíz, debemos estudiar la convergencia, es decir, \(\lvert g'(x) \rvert < 1\). Entonces:
 \begin{align*}
   g(x) = x - \frac{f(x)}{f'(x)} \quad \Rightarrow \quad g'(x) = 1 - \frac{f'(x)^2 - f(x) \cdot f''(x)}{f'(x)^2}\\ 
   \text{luego:} \quad g'(x) = 1-\frac{f'(x)^2}{f'(x)^2}+\frac{f(x) \cdot f''(x)}{f'(x)^2}  =\frac{f(x) \cdot f''(x)}{f'(x)^2} \\ 
@@ -358,8 +359,8 @@ Para verlo más explícito:
   \item Si $f(x)$ es cóncava hacia abajo y está bajo el eje ($f < 0$, $f'' < 0$), pasa lo mismo.
   \item Pero si $f(x)$ y $f''(x)$ tienen signos opuestos, la tangente se aleja y puede provocar divergencia.
 \end{itemize}
-Por ejemplo, obsérvese el siguiente gráfico, donde la sucesión diverge:
 
+Por ejemplo, obsérvese la figura \ref{fig:newton_divergente}, donde la sucesión diverge.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}
@@ -404,6 +405,7 @@ Por ejemplo, obsérvese el siguiente gráfico, donde la sucesión diverge:
     \end{axis}
   \end{tikzpicture}
   \caption{Ejemplo donde el método de Newton-Raphson diverge: la sucesión oscila y se aleja de la raíz \(x = 0\)}
+  \label{fig:newton_divergente}
 \end{figure}
 
 Si analizamos la condición en \(x_0=1\) y comprobamos el criterio suficiente de convergencia tenemos:
@@ -436,3 +438,88 @@ Y así sucesivamente.
 \end{itemize}
 
 \subsubsection{Método de las secantes}
+
+Continuemos con el método de las secantes, que puede considerarse una variante del método de Newton-Raphson, pero evita la necesidad de calcular la derivada explícitamente.
+
+Dada una función $f \colon [a,b] \to \mathbb{R}$ continua, el método de las secantes es un procedimiento iterativo que, partiendo de dos aproximaciones iniciales $x_0$ y $x_1$, genera una sucesión de valores $(x_n)$ que tienden a una raíz de la ecuación $f(x) = 0$, bajo ciertas condiciones.
+
+\subsubsection*{Fórmula de recurrencia}
+
+$$
+x_{n+1} = x_n - f(x_n) \cdot \frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}
+$$
+
+Esta fórmula se obtiene al aproximar la derivada $f'(x_n)$ mediante la pendiente de la recta secante que une los puntos $(x_{n-1}, f(x_{n-1}))$ y $(x_n, f(x_n))$, es decir, una derivada numérica.
+
+También es válida la forma:
+\[
+  x_{n+1} = x_{n-1} - f(x_{n-1}) \frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}
+\]
+
+En lugar de construir una tangente (como en Newton-Raphson), se construye una secante entre dos puntos anteriores de la función. La intersección de esta secante con el eje $x$ se toma como la nueva aproximación $x_{n+1}$.
+
+Esto permite utilizar el método incluso en funciones cuya derivada sea desconocida o costosa de evaluar.
+
+\subsubsection*{Convergencia}
+
+El método de las secantes tiene orden de convergencia superlineal, aproximadamente igual a:
+$$
+\alpha = \frac{1 + \sqrt{5}}{2} \approx 1.618
+$$
+
+Es decir, converge más lentamente que Newton-Raphson (que es cuadrático), pero más rápidamente que el método de bisección (que es lineal). Sin embargo, no garantiza convergencia si las condiciones iniciales no son adecuadas o si $f(x_n) - f(x_{n-1}) = 0$ en algún paso.
+
+\subsubsection*{Condición suficiente para aplicar el método}
+
+A diferencia del método de Newton, aquí no se requiere derivabilidad, pero sí:
+\begin{itemize}
+  \item $f$ continua en un intervalo que contenga la raíz,
+  \item Elección de $x_0$ y $x_1$ suficientemente cercanos a la raíz,
+  \item Que $f(x_n) \neq f(x_{n-1})$ en cada paso.
+\end{itemize}
+
+\subsubsection*{Ejemplo}
+
+Supongamos la función \(f(x) = \ln x -1\). Esta función tiene una raíz real positiva en \(x=e\approx 2.718\).
+
+Vamos a tomar como aproximaciones iniciales \(x_0= 1.5\) y \(x_1=3\). A partir de ahí, aplicaremos la formula de recurrencia.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=12cm, height=7cm,
+      xmin=0.5, xmax=4,
+      ymin=-1, ymax=2,
+      axis lines=center,
+      xlabel={$x$}, ylabel={$y$},
+      samples=100,
+      legend pos=south east,
+      domain=0.5:4,
+      grid=both,
+    ]
+      % Gráfica de f(x)
+      \addplot[blue, thick] {ln(x) - 1};
+      \addlegendentry{$f(x) = \ln x - 1$}
+
+      % Puntos iniciales
+      \addplot[only marks, mark=*, mark size=2pt] coordinates {(1.5,{ln(1.5)-1}) (3,{ln(3)-1})};
+      \node at (axis cs:1.5,-0.6) [below] {$x_0$};
+      \node at (axis cs:3,0.1) [above] {$x_1$};
+
+      % Secante entre x0 y x1
+      \addplot[red, dashed, domain=1.2:3.2] 
+        {(ln(3)-1)-(ln(3)-1 - (ln(1.5)-1))/(3 - 1.5)*(3 - x)};
+      \addlegendentry{Secante \(x_0,x_1\)}
+
+      % Intersección con eje x (x2)
+      \addplot[only marks, mark=*, mark size=2pt, color=orange] coordinates {(2.63, 0)};
+      \node at (axis cs:2.63,0) [below right] {$x_2$};
+
+      % Línea vertical hasta la curva (opcional)
+      \addplot[dashed, gray] coordinates {(2.63,0) (2.63,{ln(2.63)-1})};
+      \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(2.63,{ln(2.63)-1})};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Primera iteración del método de las secantes para \( f(x) = \ln x - 1 \). La raíz exacta es \( x = e \approx 2.718 \)}
+\end{figure}
