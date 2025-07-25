@@ -1,0 +1,87 @@
+\section{Interpolación}
+
+La interpolación es una de las formas de aproximación de funciones que permite obtener datos exactos, o aproximados con un cierto error, a partir de un conjunto discreto de puntos, o de una función mucho más compleja.
+
+\subsubsection{Interpolación lineal}
+
+Sea una función \(f(x)\) dada por una tabla:
+\begin{center}
+  \begin{tabular}[c|c]
+    $x$ & $f(x)$ \\
+    \hline \\ 
+    $x_1$ & $f(x_1)$ \\
+    $x_2$ & $f(x_2)$ \\
+    \vdots & \vdots \\ 
+    $x_n$ & $f(x_n)$ \\
+  \end{tabular}
+\end{center}
+o por un conjunto de operaciones $f()$, se desea aproximar dicha función mediante una \textbf{recta} en el intervalo \([x_{i-1},x_i]\)
+
+
+\begin{figure}[ht]
+  \centering
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+      \begin{tikzpicture}[scale=1]
+      % Draw equation as part of the TikZ picture
+
+      \draw (3,1.65) node {$f(x)$};
+      \draw [->,gray] (-0.5,0) -- (6.25,0) node [below] {\small $x$};
+      \draw [->,gray] (-0.25,-0.25) -- (-0.25,2) node [left] {\small $y$};
+
+      \draw [dashed] (0,0) to (0,0.4);
+      \draw [dashed] (6,0) to (6,-0.5);
+      % Draw a wavy curve through the (x_n)
+      \draw [semithick, red]  
+         (0,0.4) to [out=45,in=180] (0.5,1) 
+         to [out=0,in=180] (1.3,-0.6) 
+         to [out=0,in=180] (2,0.8) 
+         to [out=0,in=180] (2.5,0.2) 
+         to [out=0,in=180] (3.2,1.2) 
+         to [out=0,in=180] (4,0) 
+         to [out=0,in=180] (4.8,0.9)
+         to [out=0,in=180] (5.4,0.4)
+         to [out=0,in=120] (6,-0.5);
+
+      \fill (0,0) circle (1.6pt) node [below=5pt] {$a$};
+      \fill (6,0) circle (1.6pt) node [above=5pt] {$b$};
+      % Label the (x_n) with a loop
+      \foreach \n/\x/\y in {1/0.5/1, 3/2/0.8, 4/2.5/0.2, 5/3.2/1.2, 6/4/0, 7/4.8/0.9, 8/5.4/0.4}
+      {
+         \fill (\x,0) circle (1.6pt) node [below=3pt] {$a_{\n}$};
+         \draw [dashed, gray] (\x,0) to (\x,\y);
+         \draw [thin, gray] (\x-0.3,\y) to (\x+0.3,\y);
+      }
+      \fill (1.3,0) circle (1.6pt) node [above=3pt] {$a_2$};
+      \draw [dashed, gray] (1.3,0) to (1.3,-0.6);
+      \draw [thin, gray] (1,-0.6) to (1.6,-0.6);
+      \end{tikzpicture}
+    \caption{Funciones separadas}
+    \label{fig:ejemplo_semigráfico}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=6cm, height=6cm, 
+        xlabel={$x$},
+        ylabel={$y$},
+        xmin=-1, xmax=5,
+        ymin=-2.2, ymax=8.2,
+        axis lines=center,
+      ]
+        \node[teal] at (axis cs:2.3,7.5) {$f(x)=3x^2 - e^x$};
+        \addplot[teal, semithick, samples=80, domain=-1:5] {3*x^2-exp(x)};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Función original}
+    \label{fig:ejemplo_grafico}
+  \end{subfigure}
+  
+  \caption{Método semigráfico contra método gráfico}
+\end{figure}
