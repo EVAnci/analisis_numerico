@@ -464,20 +464,32 @@ A diferencia del método de Newton, aquí no se requiere derivabilidad, pero sí
 
 Supongamos la función \(f(x) = \ln x -1\). Esta función tiene una raíz real positiva en \(x=e\approx 2.718\).
 
-Vamos a tomar como aproximaciones iniciales \(x_0= 1.5\) y \(x_1=3\). A partir de ahí, aplicaremos la formula de recurrencia.
+Vamos a tomar como aproximaciones iniciales \(x_1= 1.5\) y \(x_2=3\).
+Para poder aplicar la formula de recurrencia necesitamos calcular \(f(x_1)\) y \(f(x_2)\):
+\[
+f(1.5) = \ln(1.5) -1 \approx -0.5945 \qquad f(3) = \ln(3) -1 \approx 0.0986
+\]
+Con ello vemos que: i) hay al menos una raíz en ese intervalo ii) al ver su derivada \((f'(x) = \frac{1}{x})\) notamos que solo hay una raíz.
 
+A partir de ahí, aplicaremos la formula de recurrencia.
+\begin{align*}
+  x_3 = x_2 - f(x_2) \frac{x_2 - x_1}{f(x_2)-f(x_1)} \approx 2.7866 \\
+  x_4 = x_3 - f(x_3) \frac{x_3 - x_2}{f(x_3)-f(x_2)} \approx 2.7148 \\
+  x_5 = x_4 - f(x_4) \frac{x_4 - x_3}{f(x_4)-f(x_3)} \approx 2.7183 \\
+\end{align*}
+Y así podemos continuar hasta la condición de parada que se haya impuesto, ya sea un error \(\varepsilon\) o una cantidad de iteraciones \(n\).
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}
     \begin{axis}[
       width=12cm, height=7cm,
-      xmin=0.5, xmax=4,
-      ymin=-1, ymax=2,
+      xmin=1, xmax=4,
+      ymin=-1, ymax=0.5,
       axis lines=center,
       xlabel={$x$}, ylabel={$y$},
       samples=100,
       legend pos=south east,
-      domain=0.5:4,
+      domain=1:4,
       grid=both,
     ]
       % Gráfica de f(x)
@@ -486,17 +498,17 @@ Vamos a tomar como aproximaciones iniciales \(x_0= 1.5\) y \(x_1=3\). A partir d
 
       % Puntos iniciales
       \addplot[only marks, mark=*, mark size=2pt] coordinates {(1.5,{ln(1.5)-1}) (3,{ln(3)-1})};
-      \node at (axis cs:1.5,-0.6) [below] {$x_0$};
-      \node at (axis cs:3,0.1) [above] {$x_1$};
+      \node at (axis cs:1.5,-0.6) [below] {$x_1$};
+      \node at (axis cs:3,0.1) [above] {$x_2$};
 
       % Secante entre x0 y x1
       \addplot[red, dashed, domain=1.2:3.2] 
         {(ln(3)-1)-(ln(3)-1 - (ln(1.5)-1))/(3 - 1.5)*(3 - x)};
-      \addlegendentry{Secante \(x_0,x_1\)}
+      \addlegendentry{Secante \(x_1,x_2\)}
 
       % Intersección con eje x (x2)
       \addplot[only marks, mark=*, mark size=2pt, color=orange] coordinates {(2.63, 0)};
-      \node at (axis cs:2.63,0) [below right] {$x_2$};
+      \node at (axis cs:2.63,0) [below right] {$x_3$};
 
       % Línea vertical hasta la curva (opcional)
       \addplot[dashed, gray] coordinates {(2.63,0) (2.63,{ln(2.63)-1})};
@@ -504,4 +516,6 @@ Vamos a tomar como aproximaciones iniciales \(x_0= 1.5\) y \(x_1=3\). A partir d
     \end{axis}
   \end{tikzpicture}
   \caption{Primera iteración del método de las secantes para \( f(x) = \ln x - 1 \). La raíz exacta es \( x = e \approx 2.718 \)}
+  \label{fig:ejemplo_secantes}
 \end{figure}
+En la figura \ref{fig:ejemplo_secantes} se puede apreciar que el punto de color anaranjado correspondiente a la primera iteración se acerca al punto donde la función corta al eje de las \(x\). Por conveniencia y espacio en el gráfico se ha decidido no hacer todas las iteraciones, pero analíticamente se puede ver que el método converge a la raíz.
