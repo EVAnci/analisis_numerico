@@ -44,19 +44,27 @@ y bajo ciertas condiciones, la sucesión \( (x_n) \) converge a una raíz \( \al
 Una condición suficiente para la convergencia \textbf{local} del método es:
 \begin{center}
   \textit{Si existe un intervalo cerrado \( I \) que contiene a \( \alpha \), tal que:}
-  \begin{enumerate}
-    \item \( g \) es continua en \( I \),
-    \item \( g \) es derivable en \( I \),
-    \item \( |g'(x)| \le k < 1 \) para todo \( x \in I \),
-  \end{enumerate}
+ 
+  i) \( g \) \textit{es continua en} \( I \),
+  
+  ii) \( g \) \textit{es derivable en} \( I \),
+  
+  iii) \( |g'(x)| \le k < 1 \) \textit{para todo} \( x \in I \),
+  
   \textit{entonces, el método de punto fijo converge para cualquier \( x_0 \in I \).}
 \end{center}
 
 La interpretación de esta condición es que si la pendiente de \( g \) es suficientemente ``suave'' (menor a 1 en valor absoluto), la iteración se acerca al punto fijo \( \alpha \). En cambio, si \( |g'(x)| \ge 1 \), puede ocurrir divergencia.
 
+En la práctica usualmente se verifica que:
+\[
+  \lvert g(x) \rvert < 1
+\]
+Si esto se cumple, entonces, en general, el método converge en el intervalo.
+
 \paragraph{Demostración de la tercera condición} 
 
-Dada una aproximación $x_i$, la siguiente iteración se calcula con la fórmula $x_{i+1} = g (x_i)$.
+Sabemos que, dada una aproximación $x_i$, la siguiente iteración se calcula con la fórmula $x_{i+1} = g (x_i)$.
 
 Supongamos que la raíz verdadera es $x_r$ es decir $x_r = g (x_r)$ (ya que $x_r$ es un punto fijo de $g(x)$). Restando las dos últimas ecuaciones tenemos.
 \[
@@ -65,7 +73,7 @@ Supongamos que la raíz verdadera es $x_r$ es decir $x_r = g (x_r)$ (ya que $x_r
 
 Por el teorema del valor medio para derivadas, sabemos que si \(g(x)\) es continua en \([a,b]\) y diferenciable en \((a,b)\) (es decir, es una curva suave), entonces existe un \(\xi \in (a,b)\) tal que \(g'(\xi)=\frac{g(b)-g(a)}{b-a}\).
 
-En nuestro caso, existe \(\xi\)\footnote{\(\xi\): letra griega \textit{xi}.} en el intervalo determinado por \(x_i\) y \(x_r\) tal que \(g'(\xi) = \frac{g(x_r)-g(x_i)}{x_r-x_i}\), de aquí tenemos que:
+En nuestro caso, existe \(\xi\) en el intervalo\footnote{\(\xi\): letra griega \textit{xi}.} determinado por \(x_i\) y \(x_r\) tal que \(g'(\xi) = \frac{g(x_r)-g(x_i)}{x_r-x_i}\), de aquí tenemos que:
 \[
   g(x_r) - g(x_i) = g'(\xi) (x_r-x_i) \quad \text{o bien} \quad x_r - x_{i+1} = g'(\xi) (x_r-x_i)
 \]
@@ -196,33 +204,7 @@ Aunque no conozcamos exactamente la raíz \( \alpha \), podemos garantizar la co
 \item Asegurar que su valor absoluto está acotado por una constante menor que 1.
 \end{itemize}
 
-\subsubsection*{2. Iteración del método}
-
-A partir de un valor inicial $x_0$ (una estimación inicial), generamos una sucesión:
-$$
-x_{n+1} = g(x_n),
-$$
-con la esperanza de que $x_n \to \alpha$, donde $\alpha$ es un punto fijo.
-
-\subsubsection*{3. Condición de convergencia}
-
-El método converge si $g$ es una contracción en un intervalo que contiene $\alpha$.
-En términos prácticos:
-\begin{itemize}
-  \item Si $g$ es continua en $[a,b]$,
-  \item $g([a,b]) \subset [a,b]$ (la función no sale del intervalo),
-  \item Y $|g'(x)| < 1$ para todo $ x \in [a,b]$, entonces la iteración $x_{n+1} = g(x_n)$ converge al único punto fijo $\alpha \in [a,b]$.
-\end{itemize}
-
-\subsubsection*{4. Error y velocidad de convergencia}
-
-Si $g$ es diferenciable y $|g'(\alpha)| = \lambda < 1$, se puede estimar el error:
-$$
-|x_{n+1} - \alpha| \le \lambda |x_n - \alpha|.
-$$
-Esto muestra que la convergencia es lineal, con razón $\lambda$.
-
-\subsubsection*{5. Ejemplo simple}
+\subsubsection*{Otro ejemplo simple}
 
 Queremos resolver $f(x) = x^2 - 4 = 0$, cuya raíz positiva es $\alpha = 2$.
 

@@ -4,7 +4,7 @@ Los métodos numéricos que en cada paso dan un intervalo cerrado donde se encue
 
 \subsubsection{Método de Bisección o Algoritmo de Bolzano}
 
-El método de Bisección (o método de Bolzano) es un algoritmo para encontrar una raíz de una función continua $f(x)$ en un intervalo $[a, b]$, cuando se sabe que $f(a)$ y $f(b)$ tienen signos opuestos ($f(a) \cdot f(b) < 0$). Esta condición garantiza, por el Teorema de Bolzano, que existe al menos una raíz $\alpha \in (a,b)$. 
+El método de Bisección (o método de Bolzano) es un algoritmo para encontrar una raíz de una función continua $f(x)$ en un intervalo $[a, b]$, cuando se sabe que $f(a)$ y $f(b)$ tienen signos opuestos ($f(a) \cdot f(b) < 0$). Esta condición garantiza, por el Teorema de valor medio, que existe al menos una raíz $\alpha \in (a,b)$. 
 
 El método de Bisección consiste en los siguientes pasos: dado un intervalo $[a,b]$:
 \begin{enumerate}
@@ -152,7 +152,7 @@ b_n - a_n \;=\; \frac{b_1 - a_1}{2^{\,n-1}}.
 Para $n=1$ la igualdad es trivial:
 $b_1-a_1 = (b_1-a_1)/2^{\,0}$.
 
-Supongamos que la fórmula vale para algún $k \ge 1$, es decir
+Supongamos que la fórmula vale para algún $k > 1$, es decir
 \[
 b_k - a_k = \frac{b_1 - a_1}{2^{\,k-1}}.
 \]
@@ -173,6 +173,10 @@ b_{k+1} - a_{k+1}
 Esto establece la fórmula para $k+1$.
 Por inducción, la igualdad vale para todo $n\ge 1$.
 \end{proof}
+
+\begin{remark}[Velocidad y convergencia]
+Una consecuencia directa de esto es, como \(0 \leq \lvert x_n - \alpha \rvert \leq \frac{b_n - a_n}{2} = \frac{b_1 - a_1}{2^n}\) para todo \(n > 1\), entonces \(\lim_{n \to \infty} \frac{b_1-a_1}{2^n}=0\), es decir, la sucesión de \(x_n\) converge a la raíz \(\alpha\), lo que significa que el método de Bisección \hl{siempre converge}.
+\end{remark}
 
 %---------------------------------------------
 % Cota de error para el punto medio
@@ -210,10 +214,8 @@ basta pedir
 \quad\Longleftrightarrow\quad
 n \ge \log_2\!\left(\frac{b_1 - a_1}{\varepsilon}\right).
 \]
-En la práctica se toma $n = \left\lceil \log_2\!\big((b_1-a_1)/\varepsilon\big) \right\rceil$.
+En la práctica se toma $n = \left\lceil \log_2\!\big((b_1-a_1)/\varepsilon\big) \right\rceil$\footnote{$\lceil ~ \rceil$: significa que al menos, se toman $n$ iteraciones}.
 \end{remark}
-
-En otras palabras, como \(0 \leq \lvert x_n - \alpha \rvert \leq \frac{b_n - a_n}{2} = \frac{b_1 - a_1}{2^n}\) para todo \(n > 1\), entonces \(\lim_{n \to \infty} \frac{b_1-a_1}{2^n}=0\), es decir, la sucesión de \(x_n\) converge a la raíz \(\alpha\), lo que significa que el método de Bisección \hl{siempre converge}.
 
 \subsubsection{Método de la Posición Falsa}
 
@@ -264,9 +266,11 @@ Observe que en el denominador de la expresión anterior nunca se resta, pues \(f
 
 Este método tiene la desventaja, con respecto al método de Bisección, que la longitud del subintervalo que contiene a la raíz en general no tiende a cero, porque la mayoría de las gráficas de las funciones son cóncavas (hacia arriba o hacia abajo) en la vecindad de la raíz, lo que hace que uno de los extremos de los subintervalos se aproxime a la raíz, mientras que el otro permanece fijo.
 
+\subsubsection*{Error del método}
+
 Por lo anterior, la longitud del subintervalo \([a_n,b_n]\) no puede tomarse como un criterio de aproximación a la raíz; se requiere una tolerancia en el valor de la función en la aproximación \(x_n\), es decir, \(\lvert f(x_n) \rvert < \varepsilon\) o \(\lvert x_n - x_{n-1}\rvert < \varepsilon\) para alguna tolerancia \(\varepsilon> 0\) previamente escogida. El procedimiento termina cuando se alcance la tolerancia o un número máximo de iteraciones previamente establecido. 
 
-\paragraph{Fórmula de la posición falsa}
+\paragraph{Deducción de la ecuación de recurrencia}
 
 La ecuación de la recta entre los puntos $(a,f(a))$ y $(b,f(b))$ es:
 $$
@@ -314,38 +318,3 @@ Queremos resolver $f(x) = x^2 - 4 = 0$ en $[1,3]$.
 Como $f(1.75) < 0$, reemplazamos $a := 1.75$.
 
 3. Segunda aproximación: \(x_2 = 3 - \frac{f(3)(3-1.75)}{f(3) - f(1.75)}\). Y continuamos.
-
-\paragraph{Error del método}
-
-
-En el método de la posición falsa, el cálculo del error no es tan directo como en la bisección, porque los intervalos no se reducen exactamente a la mitad. Sin embargo, podemos estimar el error de forma similar, ya que siempre mantenemos un intervalo $[a_n, b_n]$ que contiene la raíz $\alpha$.
-
-\paragraph{1. Cota de error usando el intervalo}
-
-En la iteración $n$, la raíz $\alpha$ siempre está dentro del intervalo actual $[a_n, b_n]$.
-Si tomamos $x_n$ como la aproximación de la raíz (la intersección de la cuerda con el eje $x$), podemos acotar el error absoluto:
-$$
-|x_n - \alpha| \le \frac{b_n - a_n}{2}.
-$$
-Esta es una cota segura, aunque no siempre es la mejor, porque $x_n$ puede estar más cerca de $\alpha$ que el punto medio del intervalo.
-
-\paragraph{2. Error aproximado entre iteraciones}
-
-Una forma más práctica de estimar el error, cuando no conocemos $\alpha$, es considerar la diferencia entre dos iteraciones consecutivas:
-$$
-e_n \approx |x_n - x_{n-1}|.
-$$
-Este valor tiende a cero cuando $x_n \to \alpha$, y sirve como criterio de parada en la práctica:
-$$
-|x_n - x_{n-1}| < \varepsilon,
-$$
-donde $\varepsilon$ es la tolerancia deseada. Este es el error que en general usaremos para nuestros cálculos.
-
-\paragraph{3. Orden de convergencia}
-
-A diferencia de la bisección, donde el error decrece como $(b_1 - a_1)/2^n$, en la posición falsa la tasa de reducción no es constante ni uniforme. El método es lineal, es decir:
-$$
-|x_{n+1} - \alpha| \le C |x_n - \alpha|,
-$$
-con una constante $C < 1$ que depende de la función $f$ en el intervalo.
-
