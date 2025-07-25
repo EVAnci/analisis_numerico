@@ -149,9 +149,9 @@ Entonces podemos reemplazar el intervalo \([0,1]\) por \([0,0.8]\). Veamos gráf
         axis lines=center,
       ] 
       \addplot[red, semithick, samples=80, domain=-1:1]
-          { (1 - x)^(1/3) };
-        \addplot[red, semithick, samples=80, domain=1:2]
-          { -((x - 1)^(1/3)) };
+        { (1 - x)^(1/3) };
+      \addplot[red, semithick, samples=80, domain=1:2]
+        { -((x - 1)^(1/3)) };
       \end{axis}
     \end{tikzpicture}
     \caption{\(g(x)=\sqrt[3]{1-x}\)}
@@ -244,12 +244,22 @@ Partiendo de $x_0 = 3$:
 
 El método de las tangentes, también conocido como el método de Newton-Raphson-Fourier, es un procedimiento iterativo para encontrar raíces reales de una función \( f(x) \), siempre que \( f \) sea derivable. A partir de una estimación inicial \( x_0 \), se genera una sucesión definida por:
 
+\begin{equation}\label{eq:newton_raphson_fourier}
+  x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
+\end{equation}
+
+Vea esta similitud: ¿Qué pasa si decimos que llamamos \(g(x)=x_n - \frac{f(x_n)}{f'(x_n)}\)? Pues, queda:
 \[
-x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}.
+  x_{n+1} = g(x_n)
+\]
+¡Exactamente! Igual que en el \textit{Método de Punto Fijo}. De hecho, este método es un caso particular del método del punto fijo, y por ello, tendrán similitudes, como por ejemplo el cálculo del error:
+\[
+  \left\lvert x_{n+1} - x_n\right\rvert < \varepsilon
 \]
 
-Esta fórmula proviene de aproximar la función \( f(x) \) por la recta tangente en el punto \( x_n \). La intersección de esa recta con el eje \( x \) se toma como la siguiente aproximación \( x_{n+1} \).
+La fórmula \ref{eq:newton_raphson_fourier} proviene de aproximar la función \( f(x) \) por la recta tangente en el punto \( x_n \). La intersección de esa recta con el eje \( x \) se toma como la siguiente aproximación \( x_{n+1} \).
 
+Supongamos la función \(f(x)= \frac{1}{4}x^2-1\) cuyas raíces son \(-2\) y \(2\). Digamos que queremos aproximar la raíz \(\alpha = 2\) y sabemos que se encuentra en el intervalo \([1,4]\). Al tomar \(x_0 = 4\), y aproximar con dos iteraciónes resulta:
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}
@@ -269,6 +279,7 @@ Esta fórmula proviene de aproximar la función \( f(x) \) por la recta tangente
       \node at (axis cs:2,0) [above left] {$x_2 \approx 2$};
     \end{axis}
   \end{tikzpicture}
+  \caption{Con dos iteraciones se ha obtenido prácticamente el valor de la raíz, con un error muy pequeño comparado con otros métodos}
 \end{figure}
 
 \vspace{0.5em}
@@ -297,6 +308,15 @@ Para aplicar el método, se necesita que:
 
 \paragraph{Convergencia:}
 
+Para poder aplicar el método es necesario conocer un valor de la función en la cercanía de la raíz y que cumpla con la condición de convergencia \((\lvert g'(x) \rvert < 1)\), ya que el método de las tangentes puede verse como un caso particular de punto fijo.
+
+En general si conocemos un punto solamente en la vecindad de la raíz, debemos estudiar la convergencia, es decir, \(\lvert g'(x) \rvert < 1\). Entonces:
+\begin{align*}
+  g(x) = x - \frac{f(x)}{f'(x)} \quad \Rightarrow \quad g'(x) = 1 - \frac{f'(x)^2 - f(x) \cdot f''(x)}{f'(x)^2}\\ 
+  \text{luego:} \quad g'(x) = 1-\frac{f'(x)^2}{f'(x)^2}+\frac{f(x) \cdot f''(x)}{f'(x)^2}  =\frac{f(x) \cdot f''(x)}{f'(x)^2} \\ 
+  \text{aplicando valor absoluto:} \quad \left\lvert g'(x)\right\rvert = \frac{\left\lvert f(x) \cdot f''(x)\right\rvert}{f'(x)^2} < 1
+\end{align*}
+
 Si \( f \) es dos veces continuamente derivable y \( \alpha \) es una raíz simple (es decir, \( f(\alpha) = 0 \), \( f'(\alpha) \ne 0 \)), entonces, para \( x_0 \) suficientemente cercano a \( \alpha \), la sucesión \( (x_n) \) converge a \( \alpha \) y lo hace con \textbf{convergencia cuadrática}:
 
 \[
@@ -304,6 +324,92 @@ Si \( f \) es dos veces continuamente derivable y \( \alpha \) es una raíz simp
 \]
 
 Esto significa que el número de cifras correctas se duplica aproximadamente en cada iteración, lo que convierte al método de Newton en uno de los más rápidos cuando se aplica correctamente.
+
+\paragraph{Condición de Fourier:}
+
+Sea $f \in C^2([a,b])$, y sea $\alpha \in (a,b)$ tal que $f(\alpha) = 0$ y $f'(\alpha) \ne 0$. Supongamos que:
+\begin{enumerate}
+  \item $f(x) \in C^2$ en un intervalo $I$ que contiene a $\alpha$,
+  \item Existe una constante $M > 0$ tal que $|f''(x)| \le M$ para todo $x \in I$,
+  \item Además, existe una constante $m > 0$ tal que $|f'(x)| \ge m$ para todo $x \in I$.
+\end{enumerate}
+
+Entonces, si la estimación inicial $x_0 \in I$ está lo suficientemente cerca de $\alpha$, el método de Newton genera una sucesión $\{x_n\}$ que: está bien definida (no hay divisiones por cero), permanece en $I$, y converge cuadráticamente a $\alpha$.
+
+La condición de Fourier asegura que la derivada $f'$ no se anula y que la segunda derivada está acotada. Esto implica que el desarrollo en serie de Taylor de $f$ alrededor de $\alpha$ es suficientemente regular como para que la aproximación lineal (la tangente) se acerque rápidamente a la raíz.
+
+\paragraph{Condición $f(x) \cdot f''(x) > 0$:}
+
+Esta es la condición que en general buscaremos aplicar al momento de elegir un punto. Si tenemos un punto \(x_i\), entonces si se cumple que \(f(x_i) \cdot f''(x_i) > 0\), podemos estar seguros de que el método converge.
+
+Esto quiere decir que:
+\begin{itemize}
+  \item $f(x) > 0$ y $f''(x) > 0$, o bien
+  \item $f(x) < 0$ y $f''(x) < 0$
+\end{itemize}
+
+Esta desigualdad tiene un significado geométrico importante:
+la curva de la función y la tangente en $x$ se encuentran del mismo lado respecto al eje $x$.
+Esto implica que la tangente corta al eje más cerca de la raíz real y no se aleja como podría ocurrir si $f''(x)$ y $f(x)$ tuvieran signos contrarios.
+
+Para verlo más explícito:
+\begin{itemize}
+  \item Si $f(x)$ es cóncava hacia arriba y está sobre el eje ($f > 0$, $f'' > 0$), la tangente baja y corta el eje más cerca de la raíz.
+  \item Si $f(x)$ es cóncava hacia abajo y está bajo el eje ($f < 0$, $f'' < 0$), pasa lo mismo.
+  \item Pero si $f(x)$ y $f''(x)$ tienen signos opuestos, la tangente se aleja y puede provocar divergencia.
+\end{itemize}
+Por ejemplo, obsérvese el siguiente gráfico, donde la sucesión diverge:
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=10cm, height=6cm, 
+      ylabel={$y$},
+      xmin=-8.5, xmax=8.5,
+      ymin=-2.5, ymax=2.5,
+      axis lines=center,
+      samples=200,
+      domain=-8:8,
+      xtick={-8,-4,0,4,8},
+      ytick={-2,-1,0,1,2},
+      grid=both
+    ]
+      % Función
+      \addplot[blue, semithick, samples=80, domain=-8:0]
+        { -((-x)^(1/3)) };
+      \addplot[blue, semithick, samples=80, domain=0:8]
+        { (x)^(1/3) };
+      \node[blue] at (axis cs:-4,1.5) {$f(x) = x^{1/3}$};
+
+      % Tangente en x0=1
+      \addplot[red, dashed, domain=-2:4] {1 + (1/3)*(x-1)};
+      \node[red] at (axis cs:2.5,2) {$T_0$};
+      \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(1,1)};
+      \node at (axis cs:1,1) [below right] {$x_0=1$};
+
+      % x1
+      \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(-2,0)};
+      \node at (axis cs:-2,0) [above left] {$x_1=-2$};
+
+      % Tangente en x1=-2
+      \addplot[orange, dashed, domain=-6:4] {-1.26 + (0.21)*(x+2)};
+      \node[orange] at (axis cs:-4.5,-1.2) {$T_1$};
+      \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(-2,-1.26)};
+
+      % x2
+      \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(4,0)};
+      \node at (axis cs:4,0) [below right] {$x_2=4$};
+
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Ejemplo donde el método de Newton-Raphson diverge: la sucesión oscila y se aleja de la raíz \(x = 0\)}
+\end{figure}
+
+Si analizamos la condición en \(x_0=1\) y comprobamos el criterio suficiente de convergencia tenemos:
+\begin{align*}
+  f(1) \cdot f''(1) = 1 \cdot \left(-\frac{2}{9}\right) = -\frac{2}{9} \ngtr 0 \qquad \text{no cumple la condición}
+\end{align*}
 
 \subsubsection*{Ejemplo: hallar la raíz de \( f(x) = x^3 + x - 1 \)}
 
