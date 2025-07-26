@@ -1,111 +1,36 @@
 \subsection{Interpolación polinómica de Lagrange}
 
-Sea una función continua \(f(x)\) de la cual se tienen algunos valores \([(x_i,f(x_i))\); \(i=0,1,2,\cdots,n]\). Se desea encontrar un polinomio que aproxime la función \(f(x)\), ya sea porque la misma es muy compleja en sus procedimientos de cálculo o porque sencillamente no se la conoce y los valores son experimentales.
+Sea una función \(f(x)\) conocida solo en ciertos puntos \(x_0, x_1, \dots, x_n\), con valores \(f(x_0), f(x_1), \dots, f(x_n)\). Se busca un polinomio \(P_n(x)\) de grado \(n\) tal que:
 
-\begin{table}[ht]
-  \centering
-  \begin{tabular}{c|c}
-    Datos & Incógnitas \\ 
-    \hline
-    \([(x_i,f(x_i)); ~~ i=0,1,2,\cdots,n]\) & \(P_n(x)\) polinomio de interpolación
-  \end{tabular}
-\end{table}
+\[
+P_n(x_i) = f(x_i) \quad \text{para } i = 0, 1, \dots, n
+\]
 
-El procedimiento para encontrar el polinomio de interpolación depende de las condiciones que se le exijan a \(P(x)\).
+Este problema puede resolverse por distintos métodos. A continuación se presenta el método propuesto por Lagrange, que permite construir el polinomio sin resolver sistemas.
 
 \subsubsection{Interpolación de Lagrange}
 
-El polinomio de Lagrange se obtiene imponiendo la siguiente condición:
-\[
-  P(x_i) = f(x_i) \quad \forall i | i=0,1,2,\cdots,n
-\]
-Conocer el polinomio significa conocer los coeficientes del mismo. Como estos son \(n+1\) tendremos que plantear \(n+1\) ecuaciones.
-
-El sistema desarrollado será:
-\begin{equation*}
-  \begin{cases}
-    a_0 + a_1 x_0 + a_2 x_0^2 + \cdots + a_n x_0^n = f(x_0) = P_n(x_0) \\
-    a_0 + a_1 x_1 + a_2 x_1^2 + \cdots + a_n x_1^n = f(x_1) = P_n(x_1) \\
-    \qquad \quad \vdots \\ 
-    a_0 + a_1 x_n + a_2 x_n^2 + \cdots + a_n x_n^n = f(x_n) = P_n(x_n) \\
-  \end{cases}
-\end{equation*}
-
-Si escribimos este sistema de ecuaciones de forma matricial tendremos:
-\begin{align*}
-  \begin{bmatrix}
-    1 & x_0 & x_0^2 & \cdots & x_0^n \\
-    1 & x_1 & x_1^2 & \cdots & x_1^n \\
-    \vdots & \vdots & \vdots & \ddots & \vdots \\ 
-    1 & x_n & x_n^2 & \cdots & x_n^n \\
-    \end{bmatrix} \cdot \begin{bmatrix}
-      a_0 \\ a_1 \\ \vdots \\ a_n
-    \end{bmatrix} = \begin{bmatrix}
-      f(x_0) \\ f(x_1) \\ \vdots \\ f(x_n)
-    \end{bmatrix}
-\end{align*}
-Compactando la notación queda:
-\begin{align*}
-  X \cdot A &= F \\ 
-  X^{-1} \cdot X \cdot A &= X^{-1} \cdot F \\ 
-  L &= X^{-1}\\ 
-  A &= L \cdot F 
-\end{align*}
-La expresión queda en forma desarrollada:
-\begin{align*}
-   \begin{bmatrix}
-      a_0 \\ a_1 \\ \vdots \\ a_n
-    \end{bmatrix} = \begin{bmatrix}
-    l_{00} & l_{01} & l_{02} & \cdots & l_{0n} \\
-    l_{10} & l_{11} & l_{12} & \cdots & l_{1n} \\
-    \vdots & \vdots & \vdots & \ddots & \vdots \\ 
-    l_{n0} & l_{n1} & l_{n2} & \cdots & l_{nn} \\
-    \end{bmatrix} \cdot\begin{bmatrix}
-      f(x_0) \\ f(x_1) \\ \vdots \\ f(x_n)
-    \end{bmatrix}
-\end{align*}
+Se define una familia de polinomios \(L_i(x)\), llamados polinomios base de Lagrange, que cumplen:
 
 \[
-  a_i = l_{i0} \cdot f(x_0) + l_{i1} \cdot f(x_1) + l_{i2}\cdot f(x_2) + \cdots + l_{in} \cdot f{x_n}
+L_i(x_j) = 
+\begin{cases}
+1 & \text{si } i = j \\
+0 & \text{si } i \ne j
+\end{cases}
 \]
-Reemplazando los valores \(a_i\) del polinomio por los calculados tendremos:
-\begin{align*}
-  P(x) =& (l_{00} f(x_0) + l_{01}f(x_1) + l_{02}f(x_2) + \cdots + l_{0n}f(x_n)) + \\ 
-        & (l_{10} f(x_0) + l_{11}f(x_1) + l_{12}f(x_2) + \cdots + l_{1n}f(x_n)) \cdot x + \\ 
-        & \qquad \vdots \\   
-        & (l_{n0} f(x_0) + l_{n1}f(x_1) + l_{n2}f(x_2) + \cdots + l_{nn}f(x_n)) \cdot x^n
-\end{align*}
-Se puede reagrupar la suma y escribir del siguiente modo:
-\begin{align*}
-  P(x) = & (l_{00} + l_{10}x + l_{20}x^2 + \cdots + l_{n0}x^n) \cdot f(x_0) + \\
-         & (l_{01} + l_{11}x + l_{21}x^2 + \cdots + l_{n1}x^n) \cdot f(x_1) + \\
-         & \qquad \vdots \\ 
-         & (l_{0n} + l_{1n}x + l_{2n}x^2 + \cdots + l_{nn}x^n) \cdot f(x_n)
-\end{align*}
-Si llamamos \(L_i(x)\) (con \(i=0,1,2\cdots,n\)) a cada uno de los polinomios entre paréntesis tendremos:
-\[
-  P(x) = L_0(x) \cdot f(x_0) + L_1(x) \cdot f(x_1) + \cdots + L_n(x)\cdots f(x_n)
-\]
-Para que se cumpla la condición inicial \(P(x_i)=f(x_i)\), necesariamente debe cumplirse:
-\[
-  (L_i(x_i)=1) \quad \text{y} \quad (L_k(x_i)=0 \quad \forall k | k \neq i )
-\]
-Con lo cual se concluye que las abscisas de \(x_k\) de la tabla son ceros del polinomio \(L_k(x)\), excluyendo por supuesto \(x_i\).
 
-Ejemplificando puede decirse que:
-\begin{align*}
-  L_0(x) \quad \text{tiene ceros en} \quad [x_1, x_2, \cdots, x_n] \\ 
-  L_1(x) \quad \text{tiene ceros en} \quad [x_0, x_2, \cdots, x_n] \\ 
-  \qquad \vdots \\ 
-  L_n(x) \quad \text{tiene ceros en} \quad [x_0, x_1, \cdots, x_{n-1}]
-\end{align*}
+Para cada \(i\), el polinomio base \(L_i(x)\) se construye como:
 
-Cuando se conocen los ceros de un polinomio este puede escribirse en forma {controlada:} % la palabra controlada me la he inventado prácticamente, la foto era tan ilegible que es lo que he logrado entender.
-\begin{align*}
-  L_i(x) = o \cdot (x-x_0)(x-x_1) ~ \cdots ~ (x-x_{i-1})(x-x_{i+1}) ~ \cdots ~(x-x_n) \\ 
-  L_i(x) - o \prod_{k=0}^{k=n} (x-x_k) \qquad 
-\end{align*}
-% A partir de este punto ya no he logrado entender bien el texto, lo cual es muy frustrante. Al final de todo el desarrollo aparece la "expresión final". La colocaré a continuación:
-\begin{align*}
-  P(x) = \sum_{i=0}^{i=n} \frac{\oslash \prod_{k=0}^{k=n} (x-x_k) }{\oslash \prod_{k=0}^{k=n}(x_i -x_k)}
-\end{align*}
+\[
+L_i(x) = \prod_{\substack{0 \le k \le n \\ k \ne i}} \frac{x - x_k}{x_i - x_k}
+\]
+
+Finalmente, el polinomio interpolador es:
+
+\[
+P_n(x) = \sum_{i=0}^{n} f(x_i) \cdot L_i(x)
+\]
+
+Este polinomio es único, tiene grado menor o igual a \(n\), y cumple \(P_n(x_i) = f(x_i)\) para todos los nodos dados.
+

@@ -1,0 +1,73 @@
+
+\subsection{Interpolación de Newton con diferencias divididas}
+
+El método de Newton permite construir un polinomio interpolante a partir de un conjunto de datos \((x_0, y_0), (x_1, y_1), \dots, (x_n, y_n)\) con \(x_i \neq x_j\) si \(i \neq j\). A diferencia del método de Lagrange, Newton utiliza una base escalonada que permite construir el polinomio de forma incremental.
+
+\subsubsection*{Forma general del polinomio de Newton}
+
+El polinomio interpolante se expresa como:
+\begin{align*}
+  P_n(x) =& f[x_0] + f[x_0, x_1](x-x_0) + f[x_0, x_1, x_2] (x-x_0) (x-x_1) + \cdots \\ 
+  \cdots + 
+\end{align*}
+\[
+P_n(x) = f[x_0] + f[x_0, x_1](x - x_0) + f[x_0, x_1, x_2](x - x_0)(x - x_1) + \cdots + f[x_0, x_1, \dots, x_n](x - x_0)\cdots(x - x_{n-1})
+\]
+donde los coeficientes \(f[x_i, x_{i+1}, \dots, x_{i+k}]\) se llaman \textbf{diferencias divididas} y se calculan recursivamente mediante:
+\[
+f[x_i] = y_i, \qquad
+f[x_i, x_{i+1}, \dots, x_{i+k}] = \frac{f[x_{i+1}, \dots, x_{i+k}] - f[x_i, \dots, x_{i+k-1}]}{x_{i+k} - x_i}
+\]
+
+\subsubsection*{Ventajas del método}
+
+\begin{itemize}
+  \item El polinomio se puede actualizar fácilmente al incorporar nuevos puntos.
+  \item La evaluación del polinomio es eficiente, similar al esquema de Horner.
+  \item No requiere calcular productos globales como en el método de Lagrange.
+\end{itemize}
+
+\subsubsection*{Ejemplo: construcción paso a paso}
+
+Interpolar la función que pasa por los puntos:  
+\[
+(x_0, y_0) = (1, 2), \quad (x_1, y_1) = (2, 3), \quad (x_2, y_2) = (4, 1)
+\]
+
+\textbf{Paso 1: tabla de diferencias divididas}
+
+\[
+\begin{array}{c|c|c|c}
+x & f[x] & f[x_0,x_1] & f[x_0,x_1,x_2] \\
+\hline
+1 & 2 & \frac{3 - 2}{2 - 1} = 1 & \frac{ \frac{1 - 3}{4 - 2} - 1 }{4 - 1} = \frac{ -1 - 2 }{3 } = -1 \\
+2 & 3 & \frac{1 - 3}{4 - 2} = -1 & \\
+4 & 1 & &
+\end{array}
+\]
+
+\textbf{Paso 2: escribir el polinomio en forma de Newton}
+
+\[
+\begin{aligned}
+P_2(x) &= f[x_0] + f[x_0,x_1](x - x_0) + f[x_0,x_1,x_2](x - x_0)(x - x_1) \\
+       &= 2 + 1(x - 1) -1(x - 1)(x - 2)
+\end{aligned}
+\]
+
+\textbf{Paso 3: opcional - simplificar el polinomio}
+
+Expandimos el polinomio si se desea una forma explícita:
+
+\[
+P_2(x) = 2 + (x - 1) - (x - 1)(x - 2)
+\]
+
+\[
+P_2(x) = 2 + x - 1 - (x^2 - 3x + 2) = x + 1 - x^2 + 3x - 2 = -x^2 + 4x -1
+\]
+
+\subsubsection*{Observaciones}
+
+Este método puede extenderse fácilmente si se agregan más puntos, simplemente continuando la tabla de diferencias divididas y agregando nuevos términos al polinomio. Además, es especialmente útil para implementar de forma computacional, ya que puede representarse en estructuras de datos tipo matriz triangular.
+
