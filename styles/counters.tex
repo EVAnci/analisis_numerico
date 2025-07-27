@@ -13,3 +13,14 @@
 \newtheorem{proposition}{Proposición}[section]
 \newtheorem{corollary}{Corolario}[section]
 \newtheorem{remark}{Comentario}[section]
+
+\newcounter{demostracion}[section]
+\renewcommand{\thedemostracion}{\thesection.\arabic{demostracion}}
+
+\newenvironment{demostracion}{
+  \refstepcounter{demostracion}
+  \par\noindent\textbf{Demostración \thedemostracion.}%
+  \hspace{1em}
+}{
+  \hfill$\square$\par
+}

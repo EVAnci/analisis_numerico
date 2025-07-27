@@ -1,0 +1,121 @@
+\subsection{Interpolación lineal}
+
+Como hemos dicho, el problema de la interpolación consiste en encontrar una función que pase exactamente por un conjunto dado de puntos. Existen diversos métodos para construir dicha función; el más simple consiste en unir cada par de puntos consecutivos mediante una recta, dando lugar al método de interpolación lineal.
+
+Sea una función \(f(x)\) dada por una tabla:
+\begin{center}
+\begin{tabular}{c|c}
+    \(x\) & \(f(x)\) \\
+    \hline 
+    $x_1$ & $f(x_1)$ \\
+    $x_2$ & $f(x_2)$ \\
+    \vdots & \vdots \\ 
+    $x_n$ & $f(x_n)$
+  \end{tabular}
+\end{center}
+o por un conjunto de operaciones $f()$, se desea aproximar dicha función mediante una \textbf{recta} en el intervalo \([x_{i-1},x_i]\), (figura \ref{fig:ej_interpolacion_lineal}). De este modo en el dominio total de la función, esta se aproxima mediante una función a trozos lineales, formando una curva poligonal (figura \ref{fig:ej_interpolacion_polinomica}).
+
+\begin{figure}[ht]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+      \begin{tikzpicture}[scale=1]
+        \draw [->,gray] (-0.5,0) -- (4,0) node [below] {\small $x$};
+        \draw [->,gray] (-0.25,-0.25) -- (-0.25,2) node [left] {\small $y$};
+
+        \draw [semithick, red]  
+           (0,0.4) to [out=45,in=180] (3.5,1.5);
+
+        \fill (0.2,0) circle (1.6pt) node [below=5pt] {$x_{i-1}$};
+        \fill (3.3,0) circle (1.6pt) node [below=5pt] {$x_i$};
+        \draw [dashed, gray] (0.2,0) to (0.2,0.6);
+        \draw [dashed, gray] (3.3,0) to (3.3,1.5);
+        \draw [blue, thin] (0.2,0.6) to (3.3,1.5);
+        \fill (3.3,1.5) circle (1.6pt) node [above] {\small $f(x_i)$};
+        \fill (0.2,0.6) circle (1.6pt) node [below right] {\small $f(x_{i-1})$};
+      \end{tikzpicture}
+      \caption{}
+      \label{fig:ej_interpolacion_lineal}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+        \draw [->,gray] (-0.5,0) -- (4,0) node [below] {\small $x$};
+        \draw [->,gray] (-0.25,-0.25) -- (-0.25,2) node [left] {\small $y$};
+
+        \draw [thick, red]  
+           (-0.5,0.4) to [out=0,in=230] (1,1)
+           to [out=50,in=180] (3.8,1.9);
+        \foreach \x/\y/\a/\b in {0/0.43/-0.5/0.4, 0.5/0.58/0/0.43, 1/1/0.5/0.58, 1.5/1.45/1/1, 2/1.7/1.5/1.45, 2.5/1.83/2/1.7, 3/1.88/2.5/1.83, 3.5/1.9/3/1.88}
+          {
+            \draw [dashed, gray] (\x,0) to (\x,\y);
+            \draw [blue, thin] (\a,\b) to (\x,\y);
+            \fill (\x,\y) circle (1pt);
+            \fill (\x,0) circle (1pt);
+          }
+          \draw [blue, thin] (3.5,1.9) to (3.8,1.9);
+    \end{tikzpicture}
+    \caption{}
+    \label{fig:ej_interpolacion_polinomica}
+  \end{subfigure}
+  \caption{}
+\end{figure}
+
+El problema se reduce a encontrar la ecuación de la recta que pasa por dos puntos del plano, y estimar los valores de la función con los de dicha recta.
+
+En el cuadro \ref{tab:datos_e_incognitas_interpolación} se encuentran, por un lado, los dos puntos \(P_{i-1}\) y \(P_i\), y por otro lado la incógnita: 
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{c|c}
+    Datos & Incógnitas \\ 
+    \hline
+    \(P_{i-1} = (x_{i-1},f(x_{i-1}))\) & Ecuación de la recta que \\ 
+    \(P_i = (x_i,f(x_i))\) & pasa por \(P_{i-1}\) y \(P_i\)
+  \end{tabular}
+  \caption{}
+  \label{tab:datos_e_incognitas_interpolación}
+\end{table}
+
+A partir de los datos y recordando que la ecuación de una recta cualquiera es \(y=mx + b\) vamos a construir las siguientes ecuaciones:
+\begin{align*}
+  f(x_i) = m (x_i) + b \quad & \rightarrow \quad \text{punto } ~ P_i \\[4pt]
+  f(x_{i-1}) = m (x_{i-1}) + b \quad & \rightarrow \quad \text{punto } ~ P_{i-1}
+\end{align*}
+
+En otras palabras: si queremos encontrar la recta que pasa por esos dos puntos, necesitamos que al reemplazar $x = x_{i-1}$ y $x = x_i$ en la expresión $y = mx + b$, nos dé $f(x_{i-1})$ y $f(x_i)$, respectivamente. Las dos ecuaciones que hemos obtenido nos permiten determinar los valores de $m$ y $b$.
+
+Entonces, resumiendo, tenemos:
+\begin{align}
+  &\text{Ecuación de una recta:} &y &= mx + b \label{eq:interpolacion_lineal_1} \\ 
+  &\text{Punto } P_{i-1}: &f(x_{i-1}) &= mx_{i-1} + b \label{eq:interpolacion_lineal_2}\\ 
+  &\text{Punto } P_i: &f(x_i) &= mx_i + b \label{eq:interpolacion_lineal_3}
+\end{align}
+De (\ref{eq:interpolacion_lineal_1}) y (\ref{eq:interpolacion_lineal_3}) restamos (\ref{eq:interpolacion_lineal_2}) para eliminar \(b\):
+\begin{align}
+  y-f(x_{i-1}) &= m(x-x_{i-1}) \label{eq:interpolacion_lineal_4} \\
+  f(x_i)-f(x_{i-1}) &= m(x_i-x_{i-1}) \label{eq:interpolacion_lineal_5} 
+\end{align}
+Si efectuamos el cociente entre (\ref{eq:interpolacion_lineal_4}) y (\ref{eq:interpolacion_lineal_5}) se cancela \(m\).
+\begin{align*}
+  \frac{y-f(x_{i-1})}{f(x_i)-f(x_{i-1})} = \frac{x-x_{i-1}}{x_i-x_{i-1}}
+\end{align*}
+Reordenando los términos para despejar \(y\):
+\begin{align*}
+  y&=f(x_{i-1}) + \frac{x-x_{i-1}}{x_i - x_{i-1}} \cdot (f(x_i) - f(x_{i-1})) \\ 
+  y&=\frac{(x_i - x_{i-1})\cdot f(x_{i-1}) + (x-x_{i-1}) \cdot (f(x_i) - f(x_{i-1}))}{x_i - x_{i-1}}
+\end{align*}
+Simplificando y reordenando se obtiene:
+\begin{align*}
+  y &= \frac{(x_i-x)\cdot f(x_{i-1}) + (x-x_{i-1})\cdot f(x_i)}{x_i - x_{i-1}}  \\[4pt]
+  y &= \frac{x_i - x}{x_i -x_{i-1}}f(x_{i-1}) + \frac{x-x_{i-1}}{x_i - x_{i-1}}f(x_i) \qquad \text{Fórmula de Lagrange}
+\end{align*}
+Es importante mencionar que esta fórmula de Lagrange no es más que un caso particular de lo que vimos en la demostración del teorema de Lagrange (ver proposición \ref{prop:lagrange}). Si recuerda la formula general decía:
+\[
+  y = \sum_{i=0}^{n} f(x_i)L_i(x)
+\]
+donde el polinomio \(L_i(x)\) corresponde a:
+\[
+  L_i(x) = \frac{t_i(x)}{t_i(x_i)}
+\]
+En este caso, donde el problema de interpolación consiste en dos puntos, la función queda justamente como lo hemos desarrollado anteriormente.
