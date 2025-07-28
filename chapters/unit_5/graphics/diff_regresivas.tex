@@ -1,0 +1,109 @@
+\begin{figure}[ht]
+  \centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \node at (0,1) {$f_i$};
+  % Primer columna: f_i
+  \foreach \i/\n in {0/39, 1/19, 2/-21, 3/-57, 4/-65, 5/-21, 6/99} {
+    \ifnum\i=6
+      \node[draw=red!60!black,rectangle,thick] (f\i) at (0,-1.5*\i) {$\n$};
+    \else 
+      \node (f\i) at (0,-1.5*\i) {$\n$};
+    \fi
+  }
+
+  \node at (1.25,0.5) {$\nabla^1 f_i$};
+  % Segunda columna: \nabla^1 f
+  \foreach \i/\n in {0/-20, 1/-40, 2/-36, 3/-8, 4/-44, 5/120}{
+    \ifnum\i=5
+      \node[draw=red!60!black,rectangle,thick] (df\i) at (1.25,-1.5*\i-0.75) {$\n$};
+    \else
+      \node (df\i) at (1.25,-1.5*\i-0.75) {$\n$};
+    \fi
+  }
+
+  \node at (2.5,-0.25) {$\nabla^2 f_i$};
+  % Tercera columna: \nabla^2 f
+  \foreach \i/\n in {0/-20, 1/4, 2/28, 3/52, 4/76}{
+    \ifnum\i=4
+      \node[draw=red!60!black,rectangle,thick] (ddf\i) at (2.5,-1.5*\i-1.5) {$\n$};
+    \else
+      \node (ddf\i) at (2.5,-1.5*\i-1.5) {$\n$};
+    \fi
+  }
+
+  \node at (3.75,-1) {$\nabla^3 f_i$};
+  % Cuarta columna: \nabla^3 f
+  \foreach \i/\n in {0/24, 1/24, 2/24, 3/24}{
+    \ifnum\i=3
+      \node[draw=red!60!black,rectangle,thick] (dddf\i) at (3.75,-1.5*\i-2.25) {$\n$};
+    \else
+      \node (dddf\i) at (3.75,-1.5*\i-2.25) {$\n$};
+    \fi
+  }
+
+  \node at (5,-1.75) {$\nabla^4 f_i$};
+  % Quinta columna: \nabla^4 f
+  \foreach \i/\n in {0/0, 1/0, 2/0}{
+    \ifnum\i=2
+      \node[draw=red!60!black,rectangle,thick] (ddddf\i) at (5,-1.5*\i-3) {$\n$};
+    \else
+      \node (ddddf\i) at (5,-1.5*\i-3) {$\n$};
+    \fi
+  }
+
+  \node at (6.25,-2.5) {$\nabla^5 f_i$};
+  % Sexta columna: \nabla^5 f
+  \foreach \i/\n in {0/0, 1/0}{
+    \ifnum\i=1
+      \node[draw=red!60!black,rectangle,thick] (dddddf\i) at (6.25,-1.5*\i-3.75) {$\n$};
+    \else
+      \node (dddddf\i) at (6.25,-1.5*\i-3.75) {$\n$};
+    \fi
+  }
+  
+  \node at (7.5,-3.25) {$\nabla^6 f_i$};
+  % Séptima columna: \nabla^6 f
+  \node[draw=red!60!black,rectangle,thick] (ddddddf0) at (7.5,-4.5) {$0$};
+
+  % Flechas entre nodos f_i y \nabla f_i
+  \foreach \f/\d in {0,...,5} {
+    \pgfmathtruncatemacro{\j}{\f+1}
+    \draw[->,gray] (f\f) -- (df\f);
+    \draw[->,gray] (f\j) -- (df\f);
+  }
+
+  % Flechas entre \nabla f_i y \nabla^2 f_i
+  \foreach \f/\d in {0,...,4} {
+    \pgfmathtruncatemacro{\j}{\f+1}
+    \draw[->,gray] (df\f) -- (ddf\f);
+    \draw[->,gray] (df\j) -- (ddf\f);
+  }
+
+  % Flechas entre \nabla^2 f_i y \nabla^3 f_i
+  \foreach \f/\d in {0,...,3} {
+    \pgfmathtruncatemacro{\j}{\f+1}
+    \draw[->,gray] (ddf\f) -- (dddf\f);
+    \draw[->,gray] (ddf\j) -- (dddf\f);
+  }
+
+  % Flechas entre \nabla^3 f_i y \nabla^4 f_i
+  \foreach \f/\d in {0,...,2} {
+    \pgfmathtruncatemacro{\j}{\f+1}
+    \draw[->,gray] (dddf\f) -- (ddddf\f);
+    \draw[->,gray] (dddf\j) -- (ddddf\f);
+  }
+
+  % Flechas entre \nabla^4 f_i y \nabla^5 f_i
+  \foreach \f/\d in {0,...,1} {
+    \pgfmathtruncatemacro{\j}{\f+1}
+    \draw[->,gray] (ddddf\f) -- (dddddf\f);
+    \draw[->,gray] (ddddf\j) -- (dddddf\f);
+  }
+
+  \draw[->,gray] (dddddf0) -- (ddddddf0);
+  \draw[->,gray] (dddddf1) -- (ddddddf0);
+
+\end{tikzpicture}
+\caption{Nótese que las diferencias regresivas son parte del cateto inferior del mismo triangulo}
+\label{fig:diff_regresivas}
+\end{figure}
