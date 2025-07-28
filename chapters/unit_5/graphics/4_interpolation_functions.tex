@@ -1,0 +1,91 @@
+
+\begin{figure}[ht]
+  \centering
+
+  % Fila superior
+  \begin{subfigure}[t]{0.48\textwidth}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=7cm, height=7cm, 
+        xlabel={$x$},
+        ylabel={$y$},
+        xmin=-0.9, xmax=5,
+        ymin=-0.9, ymax=5,
+        axis lines=center,
+        grid=both,
+      ]
+        \addlegendentry{\small $P_1(x) = x$}
+        \addplot[cyan, semithick, samples=10, domain=-0.5:4.9] {x};
+        \foreach \x/\y in {0/0,1/1,2/2,3/3} {
+          \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(\x,\y)};
+        }
+      \end{axis}
+    \end{tikzpicture}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=7cm, height=7cm, 
+        xlabel={$x$},
+        ylabel={$y$},
+        xmin=-0.9, xmax=5,
+        ymin=-0.9, ymax=5,
+        axis lines=center,
+        grid=both,
+      ]
+        \addlegendentry{\small $P_2(x) = x + \sin(2\pi x)$}
+        \addplot[teal, semithick, samples=100, domain=-0.3:4.3] {x + sin(deg(2*pi*x))};
+        \foreach \x/\y in {0/0,1/1,2/2,3/3} {
+          \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(\x,\y)};
+        }
+      \end{axis}
+    \end{tikzpicture}
+  \end{subfigure}
+
+  \vspace{1em} % Espacio vertical entre las filas
+
+  % Fila inferior
+  \begin{subfigure}[t]{0.48\textwidth}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=7cm, height=7cm, 
+        xlabel={$x$},
+        ylabel={$y$},
+        xmin=-0.9, xmax=5,
+        ymin=-0.9, ymax=5,
+        axis lines=center,
+        grid=both,
+      ]
+        \addlegendentry{\small $P_3(x) = x - x^2 \cdot (1-\cos(2\pi x))$}
+        \addplot[red, semithick, samples=160, domain=0:4] {x - x^2 * (1 - cos(deg(2*pi*x)))};
+        \foreach \x/\y in {0/0,1/1,2/2,3/3} {
+          \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(\x,\y)};
+        }
+      \end{axis}
+    \end{tikzpicture}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=7cm, height=7cm, 
+        xlabel={$x$},
+        ylabel={$y$},
+        xmin=-0.9, xmax=5,
+        ymin=-0.9, ymax=5,
+        axis lines=center,
+        grid=both,
+      ]
+        \addlegendentry{\small $P_4(x) = x^4 - 6x^3 +11x^2 -5x$}
+        \addplot[brown, semithick, samples=80, domain=-0.3:4.3] {x^4 - 6*x^3 +11*x^2 -5*x};
+        \foreach \x/\y in {0/0,1/1,2/2,3/3} {
+          \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(\x,\y)};
+        }
+      \end{axis}
+    \end{tikzpicture}
+  \end{subfigure}
+
+  \caption{Comparación de las funciones $P_1$, $P_2$, $P_3$ y $P_4$ evaluadas en los puntos $x=0,1,2,3$.}
+  \label{fig:comparacion-polinomios}
+\end{figure}

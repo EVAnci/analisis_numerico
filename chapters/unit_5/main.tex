@@ -20,44 +20,9 @@ Por ejemplo, consideremos los siguientes puntos:
     $f(x_i)$ & $f(x_0)$ & $f(x_1)$ & $f(x_2)$ & $f(x_3)$ & $f(x_4)$
   \end{tabular}
 \end{center}
-\begin{figure}[ht]
-  \centering
-  \begin{tikzpicture}
-    \draw [->] (-0.5,0) -- (7.2,0) node [right] {\small $x$};
-    \draw [->] (0,-0.5) -- (0,4.5) node [above] {\small $y$};
 
-    \draw [red, semithick] 
-      (0,0.2) to [out=30, in=-135] (1,1)
-      to [out=45, in=180] (4,3) 
-      to [out=0, in=180] (5,2)
-      to [out=0, in=-135] (6.5,3.5)
-      to [out=60, in=90] (7,3);
+\input{chapters/unit_5/graphics/ej_funcion_interpolante.tex}
 
-    \draw[red] (1,4.3) node {$P(x)$};
-    \draw[teal] (2,4.3) node {$f(x)$};
-    
-    \draw [teal, dashed, semithick] 
-      (0,3) to [out=-90, in=180] (1,1)
-      to [out=0, in=-110] (2.5,2.5) 
-      to [out=70, in=230] (3.15,4) 
-      to [out=30, in=115] (4,3) 
-      to [out=-75, in=120] (4.6,1.6)
-      to [out=-50, in=-110] (5,2)
-      to [out=70, in=240] (5.75,4.5)
-      to [out=40, in=90] (6.5,3.5)
-      to [out=-85, in=110] (7,1);
-
-    \foreach \x/\y/\i in {1/1/0, 2.5/2.5/1, 4/3/2, 5/2/3, 6.5/3.5/4} {
-      \draw[dashed, thin, gray] (0,\y) to (\x,\y);
-      \draw[dashed, thin, gray] (\x,0) to (\x,\y);
-      \fill (\x,\y) circle (1.6pt) node [below=3pt] {$p_\i$};
-      \fill (\x,0) circle (1pt) node [below] {$x_\i$};
-      \fill (0,\y) circle (1pt) node [left] {$f(x_\i)$};
-    }
-  \end{tikzpicture}
-  \caption{Puede verse que para cada punto $x_i$ dado se cumple que $P(x_i)=f(x_i)$.}
-  \label{fig:interpolacion_ejemplo}
-\end{figure}
 En la figura \ref{fig:interpolacion_ejemplo} puede verse claramente que interpolar no es lo mismo que aproximar. Cuando uno interpola un conjunto dado de puntos, puede notar que la función interpolante $P(x)$ pasará por los puntos dato, mientras que cuando uno aproxima, no necesariamente la función aproximante pasa por los puntos dados, sinó lo más cercano posible en base a un criterio determinado. Por ejemplo, como vimos en la sección \ref{sec:minimos_cuadrados} (aproximación por mínimos cuadrados) realizabamos aproximaciones tanto a funciones en algún intervalo como a conjuntos de puntos.
 
 \subsubsection*{Ejemplo de interpolación}
@@ -79,90 +44,9 @@ Consideremos la siguiente tabla de valores:
   \item otra función es: \(P_3(x) = x - x^2 \cdot (1-cos(2\pi x))\),
   \item y por otro lado podemos verificar que \(P_4(x) = x^4-6x^3+11x^2-5x\) también pasa por todos los puntos.
 \end{itemize}
-Veamos cómo se ven todas estas funciones gráficamente.
-\begin{figure}[ht]
-  \begin{subfigure}[t]{0.48\textwidth}
-    \begin{tikzpicture}
-      \begin{axis}[
-        width=7cm, height=7cm, 
-        xlabel={$x$},
-        ylabel={$y$},
-        xmin=-0.9, xmax=5,
-        ymin=-0.9, ymax=5,
-        axis lines=center,
-        grid=both,
-      ]
-        \addlegendentry{\small $P_1(x) = x$}
-        \addplot[cyan, semithick, samples=10, domain=-0.5:4.9] {x};
-        \foreach \x/\y in {0/0,1/1,2/2,3/3} {
-          \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(\x,\y)};
-        }
-      \end{axis}
-    \end{tikzpicture}
-  \end{subfigure}
-  \hfill
-  \begin{subfigure}[t]{0.48\textwidth}
-    \begin{tikzpicture}
-      \begin{axis}[
-        width=7cm, height=7cm, 
-        xlabel={$x$},
-        ylabel={$y$},
-        xmin=-0.9, xmax=5,
-        ymin=-0.9, ymax=5,
-        axis lines=center,
-        grid=both,
-      ]
-        \addlegendentry{\small $P_2(x) = x + \sin(2\pi x)$}
-        \addplot[teal, semithick, samples=100, domain=-0.3:4.3] {x + sin(deg(2*pi*x))};
-        \foreach \x/\y in {0/0,1/1,2/2,3/3} {
-          \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(\x,\y)};
-        }
-      \end{axis}
-    \end{tikzpicture}
-  \end{subfigure}
-\end{figure}
+La figura \ref{fig:comparacion-polinomios} muestra gráficamente cada una de las funciones y el conjunto de puntos inicial. Ahí se presenta una clara comparación entre cada función interpolante.
 
-\begin{figure}[ht]
-  \begin{subfigure}[t]{0.48\textwidth}
-    \begin{tikzpicture}
-      \begin{axis}[
-        width=7cm, height=7cm, 
-        xlabel={$x$},
-        ylabel={$y$},
-        xmin=-0.9, xmax=5,
-        ymin=-0.9, ymax=5,
-        axis lines=center,
-        grid=both,
-      ]
-        \addlegendentry{\small $P_3(x) = x-x^2 \cdot (1-cos(2\pi x))$}
-          \addplot[red, semithick, samples=160, domain=0:4] {x - x^2 * (1 - cos(deg(2*pi*x)))};
-        \foreach \x/\y in {0/0,1/1,2/2,3/3} {
-          \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(\x,\y)};
-        }
-      \end{axis}
-    \end{tikzpicture}
-  \end{subfigure}
-  \hfill
-  \begin{subfigure}[t]{0.48\textwidth}
-    \begin{tikzpicture}
-      \begin{axis}[
-        width=7cm, height=7cm, 
-        xlabel={$x$},
-        ylabel={$y$},
-        xmin=-0.9, xmax=5,
-        ymin=-0.9, ymax=5,
-        axis lines=center,
-        grid=both,
-      ]
-        \addlegendentry{\small $P_4(x) = x^4 - 6x^3 +11x^2 -5x$}
-          \addplot[brown, semithick, samples=80, domain=-0.3:4.3] {x^4 - 6*x^3 +11*x^2 -5*x};
-        \foreach \x/\y in {0/0,1/1,2/2,3/3} {
-          \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(\x,\y)};
-        }
-      \end{axis}
-    \end{tikzpicture}
-  \end{subfigure}
-\end{figure}
+\input{chapters/unit_5/graphics/4_interpolation_functions.tex}
 
 \noindent y así podríamos continuar encontrando tantas funciones como deseemos. Existen infinitas funciones que pasan por los puntos dados, y por cualquier conjunto de puntos dados.
 
@@ -244,7 +128,7 @@ Lo que la proposición \ref{prop:lagrange} nos dice es que, por ejemplo si tenem
 
   \vspace{0.3em}
 
-  Formamos entonces el siguiente (y último polinomio):
+  Formamos entonces el siguiente (y último) polinomio:
   \begin{equation}\label{eq:polinomio_de_lagrange}
     P(x) = \sum_{i=0}^{n} f(x_i)L_i(x)
   \end{equation}
@@ -254,7 +138,7 @@ Lo que la proposición \ref{prop:lagrange} nos dice es que, por ejemplo si tenem
   \]
   donde \(f(x_i)\) con \(i=0,1,\cdots,n\) son las imágenes o valores $y$ de los puntos dados (ver proposición \ref{prop:lagrange}).
 
-  Este último polinomio es el llamado \textbf{polinomio interpolante de Lagrange} y cumple la premisa inicial de ser un polinomio de grado menor o igual a \(n\) y pasar por los puntos. Verifiquemos estas dos para visualizarlo.
+  Este último polinomio (\ref{eq:polinomio_de_lagrange}) es el llamado \textbf{polinomio interpolante de Lagrange} y cumple la premisa inicial de ser un polinomio de grado menor o igual a \(n\) y pasar por los puntos. Verifiquemos estas dos para visualizarlo.
 
   ¿Es de grado menor o igual a \(n\)? Si, hemos dicho, al definirlo, que a lo sumo es de grado \(n\). Y es muy importante recordar que, no necesariamente será de grado \(n\), ya que si alguno de los factores o términos se anula, entonces el polinomio será de grado \textit{menor} a \(n\).
 
@@ -311,7 +195,7 @@ Ahora nos falta demostrar que el polinomio que hemos encontrado es único.
   \[
     (P_1-P_2) (x_i) = 0 \qquad \forall i = 0,1,2,\cdots,n
   \]
-  Esta última expresión nos está diciendo que el polinomio \((P_1-P_2)\) tiene como raices \(x_0,x_1,x_2,\cdots,x_n\) (es decir \(n+1\) raices). Esto es un absurdo, ya que el polinomio \(P_1-P_2\) es a lo sumo de grado \(\leq n\), y por lo tanto tendrá a lo más \(n\) raices. 
+  Esta última expresión nos está diciendo que el polinomio \((P_1-P_2)\) tiene como raices \(x_0,x_1,x_2,\cdots,x_n\) (es decir \(n+1\) raices). Esto es un absurdo, ya que el polinomio \(P_1-P_2\) es a lo sumo de grado \(n\), y por lo tanto tendrá a lo más \(n\) raices. 
 
   Por lo tanto, la única posibilidad resultante es que \(P_1 = P_2\).
 
@@ -344,4 +228,4 @@ Uno de los métodos que vamos a ver en esta sección ya lo hemos introducido al 
 
 \input{chapters/unit_5/1_lagrange.tex}
 
-% \input{chapters/unit_5/2_newton.tex}
+\input{chapters/unit_5/2_newton.tex}

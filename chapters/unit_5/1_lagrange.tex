@@ -10,6 +10,8 @@ Este problema puede resolverse por distintos métodos. A continuación se presen
 
 \subsubsection{Interpolación de Lagrange}
 
+Aquí realizaremos un pequeño repaso para refrescar lo que hemos visto anteriormente. Mas, para su sorpresa, el desarrollo completo del polinomio de Lagrange ya lo vimos completo (ver la proposición \ref{prop:lagrange} y su demostración).
+
 Se define una familia de polinomios \(L_i(x)\), llamados polinomios base de Lagrange, que cumplen:
 
 \[
@@ -32,7 +34,7 @@ Finalmente, el polinomio interpolador es:
 P_n(x) = \sum_{i=0}^{n} f(x_i) \cdot L_i(x)
 \]
 
-Este polinomio es único, tiene grado menor o igual a \(n\), y cumple \(P_n(x_i) = f(x_i)\) para todos los nodos dados.
+Este polinomio es único, tiene grado menor o igual a \(n\), y cumple \(P_n(x_i) = f(x_i)\) para todos los puntos dados.
 
 \subsubsection*{Ejemplo}
 

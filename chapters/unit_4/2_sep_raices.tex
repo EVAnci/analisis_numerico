@@ -1,7 +1,10 @@
 \subsection{Separación de raices}
 
-Por lo general para aplicar un método numérico necesitamos de una aproximación inicial de la raíz buscada o bien de un intervalo que contenga dicha raíz. \hl{Para separar en intervalos las raíces de una ecuación no lineal hay diferentes procedimientos}. Mencionamos:
-Tener presente una serie de resultados del análisis matemático (o cálculo), que facilitan el conocimiento de la ubicación de las raíces. Estos son:
+Por lo general para aplicar un método numérico necesitamos de una aproximación inicial de la raíz buscada o bien de un intervalo que contenga dicha raíz. \hl{Para separar en intervalos las raíces de una ecuación no lineal hay diferentes procedimientos}. 
+
+\subsubsection{Método analítico}
+
+Mencionamos: Tener presente una serie de resultados del análisis matemático (o cálculo), que facilitan el conocimiento de la ubicación de las raíces. Estos son:
 \begin{itemize}
   \item Si $f(x)$ tiene distintos signos en dos puntos de abscisas $a$ y $b$, se anula por lo menos una vez en el intervalo $(a,b)$ y en general un número impar de veces.
   \item Si $f(x)$ tiene igual signo en dos puntos de abscisas $a$ y $b$, puede no tener raíces en el intervalo $(a,b)$ o bien se anula un número par de veces.
@@ -45,14 +48,22 @@ En este punto veremos como es posible calcular intervalos parciales de un interv
   \draw [thin, gray] (1,-0.6) to (1.6,-0.6);
   \end{tikzpicture}
   \caption{Función de ejemplo}
-  \label{fig:f_ejemplo}
+  \label{fig:ejemplo_separacion_analitica_de_raices}
 \end{figure}
 
-Consideremos, una función continua en un intervalo $(a,b)$ con $f'(x)$ se anula en los puntos \(a_1, a_2, \cdots, a_8\) en ellos la tangente a \(f(x)\) es paralela al eje \(x\) (máximos, mínimos, puntos de inflexión).
-
-Entre cada dos raíces de \(f'(x)\), la \(f(x)\) es creciente o decreciente, por lo tanto en el intervalo \((a_3,a_4)\) no hay ninguna raíz porque tienen el mismo signo.
-
-\paragraph{Ejercicio} separar las raíces de la ecuación \(x^3-3x-1=0\), \(f'(x)=3(x^2-1)\), por lo que \(f'(x)\) se anula en \(x=1\) y \(x=-1\), por ser \(f(-1)=1\) y \(f(1)=-3\), hay una sola raíz en \((-1,1)\). Además como \(f(0)=-1\) esa raíz se encuentra entre \((-1,0)\). Además si calculamos \(f(2) = 1\) y \(f(-2)=-3\), las tres raíces se encuentran en los siguientes intervalos: \((-2,-1),(-1,0)\) y \((1,2)\).
+La función la de la figura \ref{fig:ejemplo_separacion_analitica_de_raices} nos permite analizar cada caso. Como la función es diferenciable en todo el intervalo \([a,b]\), entonces también lo será para cada subintervalo. Entonces, siempre nos enfrentaremos a alguna de las siguientes posibilidades:
+\begin{itemize}
+  \item Si en los extremos del intervalo los valores de imagen de la función son iguales, la función tiene un numero par de raices o no tiene raices. Por ejemplo el intervalo \([a_2,b]\) tiene 4 raices, y cumple que:
+    \[
+      f(a_2)\cdot f(b) > 0 \qquad \text{(por ser del mismo signo)}
+    \]
+  \item Si los valores de definición en los extremos del intervalo son opuestos, hay un número impar de raices. Por ejemplo en el intervalo \([a,b]\) tiene 5 raices, y cumple que:
+    \[
+      f(a)\cdot f(b) < 0 \qquad \text{(por ser de distinto signo)}
+    \]
+  \item Si el signo de la derivada permanece constante y los valores de la función son opuestos en los extremos del intervalo, hay una única raíz. Por ejemplo en el intervalo \([a_1,a_2]\) el signo de la derivada es negativo y los signos de la función son opuestos.
+  \item Si el signo de la derivada permanece constante y los valores de la función son iguales en los extremos del intervalo, no hay raíz. Por ejemplo en el intervalo \([a_3,a_4]\) o \([a_4,a_5]\) vemos que el signo de la derivada permanece constante y el signo de la función en los extremos son iguales, por ello no hay raíz.
+\end{itemize}
 
 \paragraph{Método semigráfico} Supongamos que estamos interesados en encontrar todas las raíces de la ecuación \(3x^2-e^x=0\), en esta situación podríamos graficar la función \(f(x)=3x^2\) y la función \(f(x)=e^x\) y donde se corten estarán las raíces de la ecuación \(3x^2-e^x=0\). Como muestra el gráfico \ref{fig:ejemplo_semigráfico}
 
@@ -114,4 +125,6 @@ El problema de como tener una buena aproximación puede resolverse:
   \item Procedimiento gráfico que muestre el comportamiento de la función.
 \end{enumerate}
 
-Una regla práctica establece que, mientras más rápidamente converge un método a la raíz, se requiera una mejor estimación de \(x_0\). Es una buena idea iniciar el proceso con un método simple y mejorada \(x_0\) emplear un método de mayor velocidad de convergencia para aumentar la precisión.
+Una regla práctica establece que, mientras más rápidamente converge un método a la raíz, se requiere una mejor estimación de \(x_0\).
+
+Es una buena idea iniciar el proceso con un método simple y mejorada \(x_0\) emplear un método de mayor velocidad de convergencia para aumentar la precisión.

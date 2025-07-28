@@ -1,7 +1,91 @@
 
 \subsection{Interpolación de Newton con diferencias divididas}
 
+En el ejercicio que realizamos donde teníamos un conjunto de cuatro puntos y buscamos un polinomio de grado menor o igual a tres, tuvimos que realizar bastantes cálculos. Si bien el método de Lagrange es más conveniente que resolver sistemas de ecuaciones lineales, aún es poco conveniente si tenemos más de 6 o 7 puntos, ya que debemos lidiar con polinomios de grado 5, 6 o mayor grado (dependiendo de la cantidad de puntos que tengamos que interpolar) y construir cada uno de los polinomios \(L_k(x)\). A continuación vamos a ver un método que es más práctico cuando tenemos muchos más puntos
+
 El método de Newton permite construir un polinomio interpolante a partir de un conjunto de datos \((x_0, y_0), (x_1, y_1), \dots, (x_n, y_n)\) con \(x_i \neq x_j\) si \(i \neq j\). A diferencia del método de Lagrange, Newton utiliza una base escalonada que permite construir el polinomio de forma incremental.
+
+\subsubsection{Método de Newton-Gregory}
+
+Este método lo veremos en primera instancia para puntos equiespaciados, es decir, puntos que están separados entre sí a iguales distancias unos de otros.
+
+\subsubsection*{Polinomio progresivo}
+
+Si conocemos \(n+1\) puntos \(x_0,x_1,\cdots,x_n\) tal que \(x_i-x_{i-1}=h\) y sus respectivas imágenes \(f_0,f_1,\cdots,f_n\); Newton propone el polinomio:
+\begin{equation}\label{eq:polinomio_progresivo}
+  P(x) = a_0 + a_1(x-x_0) + a_2(x-x_0)(x-x_1) + \cdots + a_n (x-x_0) ~\cdots ~ (x-x_n)
+\end{equation}
+Donde observamos que el primer término \((a_0)\) es un polinomio de grado cero, el segundo término \((a_1(x-x_1))\) es un polinomio de grado uno, y así continua hasta \(a_n(x-x_0)\cdots(x-x_n)\) siendo este un polinomio de grado \(n\). Es decir, en forma \textbf{progresiva} se va armando el polinomio.
+
+De la misma manera que hicimos al desarrollar el polinomio de Lagrange, buscamos que el polinomio (\ref{eq:polinomio_progresivo}) cumpla con \(P(x_i)=f_i\). Entonces verifiquemos si el polinomio \ref{eq:polinomio_progresivo} cumple con esto:
+\begin{align*}
+  \text{Para } x_0 ~ \rightarrow ~ P(x_0) &= a_0 + \cancel{a_1(x_0-x_0)} + \cancel{a_2(x_0-x_0)(x_0-x_1)} + \cdots = f_0 \\
+  \text{entonces:}\qquad P(x_0) &= \boxed{a_0 = f_0} \\
+  \text{Para } x_1 ~ \rightarrow ~ P(x_1) &= a_0 + a_1(x_1-x_0) + \cancel{a_2(x_1-x_0)(x_1-x_1)} + \cdots = f_1 \\
+  \text{entonces:}\qquad P(x_1) &= a_0 + a_1(x_1-x_0) = f_1 
+\end{align*}
+Pero como sabemos que \(a_0=f_0\) y hemos dicho que \((x_1-x_0)=h\) entonces:
+\[
+  P(x_1) = f_0 + a_1 h = f_1 \quad \rightarrow \quad \boxed{a_1 = \frac{f_1-f_0}{h}}
+\]
+Para calcular \(a_2\) se sigue el mismo procedimiento, planteamos \(P(x_2)\) y vemos qué es lo que se cancela. Se cancelarán todos los términos posteriores a \(a_2\) (es decir \(a_3,a_4,\cdots\)). Y reemplazamos las expresiones de \(a_0\) y \(a_1\) ya conocidas para despejar \(a_2\). El polinomio \(P(x_2)\) es:
+\begin{align*}
+  P(x_2) = a_0 + a_1 (x_2-x_0) + a_2(x_2-x_0)(x_2-x_1)
+\end{align*}
+Las expresiones \(x_2-x_0=2h\) y la expresión \(x_2-x_1=h\), entonces reemplazando todo queda:
+\begin{align}
+  P(x_2) &= f_0 + \frac{f_1-f_0}{h} \cdot 2h + a_2 \cdot 2h \cdot h = f_2 \nolabel \\ 
+    f_2  &= \cancel{f_0} + 2f_1  - \cancel{2}f_0  + a_2 \cdot 2h^2 \nolabel \\ 
+    a_2  &= \frac{f_2 + f_0 - 2f_1}{2h^2} \label{eq:valor_a_2_dif_finitias}
+\end{align}
+Al observar las fórmulas, podemos intentar identificar algún patrón de formación. El denominador para \(a_3\) será:
+\[
+  (x_3-x_0)(x_3-x_1)(x_3-x_2) = 3h \cdot 2h \cdot h = 6h^3
+\]
+Es decir, el patrón indica que se forma un factorial:
+\[
+  a_i = \frac{?}{i! h^i} \quad \forall i=0,1,2,\cdots,n 
+\]
+Pero ¿Qué patrón se forma en el numerador? Para saberlo, primero tenemos que ver una definición.
+
+\begin{definition}[Diferencias finitas]
+  Se llama diferencia finita progresiva de orden 1 de $f_i$ al siguiente valor:
+  \[
+    \Delta f_i = f_{i+1} - f_i
+  \]
+  Y diferencia finita progresiva de orden $n+1$ de $f_i$ al valor:
+  \[
+    \Delta^{n+1}f_i = \Delta^n f_{i+1} - \Delta^n f_{i}
+  \]
+  es decir, una diferencia de dos diferencias progresivas de orden $n$. Esta es la parte \textbf{recursiva} de la definición.
+  \label{def:diferencias-finitas}
+\end{definition}
+
+Para entender mejor el concepto veamos un ejemplo de cómo se aplica la definición \ref{def:diferencias-finitas}.
+
+\begin{center}
+  \begin{tabular}{c|c|c|c|c|c}
+    $f_0$ & $f_1$ & $f_2$ & $f_3$ & $f_4$ & $f_5$ \\
+    \hline 
+    $2$ & $5$ & $7$ & $10$ & $12$ & $16$
+  \end{tabular}
+\end{center}
+
+Por ejemplo, la \textbf{diferencia finita de orden 1} de \(f_3\) es:
+\[
+  \Delta f_3 = f_4 - f_3 = 12 - 10 = 2
+\]
+La \textbf{diferencia finita de orden 2} es la diferencia de dos diferencias finitas de orden 1, es decir: 
+\begin{align*}
+  \Delta^2 f_i &= \Delta^1 f_{i+1} - \Delta^1 f_i = \Delta f_{i+1} - \Delta f_i \\ 
+  \Delta^2 f_i &= (f_{i+1}-f_{i+1}) - (f_{i+1}-f_i) \\
+  \Delta^2 f_i &= f_{i+2} - 2f_{i+1} + f_i
+\end{align*}
+Entonces si yo quisiera calcular la diferencia finita de orden 2 de \(f_0\) debería hacer:
+\[
+  \Delta^2f_0 = f_2 - 2f_1 + f_0 = 7 - 2 \cdot 5 + 2 = -1
+\]
+Si vemos con atención, la expresión que hemos obtenido en \(\Delta^2f_0\) es exactamente la misma expresión en el numerador de la ecuación \ref{eq:valor_a_2_dif_finitias}. 
 
 \subsubsection*{Forma general del polinomio de Newton}
 
