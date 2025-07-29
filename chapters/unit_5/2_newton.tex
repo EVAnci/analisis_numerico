@@ -1,11 +1,11 @@
 
-\subsection{Interpolación de Newton con diferencias divididas}
+\subsection{Interpolación de Newton-Gregory}
 
 En el ejercicio que realizamos donde teníamos un conjunto de cuatro puntos y buscamos un polinomio de grado menor o igual a tres, tuvimos que realizar bastantes cálculos. Si bien el método de Lagrange es más conveniente que resolver sistemas de ecuaciones lineales, aún es poco conveniente si tenemos más de 6 o 7 puntos, ya que debemos lidiar con polinomios de grado 5, 6 o mayor grado (dependiendo de la cantidad de puntos que tengamos que interpolar) y construir cada uno de los polinomios \(L_k(x)\). A continuación vamos a ver un método que es más práctico cuando tenemos muchos más puntos
 
 El método de Newton permite construir un polinomio interpolante a partir de un conjunto de datos \((x_0, y_0), (x_1, y_1), \dots, (x_n, y_n)\) con \(x_i \neq x_j\) si \(i \neq j\). A diferencia del método de Lagrange, Newton utiliza una base escalonada que permite construir el polinomio de forma incremental.
 
-\subsubsection{Método de Newton-Gregory}
+\subsubsection{Método para puntos equidistantes}
 
 Este método lo veremos en primera instancia para puntos equiespaciados, es decir, puntos que están separados entre sí a iguales distancias unos de otros.
 
@@ -13,9 +13,9 @@ Este método lo veremos en primera instancia para puntos equiespaciados, es deci
 
 Si conocemos \(n+1\) puntos \(x_0,x_1,\cdots,x_n\) tal que \(x_i-x_{i-1}=h\) y sus respectivas imágenes \(f_0,f_1,\cdots,f_n\); Newton propone el polinomio:
 \begin{equation}\label{eq:polinomio_progresivo}
-  P(x) = a_0 + a_1(x-x_0) + a_2(x-x_0)(x-x_1) + \cdots + a_n (x-x_0) ~\cdots ~ (x-x_n)
+  P(x) = a_0 + a_1(x-x_0) + a_2(x-x_0)(x-x_1) + \cdots + a_n (x-x_0) ~\cdots ~ (x-x_{n-1})
 \end{equation}
-Donde observamos que el primer término \((a_0)\) es un polinomio de grado cero, el segundo término \((a_1(x-x_1))\) es un polinomio de grado uno, y así continua hasta \(a_n(x-x_0)\cdots(x-x_n)\) siendo este un polinomio de grado \(n\). Es decir, en forma \textbf{progresiva} se va armando el polinomio.
+Donde observamos que el primer término \((a_0)\) es un polinomio de grado cero, el segundo término \((a_1(x-x_1))\) es un polinomio de grado uno, y así continua hasta \(a_n(x-x_0)\cdots(x-x_{n-1})\) siendo este un polinomio de grado \(n\). Es decir, en forma \textbf{progresiva} se va armando el polinomio.
 
 De la misma manera que hicimos al desarrollar el polinomio de Lagrange, buscamos que el polinomio (\ref{eq:polinomio_progresivo}) cumpla con \(P(x_i)=f_i\). Entonces verifiquemos si el polinomio \ref{eq:polinomio_progresivo} cumple con esto:
 \begin{align*}
@@ -83,7 +83,7 @@ La \textbf{diferencia finita de orden 2} es la diferencia de dos diferencias fin
 \end{align*}
 Entonces si yo quisiera calcular la diferencia finita de orden 2 de \(f_0\) debería hacer:
 \begin{align*}
-  \Delta^2f_0 &= \boxed{f_2 - 2f_1 + f_0} 
+  \Delta^2f_0 &= \boxed{f_2 - 2f_1 + f_0} \\
               &= 7 - 2 \cdot 5 + 2 = -1
 \end{align*}
 Si vemos con atención, la expresión que hemos obtenido de \(\Delta^2f_0\) es exactamente la misma expresión en el numerador de la ecuación \ref{eq:valor_a_2_dif_finitias}.
@@ -112,7 +112,7 @@ Hallar el polinomio que intepola los siguientes puntos:
   \end{tabular}
 \end{center}
 
-Si se tuviese que realizar este ejercicio mediante el método de Lagrange tendríamos que encontrar 7 polinomios $L_k$. Veamos cómo resulta con este método:
+\noindent Si se tiene que realizar este ejercicio mediante el método de Lagrange tendríamos que encontrar 7 polinomios $L_k$. Veamos cómo resulta con este método:
 
 \paragraph{Paso 1:} Verificamos que sean puntos equiespaciados.
 
@@ -265,3 +265,52 @@ Resultando, en forma normalizada:
   P(x) = \frac{1}{2}x^3 - x^2 - \frac{41}{2}x
 \]
 \textbf{Observación}: Véase que el polinomio es \hl{único}, no importa por qué método se encuentra.
+
+\subsubsection{Interpolación Newton-Gregory General}
+
+El método de Newton-Gregory general, también conocido como interpolación por diferencias divididas, puede ser utilizado cuando se tienen puntos no necesariamente equiespaciados.
+
+\subsubsection*{Fórmula general progresiva}
+
+Se propone el siguiente polinomio:
+\[
+  P(x) = a_0 + a_1(x-x_0) + a_2 (x-x_0)(x-x_1) + \cdots + a_n(x-x_0) \cdots (x-x_{n-1}) 
+\]
+con \(a_i=f[x_0;x_1;\dots;x_i]\) que son diferencias finitas divididas de orden \(i\). A continuación veremos en qué consisten.
+
+Vamos a definir como diferencia dividida progresiva de orden 1 de \(x_i\) a:
+\[
+  f[x_i;x_{i+1}]=\frac{f_{i+1}-f_i}{x_{i+1}-x_i} = \frac{\Delta f_i}{x_{i+1}-x_i}
+\]
+Es decir, es el \textbf{cociente} entre la \hl{diferencia finita progresiva de orden 1} y la diferencia entre los \hl{valores de abscisas}.
+
+Para la diferencia dividida de orden dos es igual:
+\[
+  f[x_i;x_{i+1};x_{i+2}] = \frac{f[x_{i+1};x_{i+2}]-f[x_i;x_{i+1}]}{x_{i+2}-x_i}
+\]
+Y si lo expresamos con diferencias finitas:
+\[
+  f[x_1;x_{i+1};x_{i+2}] = \frac{\frac{\Delta f_{i+1}}{x_{i+2}-x_{i+1}} - \frac{\Delta f_{i}}{x_{i+1}-x_i}}{x_{i+2}-x_i}
+\]
+Para un orden \(k\) se tiene:
+\[
+  f[x_i;x_{i+1};\dots;x_{i+k}] = \frac{f[x_{i+1};x_{i+2};\dots;x_{i+k}] - f[x_i; x_{i+1};\dots;x_{i+k-1}]}{x_{i+k}-x_i}
+\]
+
+\subsubsection*{Fórmula general regresiva}
+
+Se propone de igual manera que la fórmula progresiva.
+\[
+  P(x) = b_0 + b_1(x-x_n) + b_2 (x-x_n)(x-x_{n-1}) + \cdots + b_n(x-x_n) \cdots (x-x_1) 
+\]
+Siendo:
+\begin{align*}
+  b_0 &= f_n \\
+  b_1 &= f[x_n;x_{n-1}]\\ 
+  b_2 &= f[x_n;x_{n-1};x_{n-2}]
+\end{align*}
+Y en general:
+\[
+  b_k = f[x_n;x_{n-1};\dots;x_{k}]
+\]
+  

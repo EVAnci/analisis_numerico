@@ -9,6 +9,7 @@
 \usepackage{subcaption}       % subfigure environment
 \usepackage{soul,color}       % stuff like \hl, \st, \so
 \usepackage{cancel}           % cancel terms in equations
+\usepackage[a4paper, top=2cm, left=2.5cm, right=2.5cm]{geometry}
 
 % this config is very important for tikz proper working in an spanish envirnoment
 \usetikzlibrary{babel}
@@ -17,6 +18,9 @@
 \pgfplotsset{compat=1.18}
 
 \input{styles/counters.tex}
+
+\usepackage{hyperref}
+\input{styles/refs.tex}
 
 \begin{document}
 \begin{titlepage}
