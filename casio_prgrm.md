@@ -10,7 +10,7 @@ Se usarán los siguientes símbolos importantes
 
 Este programa requiere una lista del tamaño de la matriz asociada. Digamos si la matriz asociada al SEL es de $3\times 3$ entonces se requiere una lista de tamaño 3.
 
-```json
+```ruby
 Fill(0,List 1)↲
 "VARS 0,0,0"↲
 X→0:Y→0:Z→0 ↲                       # Se colocan 3 variables en cero. Si el sistema tiene 4 variables se añade 1
@@ -34,7 +34,7 @@ Next↲
 
 Del mismo modo que Jacobi:
 
-```json
+```ruby
 Fill(0,List 1)↲
 "VARS 0,0,0"↲
 X→0:Y→0:Z→0 ↲                       # Se colocan 3 variables en cero. Si el sistema tiene 4 variables se añade 1
@@ -62,7 +62,7 @@ En este programa se usa `Mat→List(A,I)`. Esto se obtiene con la siguiente comb
 3. `F2`
 Básicamente con esto se entra al entorno matriz, y se busca la iésima fila.
 
-```json
+```ruby
 "DIM SEL":?→K↲
 Fill(0,List 1)↲
 Fill(0,List 2)↲
@@ -89,7 +89,7 @@ Max(List 1)×Max(List 2)⊳
 
 Este programa requiere que se carge la función a aproximar en otro programa que se llame "FUNC ENL"
 
-```json
+```ruby
 "INTERVALO INF"?->A
 "INTERVALO SUP"?->B
 "ERROR"?->R
