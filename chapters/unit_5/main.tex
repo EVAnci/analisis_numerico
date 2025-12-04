@@ -1,4 +1,4 @@
-\section{Interpolación}
+\chapter{Interpolación}
 
 La interpolación es una técnica de aproximación que permite construir funciones que coinciden exactamente con un conjunto discreto de datos conocidos, y permiten estimar valores intermedios entre ellos. 
 
@@ -25,7 +25,7 @@ Por ejemplo, consideremos los siguientes puntos:
 
 En la figura \ref{fig:interpolacion_ejemplo} puede verse claramente que interpolar no es lo mismo que aproximar. Cuando uno interpola un conjunto dado de puntos, puede notar que la función interpolante $P(x)$ pasará por los puntos dato, mientras que cuando uno aproxima, no necesariamente la función aproximante pasa por los puntos dados, sinó lo más cercano posible en base a un criterio determinado. Por ejemplo, como vimos en la sección \ref{sec:minimos_cuadrados} (aproximación por mínimos cuadrados) realizabamos aproximaciones tanto a funciones en algún intervalo como a conjuntos de puntos.
 
-\subsubsection*{Ejemplo de interpolación}
+\subsection*{Ejemplo de interpolación}
 
 Para aclarar más el tema y poder introducirnos a la interpolación lineal, realizaremos un sencillo ejemplo.
 
@@ -50,7 +50,7 @@ La figura \ref{fig:comparacion-polinomios} muestra gráficamente cada una de las
 
 \noindent y así podríamos continuar encontrando tantas funciones como deseemos. Existen infinitas funciones que pasan por los puntos dados, y por cualquier conjunto de puntos dados.
 
-\subsubsection*{¿Cuál de todas me conviene elegir?}
+\subsection*{¿Cuál de todas me conviene elegir?}
 
 Todo depende de las siguientes cuestiones:
 \begin{itemize}
@@ -63,7 +63,7 @@ sin embargo, es tentador elegir la primera función (\(P_1(x)=x\)), ya que es mu
 
 En general se desea trabajar con funciones cómodas, de curvas suaves, sin discontinuidades y de expresión analítica conocida. Las más sencillas que cumplen con lo expuesto son las \textbf{polinómicas}. Y además, vamos a optar por el polinomio de \textbf{menor grado} que pase por dichos puntos.
 
-\subsection{Existencia y unicidad del polinomio interpolante}
+\section{Existencia y unicidad del polinomio interpolante}
 
 \begin{proposition}[Teorema de Lagrange]\label{prop:lagrange}
   Dado un conjunto 
@@ -75,7 +75,7 @@ En general se desea trabajar con funciones cómodas, de curvas suaves, sin disco
 
 Lo que la proposición \ref{prop:lagrange} nos dice es que, por ejemplo si tenemos un conjunto de \textbf{cuatro} puntos, entonces existe un único polinomio de grado menor o igual a \textbf{tres} que pasa por todos ellos (es decir interpola los puntos).
 
-\begin{demostracion}
+\begin{proof}
   Definimos el siguiente conjunto de polinomios \(t_k(x)\):
   \[
     t_k(x) = (x-x_0) (x-x_1) ~ \cdots ~ (x-x_{k-1}) (x-x_{k+1}) ~ \cdots ~ (x-x_n)
@@ -175,11 +175,11 @@ Lo que la proposición \ref{prop:lagrange} nos dice es que, por ejemplo si tenem
   \]
   Con esto hemos probado la existencia del polinomio. 
   \label{demostracion:existencia_de_lagrange}
-\end{demostracion}
+\end{proof}
 
 Ahora nos falta demostrar que el polinomio que hemos encontrado es único. 
 
-\begin{demostracion}
+\begin{proof}
   Supongamos que \(P_1(x)\) y \(P_2(x)\) son polinomios interpolantes de los puntos de la proposición \ref{prop:lagrange}, y ambos son de grado \(\leq n\).
 
   Como \(P_1\) y \(P_2\) cumplen con lo visto en la demostración \ref{demostracion:existencia_de_lagrange}, entonces:
@@ -200,9 +200,9 @@ Ahora nos falta demostrar que el polinomio que hemos encontrado es único.
   Por lo tanto, la única posibilidad resultante es que \(P_1 = P_2\).
 
   Con esto queda probada la unicidad. Es decir, el polinomio interpolante de grado \(\leq n\) que pasa por los \(n+1\) puntos, es único. 
-\end{demostracion}
+\end{proof}
 
-\subsection{Formas de calculo del polinomio interpolante}
+\section{Formas de calculo del polinomio interpolante}
 
 Existen muchas maneras de obtener un polinomio interpolante. Una de las más comunes antes de haber visto interpolación consiste en construir un SEL donde las incógnitas son los coeficientes del polinomio. Por ejemplo, digamos que tenemos tres puntos:
 \begin{center}

@@ -3,3 +3,16 @@
 *.out
 main.pdf
 *.toc
+main-blx.bib
+main.bbl
+main.blg
+main.idx
+main.ilg
+main.ind
+main.out
+main.pdf
+main.run.xml
+main.synctex.gz
+main.toc
+main.upa
+*.bcf

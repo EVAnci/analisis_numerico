@@ -1,0 +1,7 @@
+% This block of code is to fix Overfull \hbox... caused by fncychap.
+\makeatletter
+    % Just increase the tolerance (\hfuzz) to 50pt inside the title building.
+    % This will not affect the rest of the text
+    \pretocmd{\DOCH}{\hfuzz=50pt}{}{}
+    \pretocmd{\DOTI}{\hfuzz=50pt}{}{}
+\makeatother

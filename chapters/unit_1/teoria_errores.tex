@@ -1,8 +1,7 @@
-\section{Teoría de errores}
 
 Antes de comenzar vamos a definir la notación que vamos a utilizar.
 
-\subsection{Simbología}
+\section{Simbología}
 
 \begin{itemize}
   \item Valores exactos o reales: simbolizados con minúsculas: \(x,y,\pi\).
@@ -11,9 +10,9 @@ Antes de comenzar vamos a definir la notación que vamos a utilizar.
 
 Con esto podemos definir los tipos de errores.
 
-\subsection{Tipos de error}
+\section{Tipos de error}
 
-\subsubsection{Error absoluto}
+\subsection{Error absoluto}
 
 \paragraph{Error absoluto} El error absoluto es el error que tiene el valor aproximado. Digamos, si tenemos un valor aproximado \(X\), entonces el error absoluto es:
 \[
@@ -48,7 +47,7 @@ En otras palabras, queremos asegurar que el valor real esté contenido o \textit
 \]
 ¿Y qué tan grande debo hacer \(\Delta\)? Es una buena pregunta. La respuesta es más complicada de lo que parece. La realidad es que no depende de nosotros (que realizaremos los cálculos). Este valor depende del contexto por el cual se obtuvo el valor aproximado \(X\). En el ejemplo, como la regla tiene como mínima unidad de medida el milímetro, entonces medio milímetro es tomado como cota de error. En otros contextos, será otra cota de error.
 
-\subsubsection{Error relativo}
+\subsection{Error relativo}
 
 El error absoluto nos da un valor de error en la misma unidad en la que se está trabajando. En el ejemplo anterior vimos que el error absoluto era de \(0.03\) \textbf{\texttt{cm}}. Esta forma de ver el error no nos permite saber si el error es grande o pequeño, solo nos muestra el valor crudo. Para poder saber qué tan grande o pequeño es un error usamos el \emph{error relativo}.
 
@@ -85,11 +84,11 @@ Entonces, se busca una cota superior del error relativo, usando solamente lo que
 \]
 Esta es una estimación superior del error relativo, y tiene sentido solo si \(X\) es una buena aproximación de \(x\), es decir, si el error es pequeño.
 
-\subsection{Propagación del error}
+\section{Propagación del error}
 
 En esta sección veremos cómo se propagan los errores de la entrada al realizar operaciones matemáticas.
 
-\subsubsection{Suma}
+\subsection{Suma}
 
 Se tienen dos aproximaciones \(X\) e \(Y\) de dos valores reales \(x\) e \(y\) junto con sus respectivos errores absolutos \(\varepsilon_x\) y \(\varepsilon_y\). Entonces:
 \begin{align*}
@@ -107,7 +106,7 @@ Entonces el error de la suma es la suma de los errores:
   \item El mismo comportamiento si se trata de una resta
 \end{itemize}
 
-\subsubsection{Multiplicación}
+\subsection{Multiplicación}
 
 Siguiendo con la misma nomenclatura, entonces la multiplicación de dos valores \(x\) e \(y\) es:
 \begin{align*}

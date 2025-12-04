@@ -1,0 +1,67 @@
+\chapter{Integración y diferenciación numérica}
+
+\section{Integración Numérica}
+
+La integración numérica se utiliza para aproximar integrales definidas que no pueden resolverse analíticamente. La fórmula general de integración numérica (cuadratura) es:
+\[
+  I = \int_a^b f(x) dx \approx \sum_{i=0}^n w_i f(x_i)
+\]
+donde $w_i$ son los pesos y $x_i$ son los nodos de integración.
+
+\subsection{Fórmulas de Newton-Cotes}
+Las fórmulas de Newton-Cotes son un tipo de integración numérica donde los nodos $x_i$ están equiespaciados. Se basan en reemplazar la función $f(x)$ por un polinomio interpolador $P_n(x)$ y luego integrar este polinomio.
+
+\subsection{Regla del Trapecio}
+Es la fórmula de Newton-Cotes cerrada más simple (n=1). Aproxima la función por una recta (polinomio de grado 1) que une $(a, f(a))$ y $(b, f(b))$.
+\[
+  \int_a^b f(x) dx \approx \frac{h}{2} [f(a) + f(b)]
+\]
+donde $h = b - a$.
+
+\subsection{Regla de Simpson}
+\textbf{Regla de Simpson 1/3 (n=2):} Aproxima la función por una parábola (polinomio de grado 2). Requiere 3 puntos equiespaciados $x_0, x_1, x_2$.
+\[
+  \int_a^b f(x) dx \approx \frac{h}{3} [f(x_0) + 4f(x_1) + f(x_2)]
+\]
+donde $h = \frac{b-a}{2}$.
+
+\subsection{Error del método}
+\begin{itemize}
+    \item \textbf{Trapecio:} El error local es $O(h^3)$ y el error global (compuesto) es $O(h^2)$.
+    \[ E_t = -\frac{h^3}{12} f''(\xi) \]
+    \item \textbf{Simpson 1/3:} El error local es $O(h^5)$ y el error global (compuesto) es $O(h^4)$.
+    \[ E_s = -\frac{h^5}{90} f^{(4)}(\xi) \]
+\end{itemize}
+
+\section{Diferenciación numérica}
+
+Para obtener la derivada primera de una función en un punto $x_i$, utilizamos aproximaciones basadas en diferencias finitas derivadas de la serie de Taylor.
+
+\subsection{Diferencias hacia adelante (Forward)}
+Utiliza el punto actual $x_i$ y el siguiente $x_{i+1}$.
+\[
+  f'(x_i) \approx \frac{f(x_{i+1}) - f(x_i)}{h}
+\]
+El error es de orden $O(h)$.
+
+\subsection{Diferencias hacia atrás (Backward)}
+Utiliza el punto actual $x_i$ y el anterior $x_{i-1}$.
+\[
+  f'(x_i) \approx \frac{f(x_i) - f(x_{i-1})}{h}
+\]
+El error es de orden $O(h)$.
+
+\subsection{Diferencias centradas (Central)}
+Utiliza el punto anterior $x_{i-1}$ y el siguiente $x_{i+1}$.
+\[
+  f'(x_i) \approx \frac{f(x_{i+1}) - f(x_{i-1})}{2h}
+\]
+El error es de orden $O(h^2)$, por lo que es más precisa que las anteriores.
+
+\subsection{Error en la diferenciación}
+El error de truncamiento proviene de despreciar los términos de orden superior en la serie de Taylor.
+\begin{itemize}
+    \item \textbf{Hacia adelante/atrás:} Error proporcional a $h$ ($O(h)$).
+    \item \textbf{Centrada:} Error proporcional a $h^2$ ($O(h^2)$).
+\end{itemize}
+Sin embargo, al reducir mucho $h$, el error de redondeo (debido a la precisión de la máquina) aumenta. Existe un $h$ óptimo que minimiza la suma del error de truncamiento y el error de redondeo.

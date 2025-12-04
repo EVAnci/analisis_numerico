@@ -41,7 +41,7 @@
 
 % Graphic environments
 \usepackage{subcaption}
-\usepackage{tcolorbox}
+\usepackage[most]{tcolorbox}
 \usepackage{xcolor}
 
 % Document chapters and general layout packages
@@ -59,11 +59,15 @@
 % Other packages
 \usepackage{hyperref}
 \usepackage{soul}
+\usepackage{lipsum}
+\usepackage{etoolbox}
+\usepackage{varwidth}
 
 % Addon files.
-\input{styles/counters.tex}
+\input{styles/colors.tex}
 \input{styles/refs.tex}
-% \input{styles/chapterpage.tex}
+\input{styles/envs.tex}
+\input{fixes/chapterpage.tex}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%
 %       The Document      %
@@ -101,9 +105,11 @@
 
 \begingroup
 \include{chapters/unit_1/main}
-\input{./chapters/unit_3/main.tex}
-\input{./chapters/unit_4/main.tex}
-\input{./chapters/unit_5/main.tex}
+\include{chapters/unit_2/main}
+\include{chapters/unit_3/main}
+\include{chapters/unit_4/main}
+\include{chapters/unit_5/main}
+\include{chapters/unit_6/main}
 \endgroup
 
 \end{document}

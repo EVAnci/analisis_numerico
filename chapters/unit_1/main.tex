@@ -1,0 +1,19 @@
+\chapter{Teoría de errores}
+
+Al operar con sistemas reales, existen muchas fuentes de error que reducen la precisión del resultado:
+\begin{itemize}
+  \item \textbf{Errores de medición}: Errores que existen en los datos de entrada, causados por incertidumbre en
+  las mediciones, por verdaderas equivocaciones o por la naturaleza necesariamente aproximada de
+  la representación, mediante un número finito de dígitos, de valores irracionales.
+  \item \textbf{Errores de truncamiento}: Son debidos a la omisión de términos en una serie que tiene un número
+  infinito de términos. Por ejemplo podemos utilizar la serie infinita de Taylor para calcular el seno de
+  cualquier ángulo. Pero realmente no podemos usar todos los términos de la serie en un cálculo,
+  porque la serie es infinita; entonces, los términos omitidos introducen un error por truncamiento.
+  \item \textbf{Errores por redondeo}: Surgen por no tomar en cuenta todos los valores decimales de un dato. En
+  la práctica, estos errores se introducen en los procesos de computación, ya que las computadoras
+  trabajan con un número finito de dígitos después del punto decimal y tienen que redondear.
+\end{itemize}
+
+Estas fuentes de error hacen que no podamos esperar una respuesta exacta sino una aproximación. Si bien no se pueden evitar el error en la respuesta es deseable que se lo cuantifique y se lo controle en rangos de precisión deseados.
+
+\input{chapters/unit_1/teoria_errores.tex}
