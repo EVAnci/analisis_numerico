@@ -43,8 +43,8 @@
   }
 }
 
-\CreateBlock{example}{Ejemplo}{green}{alph}
-\CreateBlock{definition}{Definición}{orange}{arabic}
+\CreateBlock{example}{Ejemplo}{teal}{Alph}
+\CreateBlock{definitionbox}{Definición}{orange}{arabic}
 \CreateBlock{corollary}{Corolario}{blue!40!gray}{arabic}
 \CreateBlock{proposition}{Proposición}{blue!40!gray}{arabic}
 \CreateBlock{remark}{Proposición}{blue!40!gray}{arabic}
@@ -52,4 +52,27 @@
 
 
 % Apart from the avobe tcolorbox envs, the following are more simple envs
+
+% This avoids the italic font in the environments
+\theoremstyle{definition}
+\newtheorem{definition}{Definición}[section]
+
 \addto\captionsspanish{\renewcommand{\proofname}{Demostración}}
+
+% ------------------------------------------------------------------------------
+% tcolorbox envs to avoid repeating code
+
+\newtcolorbox{note}[1][]{
+    enhanced,
+    breakable,
+    frame hidden,
+    sharp corners,
+    colback=black!5,
+    coltext=black!60,
+    borderline west={3pt}{0pt}{teal}, 
+    boxsep=5pt,
+    left=10pt,
+    before skip=10pt,
+    after skip=10pt,
+    #1 % --- extra args ---
+}
