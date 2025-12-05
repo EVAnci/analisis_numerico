@@ -185,6 +185,18 @@ Evidentemente, si buscamos una igualdad estricta, esta demostración no es una i
   Supongamos que los errores son del orden de $10^{-3}=0.001$. Los errores lineales $\varepsilon_x$ y $\varepsilon_y$ tienen magnitud de $10^{-3}$. El término cuadrático $\varepsilon_x\varepsilon_y$ tiene magnitud de $10^{-3}\times10^{-3}=10^{-6}$. Es decir, el término cruzado es inmensamente más pequeño que los otros dos. Por eso se dice que ``se desprecia por ser infinitésimo de orden superior''.
 \end{example}
 
+\subsection{Radicación}
+
+Se tiene una aproximación $X$ de un valor real $x$, junto con su respectivo error absoluto $\varepsilon_x$. Representamos la raíz real de $x$ como $r$ y la raíz de la aproximación como $R$,
+\begin{gather*}
+  r=\sqrt{x} \qquad \text{y} \qquad R=\sqrt{X}
+\end{gather*}
+El error absoluto de la radicación es,
+\begin{gather*}
+  \varepsilon_r = r-R = (x)^{1/2}-(X)^{1/2} \\ 
+  \varepsilon_r = x^{1/2}-(x-\varepsilon_x)
+\end{gather*}
+
 \subsection{Propagación en evaluación de funciones}
 
 Buscamos determinar la cota de error superior del error de una función genérica.
@@ -251,49 +263,70 @@ Planteamos los vectores
   $$
   f(x_1,x_2,\dots,x_n)\approx f(a_1,a_2,\dots,a_n) + \sum_{m=1}^n \frac{\partial f}{\partial x_i}(a)(x_i-a_i)
   $$
+  Nótese que esta serie, tiene como resultado un polinomio de grado uno, y por tanto es una aproximación lineal.
 \end{note}
 Con esto, planteamos la serie de Taylor centrada en $\vec{X}$ como 
 \begin{gather*}
-  f(\vec{x})=f(\vec{X}) + \nabla\left. f \right\rvert_{\vec{X}} \cdot \left(\vec{x}-\vec{X}\right) + \nabla^2\left. f \right\rvert_{\vec{X}} \cdot \left(\vec{x}-\vec{X}\right)^2 + \cdots \\
-  f(\vec{x})=f(\vec{X}) + \nabla\left. f \right\rvert_{\vec{X}} \cdot \vec{\varepsilon}_x + \nabla^2\left. f \right\rvert_{\vec{X}} \cdot \vec{\varepsilon}_x^{~2} + \cdots
+  f(\vec{x})\approx f(\vec{X}) + \nabla\left. f \right\rvert_{\vec{X}} \cdot \left(\vec{x}-\vec{X}\right)  \\
+  f(\vec{x})\approx f(\vec{X}) + \nabla\left. f \right\rvert_{\vec{X}} \cdot \vec{\varepsilon}_x 
 \end{gather*}
 \begin{note}
   Aquí, $\nabla$ es el operador gradiente. Esto es 
   $$
-  \nabla^m = \frac{\partial^m}{\partial x_1^m} + \frac{\partial^m}{\partial x_2^m} + \cdots + \frac{\partial^m}{\partial x_n^m}
+  \nabla = \frac{\partial}{\partial x_1} + \frac{\partial}{\partial x_2} + \cdots + \frac{\partial}{\partial x_n}
   $$
-  En la expresión de arriba, este operador está aplicado a $f$ y luego $f$ está evaluada en $\vec{X}$. Además, como hemos planteado vectores de $n$ elementos, hemos llamado $m$ al índice de la serie, por tanto $m=0,1,2,\dots$.
 \end{note}
-Los términos superiores a $m,n=2$ contienen productos de errores absolutos: $\varepsilon_n\varepsilon_m$, los cuales pueden ser despreciados. De esta forma podemos aproximar la solución a:
+En este caso no hay términos cuadráticos, debido a que la serie que hemos tomado ya es una representación lineal de $f$. Sin embargo, si se hubiese tomado la representación de orden dos (o de orden superior) los términos superiores a $n=2$ contienen productos de errores absolutos: $\varepsilon_n\varepsilon_m$, los cuales pueden ser despreciados. De esta forma podemos aproximar la solución a:
 \begin{align}
-  f(\vec{x})&=f(\vec{X})+\nabla \left. f\right\rvert_{\vec{X}}\cdot \vec{\varepsilon}_x + \cdots \notag \\ 
   f(\vec{x}) &\approx f(\vec{X})+\nabla \left. f\right\rvert_{\vec{X}}\cdot \vec{\varepsilon}_x  \notag\\ 
   f(\vec{x}) - f(\vec{X}) &\approx \nabla \left. f\right\rvert_{\vec{X}}\cdot \vec{\varepsilon}_x  \notag\\ 
   \lvert f(\vec{x}) - f(\vec{X})\rvert &\approx \nabla \left\lvert\left. f\right\rvert_{\vec{X}}\cdot \vec{\varepsilon}_x\right\rvert
   \label{eq_error_multivariable_taylor}
 \end{align}
 Al reemplazar \eqref{eq_error_multivariable_taylor} en \eqref{eq_error_multivariable}, se tiene
-\begin{gather*}
-  \Delta_f^\circ = \left\lvert f(x_1,x_2,\dots,x_n)-f(X_1,X_2,\dots,X_n) \right\rvert \\[5pt]
-  \Delta_f^\circ \approx \left\lvert \left. \nabla f \right|_{\vec{X}} \cdot \vec{\varepsilon}_x \right\rvert \\[5pt]
-  \Delta_f^\circ \approx \left\lvert \left(
+\begin{align*}
+  \Delta_f^\circ &= \left\lvert f(x_1,x_2,\dots,x_n)-f(X_1,X_2,\dots,X_n) \right\rvert \\[5pt]
+  \Delta_f^\circ &\approx \left\lvert \left. \nabla f \right|_{\vec{X}} \cdot \vec{\varepsilon}_x \right\rvert \\[5pt]
+  \Delta_f^\circ &\approx \left\lvert \left(
     \left.\frac{\partial f}{\partial x_1}\right|_{\vec{X}} + 
     \left.\frac{\partial f}{\partial x_2}\right|_{\vec{X}} + \cdots +
     \left.\frac{\partial f}{\partial x_n}\right|_{\vec{X}}
   \right) \cdot (\varepsilon_1,\varepsilon_2,\dots,\varepsilon_n) \right\rvert  \\[5pt]
-  \Delta_f^\circ \approx  
+  \Delta_f^\circ &\approx  
    \left\lvert \left.\frac{\partial f}{\partial x_1}\right|_{\vec{X}} \cdot \varepsilon_1 \right\rvert + 
    \left\lvert \left.\frac{\partial f}{\partial x_2}\right|_{\vec{X}} \cdot \varepsilon_2 \right\rvert + \cdots +
    \left\lvert \left.\frac{\partial f}{\partial x_n}\right|_{\vec{X}} \cdot \varepsilon_n \right\rvert 
-\end{gather*}
+\end{align*}
 Operando de la misma manera que para funciones de una sola variable, en la realidad no podemos determinar los errores $\varepsilon_1,\varepsilon_2,\dots,\varepsilon_n$, pero si las cotas de error absoluto $\Delta_1^\circ,\Delta_2^\circ,\dots,\Delta_n^\circ$. Y ya que $\Delta_i^\circ > \varepsilon_i$, es válido expresar la cota de error de la función como
-\begin{gather*}
-  \Delta_f^\circ \approx  
+\begin{align*}
+  \Delta_f^\circ &\approx  
    \left\lvert \left.\frac{\partial f}{\partial x_1}\right|_{\vec{X}} \cdot \Delta_1^\circ \right\rvert + 
    \left\lvert \left.\frac{\partial f}{\partial x_2}\right|_{\vec{X}} \cdot \Delta_2^\circ \right\rvert + \cdots +
    \left\lvert \left.\frac{\partial f}{\partial x_n}\right|_{\vec{X}} \cdot \Delta_n^\circ \right\rvert \\[5pt]
-  \Delta_f^\circ \approx  
+  \Delta_f^\circ &\approx  
    \left\lvert \left.\frac{\partial f}{\partial x_1}\right|_{\vec{X}}\right\rvert\cdot \Delta_1^\circ + 
    \left\lvert \left.\frac{\partial f}{\partial x_2}\right|_{\vec{X}}\right\rvert\cdot \Delta_2^\circ + \cdots +
    \left\lvert \left.\frac{\partial f}{\partial x_n}\right|_{\vec{X}}\right\rvert\cdot \Delta_n^\circ \\[5pt]
-\end{gather*}
+\end{align*}
+
+\begin{example}
+  Sea $d=3.7\pm 0.05$\texttt{cm} el diámetro de una esfera. Determinar las cotas para el error absoluto y relativo para el cálculo de su volumen $v$. Considérese la siguiente aproximación de $\pi\approx\Pi=3.14$.
+
+  Se sabe que $v=\frac{\pi d^3}{6}\approx26.51\text{\texttt{cm}}^3$. Esta será la función a analizar. Entonces 
+  $$
+  \Delta_v^\circ = \left\lvert \frac{\partial v}{\partial \Pi}(\Pi,D) \right\rvert \Delta_\Pi^\circ + \left\lvert \frac{\partial v}{\partial D}(\Pi,D) \right\rvert \Delta_D^\circ
+  $$
+  Donde $\Pi$ y $D$ son las aproximaciones de $\pi$ y $d$. Por tanto,
+  \begin{align*}
+    \left\lvert \frac{\partial v}{\partial \Pi}(\Pi,D) \right\rvert &= \frac{D^3}{6} = 8.44 \text{\texttt{cm}}\\
+    \left\lvert \frac{\partial v}{\partial D}(\Pi,D) \right\rvert &= 3D^2\frac{\Pi}{6} = \frac{\Pi D^2}{2} = 21.49 \text{\texttt{cm}}
+  \end{align*}
+  De la consigna podemos obtener la cota de error de $D$, siendo $\Delta_D^\circ=0.05$. La cota de error de $\Pi$, asumiendo redondeo correcto, podemos usar $\Delta_\Pi^\circ = 0.005$. Entonces, reemplazando en $\Delta_v^\circ$
+  $$
+  \Delta_v^\circ = (8.44)(0.005)+(21.49)(0.05) = 1.12\text{\texttt{cm}}^3
+  $$
+  Así, entonces $v=26.51\pm 1.12\text{\texttt{cm}}^3$. Y el error relativo resulta,
+  $$
+  \rho_v^\circ = \frac{1.12}{26.51}=0.04 \qquad \Rightarrow \qquad \delta_v =100\rho_x^\circ = 4\%
+  $$
+\end{example}
