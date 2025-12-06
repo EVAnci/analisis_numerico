@@ -192,10 +192,153 @@ Se tiene una aproximación $X$ de un valor real $x$, junto con su respectivo err
   r=\sqrt{x} \qquad \text{y} \qquad R=\sqrt{X}
 \end{gather*}
 El error absoluto de la radicación es,
-\begin{gather*}
-  \varepsilon_r = r-R = (x)^{1/2}-(X)^{1/2} \\ 
-  \varepsilon_r = x^{1/2}-(x-\varepsilon_x)
-\end{gather*}
+\begin{align*}
+  \varepsilon_r &= r-R \\ 
+  \varepsilon_r &= x^{1/2} - X^{1/2} \\ 
+  \varepsilon_r &= x^{1/2} - (x-\varepsilon_x)^{1/2} 
+\end{align*}
+\begin{note}
+  Utilice la serie binomial (o generalización del binomio de Newton) para expandir el binomio del miembro derecho. La serie binomial para este caso es 
+  $$
+  (x-y)^k = \sum_{n=0}^\infty \begin{pmatrix}
+    r \\ n
+  \end{pmatrix} (-1)^n y^n x^{r-n}
+  $$
+  donde el coeficiente combinatorio se calcula como
+  $$
+  \begin{pmatrix}
+    r \\ n
+  \end{pmatrix} = \frac{r(r-1)(r-2)\cdots(r-n+1)}{n!}
+  $$
+\end{note}
+Aplicando la serie binomial
+\begin{align*}
+  \varepsilon_r &= x^{1/2} - \sum_{n=0}^\infty \begin{pmatrix}
+    \frac{1}{2} \\ n
+  \end{pmatrix} (-1)^n y^n x^{1/2-n} \\ 
+    \varepsilon_r &= x^{1/2} - \left(x^{1/2}-\frac{1}{2}\varepsilon_x x^{-1/2}-\frac{1}{8}\varepsilon_x^2 x^{-3/2}-\cdots\right) \\ 
+\end{align*}
+Podemos despreciar los términos que contienen $\varepsilon_x^n$ con $n\geqslant 2$, resultando
+\begin{align}
+  \varepsilon_r &\approx x^{1/2}-\left( x^{1/2}-\frac{1}{2}\varepsilon_x x^{-1/2} \right) \notag\\ 
+  \varepsilon_r &\approx \cancel{x^{1/2}} - \cancel{x^{1/2}}+\frac{1}{2}\varepsilon_x x^{-1/2} \notag\\ 
+  \varepsilon_r &\approx \frac{1}{2}\varepsilon_x x^{-1/2} 
+  \label{eq_error_radicacion}
+\end{align}
+
+Por otro lado, el error relativo de la radicación es 
+\begin{equation}
+  \rho_r = \frac{\varepsilon_r}{r}
+  \label{eq_error_rel_radicacion}
+\end{equation}
+Reemplazando \eqref{eq_error_radicacion} en \eqref{eq_error_rel_radicacion}, resulta
+\begin{align*}
+  \rho_r &= \frac{1}{2}\cdot\frac{\varepsilon_x x^{-1/2}}{r} \\ 
+  \rho_r &= \frac{1}{2}\cdot\frac{\varepsilon_x}{\sqrt{x}\sqrt{x}} \\ 
+  \rho_r &= \frac{1}{2}\cdot\frac{\varepsilon_x}{x}
+\end{align*}
+Nótese que la radicación atenúa el error. Dado la imposibilidad de calcular $\rho_r$ debido a que no se puede conocer $\varepsilon_x$, podemos usar las cotas de error; resultando
+$$
+\rho_r^\circ = \frac{1}{2}\frac{\Delta_x^\circ}{X}
+$$
+
+\subsection{División}
+
+Sean dos magnitudes medidas
+\[
+x = X + \varepsilon_x,\qquad y = Y + \varepsilon_y,
+\]
+con \(X,Y\) los valores aproximados y \(\varepsilon_x,\varepsilon_y\) los respectivos errores absolutos. Consideramos el cociente
+\[
+Q=\frac{x}{y}=\frac{X+\varepsilon_x}{Y+\varepsilon_y},
+\qquad Y\neq 0.
+\]
+
+\subsubsection*{1. Demostración por desarrollo en serie}
+
+Factorizamos \(Y\) en el denominador y escribimos
+\[
+Q=\frac{X+\varepsilon_x}{Y+\varepsilon_y}
+= \frac{X+\varepsilon_x}{Y}\cdot\frac{1}{1+\dfrac{\varepsilon_y}{Y}}.
+\]
+\begin{note}
+  Use la serie geométrica (o binomial con exponente $-1$) para obtener una expresión equivalente en el denominador. La serie geométrica convergente es 
+  $$
+  \frac{1}{1-r}=\sum_{n=0}^\infty r^n \qquad \text{con } |r|<1
+  $$
+\end{note}
+Sea \(u=\dfrac{\varepsilon_y}{Y}\). Para \(|u|<1\) podemos usar la serie
+\[
+\frac{1}{1+u}=1 - u + u^2 - u^3 + \cdots.
+\]
+Sustituyendo:
+\[
+Q=\frac{X+\varepsilon_x}{Y}\left(1 - \frac{\varepsilon_y}{Y} + \left(\frac{\varepsilon_y}{Y}\right)^2 - \cdots\right).
+\]
+Multiplicando y ordenando por potencias de los errores:
+\[
+\begin{aligned}
+Q &= \frac{X}{Y}
++ \frac{\varepsilon_x}{Y}
+- \frac{X}{Y^2}\,\varepsilon_y
+- \frac{\varepsilon_x}{Y^2}\,\varepsilon_y
++ \frac{X}{Y^3}\,\varepsilon_y^2
++ \cdots.
+\end{aligned}
+\]
+Si \(|\varepsilon_x|\ll X\) y \(|\varepsilon_y|\ll Y\), los términos de segundo orden y superiores
+(\(\varepsilon_x\varepsilon_y,\; \varepsilon_y^2,\; \ldots\)) son mucho menores que los términos lineales y pueden despreciarse en la aproximación lineal. Manteniendo sólo términos lineales obtenemos la expansión aproximada
+\[
+\boxed{ \; Q \approx \frac{X}{Y} + \frac{\varepsilon_x}{Y} - \frac{X}{Y^2}\,\varepsilon_y \; }.
+\]
+Por tanto, la incertidumbre (error absoluto aproximado) del cociente es
+\[
+\boxed{ \; \varepsilon_{x/y} \equiv Q - \frac{X}{Y} \approx \frac{\varepsilon_x}{Y} - \frac{X}{Y^2}\,\varepsilon_y \; }.
+\]
+
+\subsubsection*{2. Demostración por linealización (diferenciales)}
+Sea \(f(A,B)=A/B\). La diferencial total (lineal) es
+\[
+df = \frac{\partial f}{\partial A}\,dA + \frac{\partial f}{\partial B}\,dB
+= \frac{1}{B}\,dA - \frac{A}{B^2}\,dB.
+\]
+Tomando \(A=X,\;B=Y\) y \(dA\approx\varepsilon_x,\; dB\approx\varepsilon_y\), y usando \(Q_0=\dfrac{X}{Y}\) como valor nominal del cociente,
+\[
+\varepsilon_{x/y} \approx dQ = \frac{\varepsilon_x}{Y} - \frac{X}{Y^2}\,\varepsilon_y,
+\]
+idéntico al resultado anterior en la aproximación lineal.
+
+\subsubsection*{Error relativo (aproximado)}
+Dividiendo por el valor nominal \(Q_0=X/Y\),
+\[
+\frac{\varepsilon_{x/y}}{Q_0}
+\approx
+\frac{\varepsilon_x}{X} - \frac{\varepsilon_y}{Y}.
+\]
+Si se desea trabajar con magnitudes de incertidumbre (valores positivos), muchas veces se usa la aproximación de magnitudes absolutas para términos independientes, o se deriva la expresión de varianzas —ver abajo.
+
+\subsubsection*{Caso probabilístico: errores independientes y pequeñas varianzas}
+Si \(\varepsilon_x\) y \(\varepsilon_y\) son variables aleatorias con medias nulas, varianzas \(\sigma_x^2,\sigma_y^2\) y son independientes, la varianza de la aproximación lineal
+\(\varepsilon_{x/y}\approx \dfrac{\varepsilon_x}{Y}-\dfrac{X}{Y^2}\varepsilon_y\) es
+\[
+\mathrm{Var}(\varepsilon_{x/y})
+\approx \left(\frac{1}{Y}\right)^2\sigma_x^2 + \left(\frac{X}{Y^2}\right)^2\sigma_y^2.
+\]
+Por lo tanto la desviación estándar del cociente es
+\[
+\sigma_{x/y}
+\approx
+\sqrt{ \frac{\sigma_x^2}{Y^2} + \frac{X^2}{Y^4}\,\sigma_y^2 }.
+\]
+Dividiendo por \(Q_0=X/Y\) se obtiene la forma conocida para errores relativos (en términos de desviaciones estándar):
+\[
+\frac{\sigma_{x/y}}{Q_0}
+\approx
+\sqrt{ \left(\frac{\sigma_x}{X}\right)^2 + \left(\frac{\sigma_y}{Y}\right)^2 }.
+\]
+Esta es la expresión estándar: \emph{en multiplicaciones y divisiones se suman las incertidumbres relativas en cuadratura}.
+
+Vea que usar divisores próximos a cero haría crecer mucho el error.
 
 \subsection{Propagación en evaluación de funciones}
 
