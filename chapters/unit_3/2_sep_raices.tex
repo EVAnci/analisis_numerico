@@ -1,28 +1,25 @@
-\subsection{Separación de raices}
+\section{Separación de raíces}
 
-Por lo general para aplicar un método numérico necesitamos de una aproximación inicial de la raíz buscada o bien de un intervalo que contenga dicha raíz. \hl{Para separar en intervalos las raíces de una ecuación no lineal hay diferentes procedimientos}. 
+Por lo general para aplicar un método numérico necesitamos una aproximación inicial de la raíz buscada o bien de un intervalo que contenga dicha raíz. Para separar en intervalos las raíces de una ecuación no lineal hay diferentes procedimientos.
 
-\subsubsection{Método analítico}
+\subsection{Método analítico}
 
-Mencionamos: Tener presente una serie de resultados del análisis matemático (o cálculo), que facilitan el conocimiento de la ubicación de las raíces. Estos son:
+Tener presente una serie de resultados del análisis matemático (o cálculo), que facilitan el conocimiento de la ubicación de las raíces. Estos son:
 \begin{itemize}
   \item Si $f(x)$ tiene distintos signos en dos puntos de abscisas $a$ y $b$, se anula por lo menos una vez en el intervalo $(a,b)$ y en general un número impar de veces.
   \item Si $f(x)$ tiene igual signo en dos puntos de abscisas $a$ y $b$, puede no tener raíces en el intervalo $(a,b)$ o bien se anula un número par de veces.
-  \item Si $f(x)$ es constantemente creciente o decreciente en un intervalo $(a,b)$, es decir si la derivada tiene un signo determinado y el signo de $f(a)\neq$ signo de $f(b)$ existirá en dicho intervalo una única raíz, mientras que si el signo $f(a) =$ signo de $f(b)$ no hay raíz en dicho intervalo. 
+  \item Si $f(x)$ es constantemente creciente o decreciente en un intervalo $(a,b)$, es decir si la derivada tiene un signo determinado y el signo de $f(a)$ es distinto del signo de $f(b)$ existirá en dicho intervalo una única raíz, mientras que si el signo $f(a)$ es igual al signo de $f(b)$ no hay raíz en dicho intervalo. 
 \end{itemize}
-En este punto veremos como es posible calcular intervalos parciales de un intervalo total, en cada uno de los cuales la derivada tiene un signo determinado. Para ello consideremos una función continua en un intervalo $(a,b)$ con $f'(x)$ continua como lo indica la siguiente figura:
+En este punto veremos como es posible calcular intervalos parciales de un intervalo total, en cada uno de los cuales la derivada tiene un signo determinado. Para ello consideremos una función continua en un intervalo $(a,b)$ con $f'(x)$ continua como lo indica la figura \ref{fig:ejemplo_separacion_analitica_de_raices}.
 \begin{figure}[ht]
   \centering
   \begin{tikzpicture}[scale=1]
-  % Draw equation as part of the TikZ picture
-
   \draw (3,1.65) node {$f(x)$};
   \draw [->,gray] (-0.5,0) -- (6.25,0) node [below] {\small $x$};
   \draw [->,gray] (-0.25,-0.25) -- (-0.25,2) node [left] {\small $y$};
 
   \draw [dashed] (0,0) to (0,0.4);
   \draw [dashed] (6,0) to (6,-0.5);
-  % Draw a wavy curve through the (x_n)
   \draw [semithick, red]  
      (0,0.4) to [out=45,in=180] (0.5,1) 
      to [out=0,in=180] (1.3,-0.6) 
@@ -36,14 +33,13 @@ En este punto veremos como es posible calcular intervalos parciales de un interv
 
   \fill (0,0) circle (1.6pt) node [below=5pt] {$a$};
   \fill (6,0) circle (1.6pt) node [above=5pt] {$b$};
-  % Label the (x_n) with a loop
   \foreach \n/\x/\y in {1/0.5/1, 3/2/0.8, 4/2.5/0.2, 5/3.2/1.2, 6/4/0, 7/4.8/0.9, 8/5.4/0.4}
   {
-     \fill (\x,0) circle (1.6pt) node [below=3pt] {$a_{\n}$};
+     \fill (\x,0) circle (1.6pt) node [below=3pt] {\scriptsize$a_{\n}$};
      \draw [dashed, gray] (\x,0) to (\x,\y);
      \draw [thin, gray] (\x-0.3,\y) to (\x+0.3,\y);
   }
-  \fill (1.3,0) circle (1.6pt) node [above=3pt] {$a_2$};
+  \fill (1.3,0) circle (1.6pt) node [above=3pt] {\scriptsize$a_2$};
   \draw [dashed, gray] (1.3,0) to (1.3,-0.6);
   \draw [thin, gray] (1,-0.6) to (1.6,-0.6);
   \end{tikzpicture}
@@ -53,11 +49,11 @@ En este punto veremos como es posible calcular intervalos parciales de un interv
 
 La función la de la figura \ref{fig:ejemplo_separacion_analitica_de_raices} nos permite analizar cada caso. Como la función es diferenciable en todo el intervalo \([a,b]\), entonces también lo será para cada subintervalo. Entonces, siempre nos enfrentaremos a alguna de las siguientes posibilidades:
 \begin{itemize}
-  \item Si en los extremos del intervalo los valores de imagen de la función son iguales, la función tiene un numero par de raices o no tiene raices. Por ejemplo el intervalo \([a_2,b]\) tiene 4 raices, y cumple que:
+  \item Si en los extremos del intervalo los valores de imagen de la función son iguales, la función tiene un numero par de raíces o no tiene raíces. Por ejemplo el intervalo \([a_2,b]\) tiene 4 raíces, y cumple que:
     \[
       f(a_2)\cdot f(b) > 0 \qquad \text{(por ser del mismo signo)}
     \]
-  \item Si los valores de definición en los extremos del intervalo son opuestos, hay un número impar de raices. Por ejemplo en el intervalo \([a,b]\) tiene 5 raices, y cumple que:
+  \item Si los valores de definición en los extremos del intervalo son opuestos, hay un número impar de raíces. Por ejemplo en el intervalo \([a,b]\) tiene 5 raíces, y cumple que:
     \[
       f(a)\cdot f(b) < 0 \qquad \text{(por ser de distinto signo)}
     \]
@@ -65,9 +61,9 @@ La función la de la figura \ref{fig:ejemplo_separacion_analitica_de_raices} nos
   \item Si el signo de la derivada permanece constante y los valores de la función son iguales en los extremos del intervalo, no hay raíz. Por ejemplo en el intervalo \([a_3,a_4]\) o \([a_4,a_5]\) vemos que el signo de la derivada permanece constante y el signo de la función en los extremos son iguales, por ello no hay raíz.
 \end{itemize}
 
-\paragraph{Método semigráfico} Supongamos que estamos interesados en encontrar todas las raíces de la ecuación \(3x^2-e^x=0\), en esta situación podríamos graficar la función \(f(x)=3x^2\) y la función \(f(x)=e^x\) y donde se corten estarán las raíces de la ecuación \(3x^2-e^x=0\). Como muestra el gráfico \ref{fig:ejemplo_semigráfico}
+\subsection{Método semigráfico} Supongamos que estamos interesados en encontrar todas las raíces de la ecuación \(3x^2-e^x=0\), en esta situación podríamos graficar la función \(f(x)=3x^2\) y la función \(f(x)=e^x\) y donde se corten estarán las raíces de la ecuación \(3x^2-e^x=0\). Como muestra el gráfico \ref{fig:ejemplo_semigráfico}.
 
-\paragraph{Método gráfico} Cuando tenemos la posibilidad de graficar la función como lo muestra el gráfico \ref{fig:ejemplo_grafico}.
+\subsection{Método gráfico} Cuando tenemos la posibilidad de graficar la función como lo muestra el gráfico \ref{fig:ejemplo_grafico}.
 
 \begin{figure}[ht]
   \centering
@@ -83,9 +79,9 @@ La función la de la figura \ref{fig:ejemplo_separacion_analitica_de_raices} nos
         axis lines=center,
       ]
         \addplot[blue, semithick, samples=50, domain=-1:5] {3*x^2};
-        \node[blue] at (axis cs:1.7,30) {$f(x)=3x^2$};
+        \node[blue] at (axis cs:1.7,30) {\scriptsize$f(x)=3x^2$};
         \addplot[red, semithick, samples=50, domain=-1:5] {exp(x)};
-        \node[red] at (axis cs:3.5,10) {$g(x)=e^x$};
+        \node[red] at (axis cs:3.5,10) {\scriptsize$g(x)=e^x$};
       \end{axis}
     \end{tikzpicture}
     \caption{Funciones separadas}
@@ -103,7 +99,7 @@ La función la de la figura \ref{fig:ejemplo_separacion_analitica_de_raices} nos
         ymin=-2.2, ymax=8.2,
         axis lines=center,
       ]
-        \node[teal] at (axis cs:2.3,7.5) {$f(x)=3x^2 - e^x$};
+        \node[teal] at (axis cs:2.3,7.5) {\scriptsize$f(x)=3x^2 - e^x$};
         \addplot[teal, semithick, samples=80, domain=-1:5] {3*x^2-exp(x)};
       \end{axis}
     \end{tikzpicture}
@@ -113,6 +109,8 @@ La función la de la figura \ref{fig:ejemplo_separacion_analitica_de_raices} nos
   
   \caption{Método semigráfico contra método gráfico}
 \end{figure}
+
+\section{Métodos iterativos}
 
 La mayoría de los métodos que calculan las raíces de una ecuación no lineal responden a la siguiente forma: \(x_{n+1}=g(x_n)\), para una función \(g\) adecuada y una aproximación conocida \(x_0\).
 
@@ -127,4 +125,4 @@ El problema de como tener una buena aproximación puede resolverse:
 
 Una regla práctica establece que, mientras más rápidamente converge un método a la raíz, se requiere una mejor estimación de \(x_0\).
 
-Es una buena idea iniciar el proceso con un método simple y mejorada \(x_0\) emplear un método de mayor velocidad de convergencia para aumentar la precisión.
+Es una buena idea iniciar el proceso con un método simple y mejorada la aproximación, emplear un método de mayor velocidad de convergencia para aumentar la precisión.

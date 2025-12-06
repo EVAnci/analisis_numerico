@@ -1,6 +1,6 @@
 \subsection{Algoritmos o Métodos Cerrados}
 
-Los métodos numéricos que en cada paso dan un intervalo cerrado donde se encuentra la raíz buscada, son llamados métodos cerrados. Aquí estudiaremos dos de tales métodos: \hl{el método de Bisección y el método de Posición Falsa}.
+Los métodos numéricos que en cada paso dan un intervalo cerrado donde se encuentra la raíz buscada, son llamados métodos cerrados. Aquí estudiaremos dos de tales métodos: \emph{el método de Bisección y el método de Posición Falsa}.
 
 \subsubsection{Método de Bisección o Algoritmo de Bolzano}
 
@@ -19,10 +19,11 @@ El método de Bisección consiste en los siguientes pasos: dado un intervalo $[a
   \item Si \(f(x_n) = 0\) se ha encontrado la raíz.
 \end{enumerate}
 
-Veamos esto con un ejemplo. Supongamos una función cualquiera que tiene solo una raíz en el intervalo \([a,b]\):
+\begin{example}
+  
+Supongamos una función cualquiera que tiene solo una raíz en el intervalo \([a,b]\):
 
-\begin{figure}[ht]
-  \centering
+\begin{center}
   \begin{tikzpicture}
     \draw (3.5,1) node {$f(x)$};
     \draw [->,gray] (0,0) -- (6.25,0) node [below] {\small $x$};
@@ -34,7 +35,7 @@ Veamos esto con un ejemplo. Supongamos una función cualquiera que tiene solo un
     \fill (0,0) circle (1.6pt) node [below] {$a=a_1$};
     \fill (6,0) circle (1.6pt) node [above] {$b=b_1$};
   \end{tikzpicture}
-\end{figure}
+\end{center}
 Analizando el gráfico:
 \begin{itemize}
   \item El intervalo inicial es $[a_1, b_1] = [a, b]$.
@@ -42,19 +43,18 @@ Analizando el gráfico:
   \item La función cambia de signo entre $f(a_1) > 0$ y $f(b_1) < 0$.
 \end{itemize}
 
-\noindent\textbf{1. Intervalo inicial}
+\noindent\textit{1. Intervalo inicial}
 
 Se toma $[a_1, b_1] = [a, b]$. Como $f(a_1) > 0$ y $f(b_1) < 0$, sabemos que existe al menos una raíz en el intervalo.
 
-\noindent\textbf{2. Primer punto medio}
+\noindent\textit{2. Primer punto medio}
 
 Calculamos el punto medio:
 \[
   x_1 = \frac{a_1 + b_1}{2} 
 \]
 Como no estamos trabajando con números, en el gráfico, marcamos $x_1$:
-\begin{figure}[ht]
-  \centering
+\begin{center}
   \begin{tikzpicture}
     \draw (3.5,1) node {$f(x)$};
     \draw [->,gray] (0,0) -- (6.25,0) node [below] {\small $x$};
@@ -67,7 +67,7 @@ Como no estamos trabajando con números, en el gráfico, marcamos $x_1$:
     \fill (6,0) circle (1.6pt) node [above] {$b=b_2$};
     \fill (3,0) circle (1.6pt) node [below] {$x_1=a_2$};
   \end{tikzpicture}
-\end{figure}
+\end{center}
 
 \noindent En este caso podemos observar el gráfico, por lo que sabemos que:
 \begin{itemize}
@@ -75,7 +75,7 @@ Como no estamos trabajando con números, en el gráfico, marcamos $x_1$:
   \item Si $f(x_1) > 0$, la raíz está en $[x_1, b_1]$.
   \item Si $f(x_1) < 0$, la raíz está en $[a_1, x_1]$.
 \end{itemize}
-Sin embargo, si no tenemos el gráfico, analizamos si:
+También podemos obtener la misma conclusión de la siguiente manera,
 \begin{itemize}
   \item \(f(x_1)\cdot f(b_1) < 0 \quad \rightarrow \quad [x_1,b_1]\) o bien
   \item \(f(a_1)\cdot f(x_1) < 0 \quad \rightarrow \quad [a_1,x_1]\)
@@ -86,15 +86,14 @@ Definimos el nuevo intervalo:
   [a_2, b_2] = [x_1, b_1]
 \]
 
-\noindent\textbf{3. Segundo punto medio}
+\noindent\textit{3. Segundo punto medio}
 
 Calculamos:
 \[
   x_2 = \frac{a_2 + b_2}{2}
 \]
 En el gráfico, marcamos ahora $x_2$.
-\begin{figure}[ht]
-  \centering
+\begin{center}
   \begin{tikzpicture}
     \draw (3.5,1) node {$f(x)$};
     \draw [->,gray] (0,0) -- (6.25,0) node [below] {\small $x$};
@@ -108,7 +107,7 @@ En el gráfico, marcamos ahora $x_2$.
     \fill (3,0) circle (1.6pt) node [below] {$a_2=a_3$};
     \fill (4.5,0) circle (1.6pt) node [above right] {$x_2=b_3$};
   \end{tikzpicture}
-\end{figure}
+\end{center}
 Evaluamos $f(x_2)$:
 \begin{itemize}
   \item Si $f(x_2) > 0$, la raíz está en $[x_2, b_2]$.
@@ -119,7 +118,7 @@ Viendo el dibujo, parece que $f(x_2) < 0$, entonces la raíz está entre $x_1$ y
   [a_3, b_3] = [a_2, x_2]
 \]
 
-\noindent\textbf{4. Se repite el proceso}
+\noindent\textit{4. Se repite el proceso}
 
 Se calcula el nuevo punto medio del intervalo $[a_3, b_3]$, y así sucesivamente, hasta que el intervalo $[a_n, b_n]$ sea tan pequeño que la raíz $\alpha$ esté aproximada con la precisión deseada.
 
@@ -127,13 +126,16 @@ La precisión o el error \(\varepsilon_n\) asociado a cada iteración se puede c
 \[
   \varepsilon_n = \frac{b_n-a_n}{2}
 \]
+\end{example}
 
-\paragraph{Demostración: convergencia del método}
+\subsubsection{Convergencia del método}
+
+A continuación demostrará que si $f$ es una función continua en el intervalo $[a,b]$ y tiene una raíz en dicho intervalo, entonces el método de bisección genera una sucesión convergente $\{x_n\}$.
 
 %---------------------------------------------
 % Longitud del intervalo en la iteración n
 %---------------------------------------------
-\begin{proposition}[Reducción geométrica del intervalo en bisección]
+\begin{proposition}[Reducción geométrica del intervalo]
 Sea $f$ continua en $[a_1,b_1]$ y supongamos $f(a_1)f(b_1)<0$.
 Construyamos recursivamente los intervalos $[a_n,b_n]$ del método de bisección:
 en el paso $n$, definimos
@@ -142,7 +144,7 @@ x_n = \frac{a_n + b_n}{2},
 \]
 y tomamos como $[a_{n+1},b_{n+1}]$ aquel subintervalo de $[a_n,b_n]$
 (en concreto, $[a_n,x_n]$ o $[x_n,b_n]$) en el que $f$ cambia de signo.
-Entonces, para todo $n \ge 1$ se cumple
+Entonces, para todo $n \geqslant 1$ se cumple
 \[
 b_n - a_n \;=\; \frac{b_1 - a_1}{2^{\,n-1}}.
 \]
@@ -171,12 +173,10 @@ b_{k+1} - a_{k+1}
 = \frac{b_1 - a_1}{2^{\,k}}.
 \]
 Esto establece la fórmula para $k+1$.
-Por inducción, la igualdad vale para todo $n\ge 1$.
+Por inducción, la igualdad vale para todo $n\geqslant 1$.
 \end{proof}
 
-\begin{remark}[Velocidad y convergencia]
-Una consecuencia directa de esto es, como \(0 \leq \lvert x_n - \alpha \rvert \leq \frac{b_n - a_n}{2} = \frac{b_1 - a_1}{2^n}\) para todo \(n > 1\), entonces \(\lim_{n \to \infty} \frac{b_1-a_1}{2^n}=0\), es decir, la sucesión de \(x_n\) converge a la raíz \(\alpha\), lo que significa que el método de Bisección \hl{siempre converge}.
-\end{remark}
+Una consecuencia directa de esto es, como \(0 \leq \lvert x_n - \alpha \rvert \leq \frac{b_n - a_n}{2} = \frac{b_1 - a_1}{2^n}\) para todo \(n > 1\), entonces \(\lim_{n \to \infty} \frac{b_1-a_1}{2^n}=0\), es decir, la sucesión \(\{x_n\}\) converge a la raíz \(\alpha\), lo que significa que el método de Bisección \emph{siempre converge}.
 
 %---------------------------------------------
 % Cota de error para el punto medio

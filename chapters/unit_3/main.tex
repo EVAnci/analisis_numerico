@@ -3,10 +3,22 @@
 El objetivo de este capítulo es estudiar algunos métodos numéricos para hallar raíces reales de una ecuación no lineal en una variable. En la siguiente definición formalizamos el concepto de raíz de una ecuación.
 
 \begin{definition}
-  Sea \(f:D\mapsto \mathbb{R}; \quad D \subseteq \mathbb{R}\), una función dada. Un número \(\alpha\in D\) se dice una raíz (en \textit{D}) de la ecuación \(f(x)=0\), o un cero (en \textit{D}) de la función \(f\) si \(f(x)=0\). 
+  Sea \(f:D\mapsto \mathbb{R}\) con \(D \subseteq \mathbb{R}\), una función dada. Un número \(\alpha\in D\) se dice una raíz de la ecuación \(f(x)=0\), o un cero de la función \(f\) si \(f(\alpha)=0\). 
 \end{definition}
 
-Como veremos, los métodos numéricos que estudiaremos para encontrar una raíz \(\alpha\) de una ecuación \(f(x)=0\), generarán una sucesión \(\{x\}_n\quad n=0,1,2\) (métodos iterativos) tal que \(\lim_{n \to \infty} x_n = \alpha\)
+Como veremos, los métodos numéricos que estudiaremos para encontrar una raíz \(\alpha\) de una ecuación \(f(x)=0\), generarán una sucesión \(\{x_n\}\) con \(n\in\mathbb{N}\) tal que \(\lim_{n \to \infty} x_n = \alpha\)
+
+\begin{note}
+Una sucesión es una función $a$ cuyo dominio es el conjunto de los números enteros positivos, y cuyo codominio son números reales: 
+$$
+a:\mathbb{N} \rightarrow \mathbb{R} ~, \quad a \mapsto \{a_n\}
+$$
+Se las representa con notación de subíndice $\{a_n\}$ en vez de notación funcional $a(n)$. La notación de subíndice representa a cada valor de la sucesión (es decir las imágenes de $a$):
+$$
+a_1,a_2,a_3,\cdots, a_n,\cdots
+$$
+Los valores funcionales: $a_1,a_2,a_3,\cdots$ (que son las imágenes de $\{a_n\}$) se llaman términos de la sucesión, siendo $a_1$ el primer término, $a_2$ el segundo y $a_n$ el enésimo.
+\end{note}
 
 Por lo tanto, deberemos disponer de algún criterio para escoger un término de la sucesión como aproximación de la raíz buscada \(\alpha\)
 
