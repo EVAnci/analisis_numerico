@@ -218,13 +218,16 @@ Aplicando la serie binomial
   \end{pmatrix} (-1)^n y^n x^{1/2-n} \\ 
     \varepsilon_r &= x^{1/2} - \left(x^{1/2}-\frac{1}{2}\varepsilon_x x^{-1/2}-\frac{1}{8}\varepsilon_x^2 x^{-3/2}-\cdots\right) \\ 
 \end{align*}
-Podemos despreciar los términos que contienen $\varepsilon_x^n$ con $n\geqslant 2$, resultando
-\begin{align}
-  \varepsilon_r &\approx x^{1/2}-\left( x^{1/2}-\frac{1}{2}\varepsilon_x x^{-1/2} \right) \notag\\ 
-  \varepsilon_r &\approx \cancel{x^{1/2}} - \cancel{x^{1/2}}+\frac{1}{2}\varepsilon_x x^{-1/2} \notag\\ 
-  \varepsilon_r &\approx \frac{1}{2}\varepsilon_x x^{-1/2} 
+Podemos despreciar los términos que contienen $\varepsilon_x^n$ con $n\geqslant 2$, 
+\begin{align*}
+  \varepsilon_r &\approx x^{1/2}-\left( x^{1/2}-\frac{1}{2}\varepsilon_x x^{-1/2} \right) \\ 
+  \varepsilon_r &\approx \cancel{x^{1/2}} - \cancel{x^{1/2}}+\frac{1}{2}\varepsilon_x x^{-1/2} \\ 
+\end{align*}
+resultando
+\begin{equation}
+  \varepsilon_r \approx \frac{1}{2}\varepsilon_x x^{-1/2} 
   \label{eq_error_radicacion}
-\end{align}
+\end{equation}
 
 Por otro lado, el error relativo de la radicación es 
 \begin{equation}

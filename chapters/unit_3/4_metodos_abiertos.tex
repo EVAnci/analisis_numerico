@@ -1,16 +1,17 @@
 \subsection{Métodos abiertos}
 
-A diferencia de los métodos cerrados que requieren de un intervalo que encierre la raíz buscada, los métodos abiertos, que se verán requieren de un solo valor o de dos valores iniciales que no necesariamente encierren dicha raíz, esto hace que algunas veces las sucesiones generadas por estos métodos sean divergentes, pero tienen la ventaja de que cuando convergen lo hacen más rápidamente que las sucesiones generadas por los métodos cerrados.
+A diferencia de los métodos cerrados, que requieren de un intervalo que encierre la raíz buscada, los métodos abiertos requieren solo un valor o de dos valores iniciales que no necesariamente encierren dicha raíz, esto hace que algunas veces las sucesiones generadas por estos métodos sean divergentes, pero tienen la ventaja de que cuando convergen lo hacen más rápidamente que las sucesiones generadas por los métodos cerrados.
 
 \subsubsection{Método de punto fijo}
 
-
 El método de punto fijo (también llamado método de primer orden) es una técnica iterativa para aproximar una raíz de una función $f(x) = 0$, transformando el problema en la búsqueda de un \textbf{punto fijo} de otra función. 
 
+\begin{note}
 Un punto fijo de una función $g(x)$ es un valor $\alpha$ que satisface:
 $$
 g(\alpha) = \alpha
 $$
+\end{note}
 Si tenemos $f(x) = 0$, podemos reformularlo como:
 $$
 x = g(x)
@@ -33,65 +34,64 @@ Para lograrlo disponemos de dos procedimientos:
 
 Como ya vimos, dado un problema \( f(x) = 0 \), el método de punto fijo consiste en encontrar una función \( g(x) \) tal que
 \[
-f(x) = 0 \quad \Longleftrightarrow \quad x = g(x).
+  f(x) = 0 \quad \text{y} \quad x = g(x).
 \]
 La iteración se define por
 \[
 x_{n+1} = g(x_n),
 \]
-y bajo ciertas condiciones, la sucesión \( (x_n) \) converge a una raíz \( \alpha \) tal que \( \alpha = g(\alpha) \), es decir, un punto fijo de \( g \).
+y bajo ciertas condiciones, la sucesión \( \{x_n\} \) converge a \( \alpha \).
 
 Una condición suficiente para la convergencia \textbf{local} del método es:
+\begin{proposition}
+Si existe un intervalo cerrado \( I \) que contiene a \( \alpha \), tal que:
+\begin{enumerate}[i)]
+  \item \( g \) es continua en \( I \),
+  \item \( g \) es derivable en \( I \),
+  \item \( |g'(x)| \leqslant k < 1 \) para todo \( x \in I \) (el valor de la derivada es menor que 1 en el intervalo), 
+\end{enumerate}
+entonces, el método de punto fijo converge para cualquier \( x_0 \in I \).
+\end{proposition}
 \begin{center}
-  \textit{Si existe un intervalo cerrado \( I \) que contiene a \( \alpha \), tal que:}
- 
-  i) \( g \) \textit{es continua en} \( I \),
-  
-  ii) \( g \) \textit{es derivable en} \( I \),
-  
-  iii) \( |g'(x)| \le k < 1 \) \textit{para todo} \( x \in I \),
-  
-  \textit{entonces, el método de punto fijo converge para cualquier \( x_0 \in I \).}
 \end{center}
 
-La interpretación de esta condición es que si la pendiente de \( g \) es suficientemente ``suave'' (menor a 1 en valor absoluto), la iteración se acerca al punto fijo \( \alpha \). En cambio, si \( |g'(x)| \ge 1 \), puede ocurrir divergencia.
+La interpretación de esta condición es que si la pendiente de \( g \) es suficientemente ``suave'' (menor a 1 en valor absoluto), la iteración se acerca al punto fijo \( \alpha \). En cambio, si \( |g'(x)| \geqslant 1 \), puede ocurrir divergencia.
 
 En la práctica usualmente se verifica que:
 \[
   \lvert g(x) \rvert < 1
 \]
-Si esto se cumple, entonces, en general, el método converge en el intervalo.
+Si esto se cumple, entonces, en la mayoría de casos, el método converge en el intervalo.
 
-\paragraph{Demostración de la tercera condición} 
+\subsubsection*{Demostración de la tercer condición} 
 
-Sabemos que, dada una aproximación $x_i$, la siguiente iteración se calcula con la fórmula $x_{i+1} = g (x_i)$.
+Sabemos que, dada una aproximación $x_i$, la siguiente iteración se calcula con la fórmula $x_{i+1} = g(x_i)$.
 
 Supongamos que la raíz verdadera es $x_r$ es decir $x_r = g (x_r)$ (ya que $x_r$ es un punto fijo de $g(x)$). Restando las dos últimas ecuaciones tenemos.
 \[
   x_r - x_{i+1} = g(x_r) - g(x_i)
 \]
 
-Por el teorema del valor medio para derivadas, sabemos que si \(g(x)\) es continua en \([a,b]\) y diferenciable en \((a,b)\) (es decir, es una curva suave), entonces existe un \(\xi \in (a,b)\) tal que \(g'(\xi)=\frac{g(b)-g(a)}{b-a}\).
+Por el teorema del valor medio para derivadas, sabemos que si \(g(x)\) es continua y diferenciable en \([a,b]\) (es decir, es una curva suave), entonces existe un \(\xi \in (a,b)\) tal que \(g'(\xi)=\frac{g(b)-g(a)}{b-a}\) (la pendiente de $g$ en $\xi$ es el segmento que une los extremos del intervalo).
 
-En nuestro caso, existe \(\xi\) en el intervalo\footnote{\(\xi\): letra griega \textit{xi}.} determinado por \(x_i\) y \(x_r\) tal que \(g'(\xi) = \frac{g(x_r)-g(x_i)}{x_r-x_i}\), de aquí tenemos que:
+Consecuentemente, existe \(\xi\) en el intervalo\footnote{\(\xi\): letra griega \textit{xi}.} determinado por \(x_i\) y \(x_r\) tal que \(g'(\xi) = \frac{g(x_r)-g(x_i)}{x_r-x_i}\), de aquí tenemos que:
 \[
   g(x_r) - g(x_i) = g'(\xi) (x_r-x_i) \quad \text{o bien} \quad x_r - x_{i+1} = g'(\xi) (x_r-x_i)
 \]
-tomando el valor (aplicamos valor absoluto) en ambos lados:
+tomando el valor absoluto en ambos lados:
 \[
   \left\lvert x_r - x_{i+1}\right\rvert = \left\lvert g'(\xi)\right\rvert \left\lvert x_r - x_i\right\rvert
 \]
 Observe que el término \(\lvert x_r -x_{i+1} \rvert\) es el error absoluto en la iteración \(i+1\) mientras que \(\lvert x_r - x_i \rvert\) corresponde al error absoluto en la iteración \(i\). Por lo tanto, solamente si \(g'(\xi) < 1\), entonces se disminuirá el error en la siguiente iteración (convergencia), de lo contrario irá en aumento (diverge).
 
-\subsubsection*{Ejemplo sin conocer la raíz exacta}
-
+\begin{example}
 Sea la ecuación:
 \[
 f(x) = x^3 + x - 1 = 0.
 \]
-\begin{figure}[ht]
-  \centering
-  \begin{tikzpicture}
+determinar un intervalo para el cual el método del punto fijo sea convergente y contenga a la raíz (sin aplicar el método).
+\begin{center}
+  \begin{tikzpicture}[scale=.7]
     \begin{axis}[
         width=6cm, height=6cm, 
         xlabel={$x$},
@@ -100,40 +100,33 @@ f(x) = x^3 + x - 1 = 0.
         ymin=-1.25, ymax=2.25,
         axis lines=center,
       ]
-        \addplot[blue, semithick, samples=35, domain=-1:2] {x^3 + x - 1};
+        \addplot[red,very thick,samples=50,domain=-1:2] {x^3 + x - 1};
     \end{axis}
   \end{tikzpicture}
-\end{figure}
+\end{center}
 
-Queremos aplicar el método de punto fijo. Una forma de obtener \( g(x) \) es despejando \( x \):
+Para estudiar la convergencia en un intervalo necesitamos una función $g$ tal que la raíz de $f$ ($\alpha$) sea un punto fijo. Una forma de obtener \( g(x) \) es despejando \( x \):
 \[
 x = 1 - x^3 \quad \Longrightarrow \quad g(x) = 1 - x^3.
 \]
-
-Estudiamos ahora si esta elección de \( g \) cumple las condiciones de convergencia.
-
-Derivamos:
+Estudiamos ahora si esta elección de \( g \) cumple las condiciones de convergencia. Derivamos:
 \[
 g'(x) = -3x^2
 \]
-
 Buscamos un intervalo que contenga la raíz. Observamos que
 \[
 f(0) = -1 < 0, \quad f(1) = 1 > 0 \quad \Rightarrow \quad \text{hay una raíz en } (0,1)
 \]
-
 Estudiamos el valor de \( |g'(x)| \) en \( [0,1] \):
 \[
 |g'(x)| = 3x^2 \le 3 \cdot 1^2 = 3
 \]
-
 Este valor es mayor que 1, por lo tanto no se garantiza la convergencia del método en este caso.
 
 Veamos ahora otra elección más adecuada. Supongamos que reescribimos:
 \[
 x = \sqrt[3]{1 - x} \quad \Rightarrow \quad g(x) = \sqrt[3]{1 - x}
 \]
-
 Derivamos:
 \[
 g'(x) = \frac{d}{dx} (1 - x)^{1/3} = \frac{-1}{3 (1 - x)^{2/3}}
@@ -147,7 +140,7 @@ Entonces podemos reemplazar el intervalo \([0,1]\) por \([0,0.8]\). Veamos gráf
   \centering
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \begin{tikzpicture}
+    \begin{tikzpicture}[scale=.7]
       \begin{axis}[
         width=6cm, height=6cm, 
         xlabel={$x$},
@@ -167,7 +160,7 @@ Entonces podemos reemplazar el intervalo \([0,1]\) por \([0,0.8]\). Veamos gráf
   \hfill
   \begin{subfigure}[t]{0.48\textwidth}
     \centering
-    \begin{tikzpicture}
+    \begin{tikzpicture}[scale=.7]
       \begin{axis}[
         width=6cm, height=6cm, 
         xlabel={$x$},
@@ -196,6 +189,7 @@ En particular, evaluando en \( x = 0.5 \), se tiene:
 \]
 
 Como este valor es menor que 1 y la derivada es continua, podemos acotar la derivada en un intervalo alrededor de \( x = 0.5 \) y concluir que el método converge en dicho intervalo.
+\end{example}
 
 Aunque no conozcamos exactamente la raíz \( \alpha \), podemos garantizar la convergencia del método de punto fijo verificando que \( |g'(x)| < 1 \) en un intervalo donde sepamos que se encuentra la raíz. Para eso, basta:
 \begin{itemize}
