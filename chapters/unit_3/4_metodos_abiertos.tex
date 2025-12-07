@@ -63,6 +63,8 @@ En la práctica usualmente se verifica que:
 \]
 Si esto se cumple, entonces, en la mayoría de casos, el método converge en el intervalo.
 
+A continuación demostrará la tercer condición de convergencia, la primera y la segunda condición son necesarias para que exista la tercera.
+
 \subsubsection*{Demostración de la tercer condición} 
 
 Sabemos que, dada una aproximación $x_i$, la siguiente iteración se calcula con la fórmula $x_{i+1} = g(x_i)$.
@@ -136,9 +138,9 @@ Ahora, no podemos usar el intervalo \([0,1]\), ya que \(g'(x)\) no está definid
   f(0.8) = (0.8)^3 + 0.8 - 1 = 0.312 
 \]
 Entonces podemos reemplazar el intervalo \([0,1]\) por \([0,0.8]\). Veamos gráficamente a \(g(x)\) y su derivada:
-\begin{figure}[ht]
-  \centering
-  \begin{subfigure}[t]{0.48\textwidth}
+\begin{center}
+  \captionsetup{type=figure}
+  \begin{subfigure}[t]{0.48\linewidth}
     \centering
     \begin{tikzpicture}[scale=.7]
       \begin{axis}[
@@ -158,7 +160,7 @@ Entonces podemos reemplazar el intervalo \([0,1]\) por \([0,0.8]\). Veamos gráf
     \caption{\(g(x)=\sqrt[3]{1-x}\)}
   \end{subfigure}
   \hfill
-  \begin{subfigure}[t]{0.48\textwidth}
+  \begin{subfigure}[t]{0.48\linewidth}
     \centering
     \begin{tikzpicture}[scale=.7]
       \begin{axis}[
@@ -174,9 +176,8 @@ Entonces podemos reemplazar el intervalo \([0,1]\) por \([0,0.8]\). Veamos gráf
     \end{tikzpicture}
     \caption{$ g'(x)=\frac{-1}{3(1-x)^{2/3}} $}
   \end{subfigure}
-  
-  \caption{Vista gráfica de $g(x)$ y $g'(x)$}
-\end{figure}
+  \captionof{figure}{Vista gráfica de $g(x)$ y $g'(x)$}
+\end{center}
 
 \noindent Si vemos a \(g'(x)\), observamos que en el intervalo \( [0, 0.8] \), el denominador se mantiene positivo y, si tomamos el valor absoluto:
 \[
@@ -191,15 +192,9 @@ En particular, evaluando en \( x = 0.5 \), se tiene:
 Como este valor es menor que 1 y la derivada es continua, podemos acotar la derivada en un intervalo alrededor de \( x = 0.5 \) y concluir que el método converge en dicho intervalo.
 \end{example}
 
-Aunque no conozcamos exactamente la raíz \( \alpha \), podemos garantizar la convergencia del método de punto fijo verificando que \( |g'(x)| < 1 \) en un intervalo donde sepamos que se encuentra la raíz. Para eso, basta:
-\begin{itemize}
-\item Aproximar la raíz (por ejemplo, con el Método de Bolzano),
-\item Evaluar la derivada \( g'(x) \) en ese intervalo,
-\item Asegurar que su valor absoluto está acotado por una constante menor que 1.
-\end{itemize}
+Aunque no conozcamos exactamente la raíz \( \alpha \), podemos garantizar la convergencia del método de punto fijo verificando que \( |g'(x)| < 1 \) en un intervalo donde sepamos que se encuentra la raíz. 
 
-\subsubsection*{Otro ejemplo simple}
-
+\begin{example}
 Queremos resolver $f(x) = x^2 - 4 = 0$, cuya raíz positiva es $\alpha = 2$.
 
 Podemos reformularla como:
@@ -212,11 +207,11 @@ Partiendo de $x_0 = 3$:
 \begin{itemize}
   \item $x_1 = g(3) = \frac{3 + \frac{4}{3}}{2} \approx 2.1667$,
   \item $x_2 = g(x_1) = \frac{2.1667 + \frac{4}{2.1667}}{2} \approx 2.0064$,
-  \item $x_3 = g(x_2) \approx 2.0000.$
+  \item $x_3 = g(x_2) \approx 2.0000$
 \end{itemize}
+\end{example}
 
 \subsubsection{Método de las tangentes}
-
 
 El método de las tangentes, también conocido como el método de Newton-Raphson-Fourier, es un procedimiento iterativo para encontrar raíces reales de una función \( f(x) \), siempre que \( f \) sea derivable. A partir de una estimación inicial \( x_0 \), se genera una sucesión definida por:
 
@@ -233,11 +228,11 @@ Vea esta similitud: ¿Qué pasa si decimos que llamamos \(g(x)=x_n - \frac{f(x_n
   \left\lvert x_{n+1} - x_n\right\rvert < \varepsilon
 \]
 
-La fórmula \ref{eq:newton_raphson_fourier} proviene de aproximar la función \( f(x) \) por la recta tangente en el punto \( x_n \). La intersección de esa recta con el eje \( x \) se toma como la siguiente aproximación \( x_{n+1} \).
+La ecuación \ref{eq:newton_raphson_fourier} proviene de aproximar la función \( f(x) \) por la recta tangente en el punto \( x_n \). La intersección de esa recta con el eje \( x \) se toma como la siguiente aproximación \( x_{n+1} \).
 
+\begin{example}
 Supongamos la función \(f(x)= \frac{1}{4}x^2-1\) cuyas raíces son \(-2\) y \(2\). Digamos que queremos aproximar la raíz \(\alpha = 2\) y sabemos que se encuentra en el intervalo \([1,4]\). Al tomar \(x_0 = 4\), y aproximar con dos iteraciones, se obtiene el resultado de la figura \ref{fig:ej_aprox_nrf}
-\begin{figure}[ht]
-  \centering
+\begin{center}
   \begin{tikzpicture}
     \begin{axis}[
       width=10cm, height=6cm, 
@@ -255,35 +250,28 @@ Supongamos la función \(f(x)= \frac{1}{4}x^2-1\) cuyas raíces son \(-2\) y \(2
       \node at (axis cs:2,0) [above left] {$x_2 \approx 2$};
     \end{axis}
   \end{tikzpicture}
-  \caption{Con dos iteraciones se ha obtenido prácticamente el valor de la raíz, con un error muy pequeño comparado con otros métodos}
+  \captionof{figure}{Con dos iteraciones se ha obtenido prácticamente el valor de la raíz, con un error muy pequeño comparado con otros métodos}
   \label{fig:ej_aprox_nrf}
-\end{figure}
+\end{center}
+\end{example}
 
-\vspace{0.5em}
-\textbf{Deducción geométrica:} Sea \( y = f(x) \), y se considera la recta tangente en \( x_n \), de ecuación:
-
+\subsubsection*{Deducción geométrica}
+Sea \( y = f(x) \), y se considera la recta tangente en \( x_n \), de ecuación:
 \[
 y = f(x_n) + f'(x_n)(x - x_n).
 \]
-
 Buscamos el punto donde la tangente corta al eje \( x \), es decir, cuando \( y = 0 \):
-
 \[
 0 = f(x_n) + f'(x_n)(x_{n+1} - x_n) \quad \Rightarrow \quad x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}.
 \]
 
-\paragraph{Requisitos de aplicabilidad:}
-
-Para aplicar el método, se necesita que:
-
+Con esto, podemos establecer las condiciones para que sea aplicable. Para aplicar el método, se necesita que:
 \begin{itemize} 
   \item \( f \) sea derivable en un entorno de la raíz buscada,
   \item \( f'(\alpha) \ne 0 \), donde \( \alpha \) es la raíz,
   \item La estimación inicial \( x_0 \) esté suficientemente cerca de \( \alpha \),
   \item \( f'' \) exista y sea continua en un entorno de \( \alpha \) (para garantizar convergencia cuadrática).
 \end{itemize}
-
-\paragraph{Convergencia:}
 
 Para poder aplicar el método es necesario conocer un valor de la función en la cercanía de la raíz y que cumpla con la condición de convergencia \((\lvert g'(x) \rvert < 1)\), ya que el método de las tangentes puede verse como un caso particular de punto fijo.
 
@@ -294,12 +282,10 @@ En general si conocemos solamente un punto en la vecindad de la raíz, debemos e
   \text{aplicando valor absoluto:} \quad \left\lvert g'(x)\right\rvert = \frac{\left\lvert f(x) \cdot f''(x)\right\rvert}{f'(x)^2} < 1
 \end{align*}
 
-Si \( f \) es dos veces continuamente derivable y \( \alpha \) es una raíz simple (es decir, \( f(\alpha) = 0 \), \( f'(\alpha) \ne 0 \)), entonces, para \( x_0 \) suficientemente cercano a \( \alpha \), la sucesión \( (x_n) \) converge a \( \alpha \) y lo hace con \textbf{convergencia cuadrática}:
-
+Si \( f \) es dos veces continuamente derivable y \( \alpha \) es una raíz simple (es decir, \( f(\alpha) = 0 \), \( f'(\alpha) \ne 0 \)), entonces, para \( x_0 \) suficientemente cercano a \( \alpha \), la sucesión \( \{x_n\} \) converge a \( \alpha \) y lo hace con \textbf{convergencia cuadrática}:
 \[
 \lim_{n \to \infty} \frac{|x_{n+1} - \alpha|}{|x_n - \alpha|^2} = \mu > 0.
 \]
-
 Esto significa que el número de cifras correctas se duplica aproximadamente en cada iteración, lo que convierte al método de Newton en uno de los más rápidos cuando se aplica correctamente.
 
 \paragraph{Condición de Fourier:}
