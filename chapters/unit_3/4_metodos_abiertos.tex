@@ -2,236 +2,190 @@
 
 A diferencia de los métodos cerrados, que requieren de un intervalo que encierre la raíz buscada, los métodos abiertos requieren solo un valor o de dos valores iniciales que no necesariamente encierren dicha raíz, esto hace que algunas veces las sucesiones generadas por estos métodos sean divergentes, pero tienen la ventaja de que cuando convergen lo hacen más rápidamente que las sucesiones generadas por los métodos cerrados.
 
-\subsubsection{Método de punto fijo}
+\subsubsection{Método de Punto Fijo}
 
-El método de punto fijo (también llamado método de primer orden) es una técnica iterativa para aproximar una raíz de una función $f(x) = 0$, transformando el problema en la búsqueda de un \textbf{punto fijo} de otra función. 
+El método de punto fijo es una técnica iterativa que permite encontrar las raíces de una ecuación \( f(x) = 0 \) reformulando el problema como la búsqueda de un punto que se mapea a sí mismo mediante una función auxiliar \( g(x) \).
 
-\begin{note}
-Un punto fijo de una función $g(x)$ es un valor $\alpha$ que satisface:
-$$
-g(\alpha) = \alpha
-$$
-\end{note}
-Si tenemos $f(x) = 0$, podemos reformularlo como:
-$$
-x = g(x)
-$$
-para alguna función $g$ obtenida de $f$. Por ejemplo, si $f(x) = x^2 - 4$, podemos escribir:
-\begin{align*}
-  x^2 - 4 &= 0 \\
-  x\cdot x &= 4 \\ 
-  x &= \frac{4}{x} \quad \rightarrow \quad g(x) = \frac{4}{x}
-\end{align*}
-Entonces, una raíz de $f$ es también un punto fijo de $g$.
+\begin{definition}
+    Un valor \( \alpha \) es un \textit{punto fijo} de una función \( g(x) \) si satisface:
+    \[
+    \alpha = g(\alpha)
+    \]
+\end{definition}
 
-Para lograrlo disponemos de dos procedimientos:
+Para utilizar este método, reescribimos la ecuación original \( f(x) = 0 \) de la forma \( x = g(x) \). A partir de una estimación inicial \( x_0 \), generamos la sucesión iterativa:
+\begin{equation}
+    x_{n+1} = g(x_n)
+\end{equation}
+Si la sucesión converge, el límite será el punto fijo \( \alpha \), que a su vez es la raíz de \( f(x) \).
+
+\subsubsection*{Teorema de Convergencia}
+
+No cualquier elección de \( g(x) \) garantiza la convergencia. El siguiente teorema establece las condiciones suficientes:
+
+\begin{theorem}
+Sea \( g(x) \) una función continua y derivable en un intervalo cerrado \( I = [a, b] \). Si:
 \begin{enumerate}
-  \item despejar $x$, o 
-  \item sumar $x$ a ambos miembros de $f(x) = 0$.
+    \item \( g(x) \in I \) para todo \( x \in I \) (la función mapea el intervalo en sí mismo), y
+    \item Existe una constante \( k < 1 \) tal que \( |g'(x)| \leqslant k \) para todo \( x \in I \),
 \end{enumerate}
+entonces el método de punto fijo converge a la única raíz en \( I \) para cualquier \( x_0 \in I \).
+\end{theorem}
 
-\subsubsection*{Condición de convergencia del método de punto fijo}
+\subsubsection*{Análisis del error}
 
-Como ya vimos, dado un problema \( f(x) = 0 \), el método de punto fijo consiste en encontrar una función \( g(x) \) tal que
+La condición \( |g'(x)| < 1 \) no es arbitraria; proviene directamente del análisis del error entre iteraciones.
+
+Sean \( \alpha \) la raíz exacta y \( x_n \) la aproximación actual. El error en el paso siguiente es:
 \[
-  f(x) = 0 \quad \text{y} \quad x = g(x).
+    \alpha - x_{n+1} = g(\alpha) - g(x_n)
 \]
-La iteración se define por
+Aplicando el \textbf{Teorema del Valor Medio} a \( g \) en el intervalo entre \( x_n \) y \( \alpha \), existe un \( \xi \) tal que:
 \[
-x_{n+1} = g(x_n),
+    g(\alpha) - g(x_n) = g'(\xi)(\alpha - x_n)
 \]
-y bajo ciertas condiciones, la sucesión \( \{x_n\} \) converge a \( \alpha \).
-
-Una condición suficiente para la convergencia \textbf{local} del método es:
-\begin{proposition}
-Si existe un intervalo cerrado \( I \) que contiene a \( \alpha \), tal que:
-\begin{enumerate}[i)]
-  \item \( g \) es continua en \( I \),
-  \item \( g \) es derivable en \( I \),
-  \item \( |g'(x)| \leqslant k < 1 \) para todo \( x \in I \) (el valor de la derivada es menor que 1 en el intervalo), 
-\end{enumerate}
-entonces, el método de punto fijo converge para cualquier \( x_0 \in I \).
-\end{proposition}
-\begin{center}
-\end{center}
-
-La interpretación de esta condición es que si la pendiente de \( g \) es suficientemente ``suave'' (menor a 1 en valor absoluto), la iteración se acerca al punto fijo \( \alpha \). En cambio, si \( |g'(x)| \geqslant 1 \), puede ocurrir divergencia.
-
-En la práctica usualmente se verifica que:
+Tomando valores absolutos, obtenemos la relación de error:
 \[
-  \lvert g(x) \rvert < 1
+    \underbrace{| \alpha - x_{n+1} |}_{\text{Error } n+1} = |g'(\xi)| \cdot \underbrace{| \alpha - x_n |}_{\text{Error } n}
 \]
-Si esto se cumple, entonces, en la mayoría de casos, el método converge en el intervalo.
+\textit{Conclusión:} El error disminuye en cada paso \textit{solo si} el factor multiplicativo \( |g'(\xi)| \) es menor que 1. Si la pendiente es muy pronunciada (\( > 1 \)), el error se amplifica y el método diverge.
 
-A continuación demostrará la tercer condición de convergencia, la primera y la segunda condición son necesarias para que exista la tercera.
-
-\subsubsection*{Demostración de la tercer condición} 
-
-Sabemos que, dada una aproximación $x_i$, la siguiente iteración se calcula con la fórmula $x_{i+1} = g(x_i)$.
-
-Supongamos que la raíz verdadera es $x_r$ es decir $x_r = g (x_r)$ (ya que $x_r$ es un punto fijo de $g(x)$). Restando las dos últimas ecuaciones tenemos.
-\[
-  x_r - x_{i+1} = g(x_r) - g(x_i)
-\]
-
-Por el teorema del valor medio para derivadas, sabemos que si \(g(x)\) es continua y diferenciable en \([a,b]\) (es decir, es una curva suave), entonces existe un \(\xi \in (a,b)\) tal que \(g'(\xi)=\frac{g(b)-g(a)}{b-a}\) (la pendiente de $g$ en $\xi$ es el segmento que une los extremos del intervalo).
-
-Consecuentemente, existe \(\xi\) en el intervalo\footnote{\(\xi\): letra griega \textit{xi}.} determinado por \(x_i\) y \(x_r\) tal que \(g'(\xi) = \frac{g(x_r)-g(x_i)}{x_r-x_i}\), de aquí tenemos que:
-\[
-  g(x_r) - g(x_i) = g'(\xi) (x_r-x_i) \quad \text{o bien} \quad x_r - x_{i+1} = g'(\xi) (x_r-x_i)
-\]
-tomando el valor absoluto en ambos lados:
-\[
-  \left\lvert x_r - x_{i+1}\right\rvert = \left\lvert g'(\xi)\right\rvert \left\lvert x_r - x_i\right\rvert
-\]
-Observe que el término \(\lvert x_r -x_{i+1} \rvert\) es el error absoluto en la iteración \(i+1\) mientras que \(\lvert x_r - x_i \rvert\) corresponde al error absoluto en la iteración \(i\). Por lo tanto, solamente si \(g'(\xi) < 1\), entonces se disminuirá el error en la siguiente iteración (convergencia), de lo contrario irá en aumento (diverge).
+Veamos la importancia de la elección de $g$ con un ejemplo.
 
 \begin{example}
-Sea la ecuación:
-\[
-f(x) = x^3 + x - 1 = 0.
-\]
-determinar un intervalo para el cual el método del punto fijo sea convergente y contenga a la raíz (sin aplicar el método).
-\begin{center}
-  \begin{tikzpicture}[scale=.7]
-    \begin{axis}[
-        width=6cm, height=6cm, 
-        xlabel={$x$},
-        ylabel={$y$},
-        xmin=-1.25, xmax=2.25,
-        ymin=-1.25, ymax=2.25,
-        axis lines=center,
-      ]
-        \addplot[red,very thick,samples=50,domain=-1:2] {x^3 + x - 1};
-    \end{axis}
-  \end{tikzpicture}
-\end{center}
+Sea la ecuación \( f(x) = x^3 + x - 1 = 0 \). Sabemos que existe una raíz en el intervalo \( (0, 1) \) ya que \( f(0)=-1 \) y \( f(1)=1 \).
+Existen múltiples formas de despejar \( x \), pero no todas son útiles.
 
-Para estudiar la convergencia en un intervalo necesitamos una función $g$ tal que la raíz de $f$ ($\alpha$) sea un punto fijo. Una forma de obtener \( g(x) \) es despejando \( x \):
+\textbf{Caso 1: Despeje simple (Divergente)} \\
+Si despejamos \( x = 1 - x^3 \), tenemos \( g_1(x) = 1 - x^3 \).
+Su derivada es \( g_1'(x) = -3x^2 \).
+Si evaluamos cerca de la posible raíz (por ejemplo, en \( x=0.8 \)):
 \[
-x = 1 - x^3 \quad \Longrightarrow \quad g(x) = 1 - x^3.
+    |g_1'(0.8)| = |-3(0.64)| = 1.92 > 1
 \]
-Estudiamos ahora si esta elección de \( g \) cumple las condiciones de convergencia. Derivamos:
-\[
-g'(x) = -3x^2
-\]
-Buscamos un intervalo que contenga la raíz. Observamos que
-\[
-f(0) = -1 < 0, \quad f(1) = 1 > 0 \quad \Rightarrow \quad \text{hay una raíz en } (0,1)
-\]
-Estudiamos el valor de \( |g'(x)| \) en \( [0,1] \):
-\[
-|g'(x)| = 3x^2 \le 3 \cdot 1^2 = 3
-\]
-Este valor es mayor que 1, por lo tanto no se garantiza la convergencia del método en este caso.
+Como la derivada es mayor a 1 en valor absoluto, el método divergiría rápidamente.
 
-Veamos ahora otra elección más adecuada. Supongamos que reescribimos:
+\textbf{Caso 2: Despeje adecuado (Convergente)} \\
+Si despejamos el término cúbico: \( x^3 = 1 - x \implies x = \sqrt[3]{1 - x} \).
+Sea \( g_2(x) = (1-x)^{1/3} \). Su derivada es:
 \[
-x = \sqrt[3]{1 - x} \quad \Rightarrow \quad g(x) = \sqrt[3]{1 - x}
+    g_2'(x) = \frac{-1}{3(1-x)^{2/3}}
 \]
-Derivamos:
+Analicemos la convergencia en el intervalo \( [0, 0.8] \). El valor absoluto de la derivada es:
 \[
-g'(x) = \frac{d}{dx} (1 - x)^{1/3} = \frac{-1}{3 (1 - x)^{2/3}}
+    |g_2'(0.5)| \approx 0.53 < 1
 \]
-Ahora, no podemos usar el intervalo \([0,1]\), ya que \(g'(x)\) no está definida en \(x=1\). Sin embargo podemos modificar el intervalo, evaluemos \(f(0.8)\):
-\[
-  f(0.8) = (0.8)^3 + 0.8 - 1 = 0.312 
-\]
-Entonces podemos reemplazar el intervalo \([0,1]\) por \([0,0.8]\). Veamos gráficamente a \(g(x)\) y su derivada:
+Como \( |g_2'(x)| < 1 \) en la vecindad de la raíz, este despeje garantiza la convergencia.
+
 \begin{center}
   \captionsetup{type=figure}
   \begin{subfigure}[t]{0.48\linewidth}
     \centering
-    \begin{tikzpicture}[scale=.7]
+    \begin{tikzpicture}[scale=.65]
       \begin{axis}[
-        width=6cm, height=6cm, 
-        xlabel={$x$},
-        ylabel={$y$},
-        xmin=-1.25, xmax=2.25,
-        ymin=-1.25, ymax=2.25,
+        width=6.5cm, height=6.5cm, 
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-0.5, xmax=1.5,
+        ymin=0, ymax=1.5,
         axis lines=center,
+        grid=major
       ] 
-      \addplot[red, semithick, samples=80, domain=-1:1]
-        { (1 - x)^(1/3) };
-      \addplot[red, semithick, samples=80, domain=1:2]
-        { -((x - 1)^(1/3)) };
+      % Línea y=x para referencia visual del punto fijo
+      \addplot[gray, dashed, domain=0:1.5] {x};
+      \node[gray, font=\footnotesize] at (axis cs:1.2,1.3) {$y=x$};
+      
+      % g(x) convergente
+      \addplot[blue, thick, samples=100, domain=0:1] {(1 - x)^(1/3)};
+      \node[blue] at (axis cs:0.2, 1.1) {$g_2(x)$};
       \end{axis}
     \end{tikzpicture}
-    \caption{\(g(x)=\sqrt[3]{1-x}\)}
+    \caption{La función \(g_2(x)\) cruza suavemente a \(y=x\).}
   \end{subfigure}
   \hfill
   \begin{subfigure}[t]{0.48\linewidth}
     \centering
-    \begin{tikzpicture}[scale=.7]
+    \begin{tikzpicture}[scale=.65]
       \begin{axis}[
-        width=6cm, height=6cm, 
-        xlabel={$x$},
-        ylabel={$y$},
-        xmin=-1.75, xmax=1.5,
-        ymin=-1.75, ymax=1.5,
+        width=6.5cm, height=6.5cm, 
+        xlabel={$x$}, ylabel={$|g'|$},
+        xmin=0, xmax=0.9,
+        ymin=0, ymax=2,
         axis lines=center,
+        grid=major
       ]
-        \addplot[teal, semithick, samples=100, domain=-2:1] {-1/(3*(1-x)^(2/3))};
+        % Derivada
+        \addplot[teal, thick, samples=100, domain=0:0.9] {1/(3*(1-x)^(2/3))};
+        \addplot[red, dashed, domain=0:0.9] {1};
+        \node[red, font=\footnotesize] at (axis cs:0.2, 1.1) {Límite $|g'|=1$};
       \end{axis}
     \end{tikzpicture}
-    \caption{$ g'(x)=\frac{-1}{3(1-x)^{2/3}} $}
+    \caption{Derivada \(|g_2'(x)|\). Se mantiene \(<1\) cerca de la raíz.}
   \end{subfigure}
-  \captionof{figure}{Vista gráfica de $g(x)$ y $g'(x)$}
+  \captionof{figure}{Comparación visual: para que exista un punto fijo estable, la curva debe ser "menos empinada" que la recta \(y=x\).}
 \end{center}
-
-\noindent Si vemos a \(g'(x)\), observamos que en el intervalo \( [0, 0.8] \), el denominador se mantiene positivo y, si tomamos el valor absoluto:
-\[
-|g'(x)| = \frac{1}{3 (1 - x)^{2/3}}
-\]
-
-En particular, evaluando en \( x = 0.5 \), se tiene:
-\[
-|g'(0.5)| = \frac{1}{3 \cdot (0.5)^{2/3}} \approx \frac{1}{3 \cdot 0.63} \approx 0.53
-\]
-
-Como este valor es menor que 1 y la derivada es continua, podemos acotar la derivada en un intervalo alrededor de \( x = 0.5 \) y concluir que el método converge en dicho intervalo.
 \end{example}
 
-Aunque no conozcamos exactamente la raíz \( \alpha \), podemos garantizar la convergencia del método de punto fijo verificando que \( |g'(x)| < 1 \) en un intervalo donde sepamos que se encuentra la raíz. 
+\subsubsection{Método de Newton-Raphson (Tangentes)}
 
-\begin{example}
-Queremos resolver $f(x) = x^2 - 4 = 0$, cuya raíz positiva es $\alpha = 2$.
+El método de Newton-Raphson es un procedimiento iterativo utilizado para encontrar aproximaciones de raíces reales de una función derivable \( f(x) \). Geométricamente, consiste en sustituir la función por su recta tangente en una estimación actual para encontrar una nueva estimación más precisa.
 
-Podemos reformularla como:
-$$
-x = g(x) = \frac{x + \frac{4}{x}}{2},
-$$
-(esto es, en realidad, el método de Newton para $x^2-4$, pero cumple la forma $x=g(x)$).
+\subsubsection*{Deducción geométrica y fórmula de recurrencia}
 
-Partiendo de $x_0 = 3$:
-\begin{itemize}
-  \item $x_1 = g(3) = \frac{3 + \frac{4}{3}}{2} \approx 2.1667$,
-  \item $x_2 = g(x_1) = \frac{2.1667 + \frac{4}{2.1667}}{2} \approx 2.0064$,
-  \item $x_3 = g(x_2) \approx 2.0000$
-\end{itemize}
-\end{example}
-
-\subsubsection{Método de las tangentes}
-
-El método de las tangentes, también conocido como el método de Newton-Raphson-Fourier, es un procedimiento iterativo para encontrar raíces reales de una función \( f(x) \), siempre que \( f \) sea derivable. A partir de una estimación inicial \( x_0 \), se genera una sucesión definida por:
-
-\begin{equation}\label{eq:newton_raphson_fourier}
+Sea \( y = f(x) \) una función derivable. Si conocemos una estimación inicial \( x_n \) cercana a la raíz, podemos aproximar la función mediante su recta tangente en el punto \( (x_n, f(x_n)) \). La ecuación de dicha recta es:
+\[
+    y - f(x_n) = f'(x_n)(x - x_n)
+\]
+La nueva aproximación, \( x_{n+1} \), se define como la intersección de esta tangente con el eje de abscisas (es decir, hacemos \( y = 0 \)):
+\[
+    0 - f(x_n) = f'(x_n)(x_{n+1} - x_n)
+\]
+Despejando \( x_{n+1} \), obtenemos la \textbf{fórmula de recurrencia} del método:
+\begin{equation}\label{eq:newton_raphson}
   x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
 \end{equation}
 
-Vea esta similitud: ¿Qué pasa si decimos que llamamos \(g(x)=x_n - \frac{f(x_n)}{f'(x_n)}\)? Pues, queda:
-\[
-  x_{n+1} = g(x_n)
-\]
-¡Exactamente! Igual que en el \textit{Método de Punto Fijo}. De hecho, este método es un caso particular del método del punto fijo, y por ello, tendrán similitudes, como por ejemplo el cálculo del error:
-\[
-  \left\lvert x_{n+1} - x_n\right\rvert < \varepsilon
-\]
+\begin{note}
+    \textbf{Conexión con Punto Fijo:}
+    Observe que la ecuación (\ref{eq:newton_raphson}) tiene la forma \( x_{n+1} = g(x_n) \), donde \( g(x) = x - \frac{f(x)}{f'(x)} \).
+    ¡Exactamente! Esto implica que el método de Newton es un \textit{caso particular} del método de Punto Fijo. Esto nos permite heredar propiedades importantes, como el análisis del error: \( |x_{n+1} - x_n| < \varepsilon \).
+\end{note}
 
-La ecuación \ref{eq:newton_raphson_fourier} proviene de aproximar la función \( f(x) \) por la recta tangente en el punto \( x_n \). La intersección de esa recta con el eje \( x \) se toma como la siguiente aproximación \( x_{n+1} \).
+\subsubsection*{Convergencia y condiciones}
+
+Para garantizar la convergencia, la función debe comportarse de manera "suave" y la estimación inicial debe ser adecuada. Antes de listar las condiciones, definamos la notación necesaria:
+
+\begin{note}
+    Decimos que una función \( f \in C^2([a,b]) \) (Clase 2) si \( f \) es continua, y sus derivadas primera \( f' \) y segunda \( f'' \) existen y son continuas en el intervalo \([a,b]\).
+\end{note}
+
+\textbf{Condiciones de Fourier (Suficiencia):}
+Sea \( f \in C^2([a,b]) \) tal que \( f(a) \cdot f(b) < 0 \) (existe raíz). El método converge a la única raíz \( \alpha \) en el intervalo si se cumplen:
+\begin{enumerate}
+    \item \( f'(x) \neq 0 \) para todo \( x \in [a,b] \) (la función es monótona, no tiene máximos ni mínimos locales).
+    \item \( f''(x) \) no cambia de signo en \( [a,b] \) (la concavidad se mantiene constante).
+    \item \textbf{Elección del punto inicial:} El punto inicial \( x_0 \) debe cumplir que:
+    \[
+        f(x_0) \cdot f''(x_0) > 0
+    \]
+\end{enumerate}
+
+Esta última condición tiene un significado geométrico vital: debemos elegir el punto inicial donde la función y su concavidad tengan el mismo signo (ambos positivos o ambos negativos). Esto asegura que la tangente corte al eje \(x\) dentro del intervalo de interés y no diverja.
+
+\textbf{Velocidad de convergencia:}
+Si la raíz es simple (\(f'(\alpha) \neq 0\)), el método presenta \emph{convergencia cuadrática}. Esto significa que el número de cifras decimales correctas se duplica aproximadamente en cada iteración, haciéndolo mucho más rápido que el método de Bisección o el de la Secante.
 
 \begin{example}
-Supongamos la función \(f(x)= \frac{1}{4}x^2-1\) cuyas raíces son \(-2\) y \(2\). Digamos que queremos aproximar la raíz \(\alpha = 2\) y sabemos que se encuentra en el intervalo \([1,4]\). Al tomar \(x_0 = 4\), y aproximar con dos iteraciones, se obtiene el resultado de la figura \ref{fig:ej_aprox_nrf}
+Busquemos la raíz de \( f(x) = x^3 + x - 1 \) comenzando en \( x_0 = 1 \).
+Calculamos las derivadas: \( f'(x) = 3x^2 + 1 \) y \( f''(x) = 6x \).
+Verificamos la condición inicial: \( f(1) = 1 \) y \( f''(1) = 6 \). Como \( 1 \cdot 6 > 0 \), la convergencia está asegurada.
+
+Aplicando la fórmula:
+\begin{align*}
+    x_1 &= 1 - \frac{f(1)}{f'(1)} = 1 - \frac{1}{4} = 0.75 \\
+    x_2 &= 0.75 - \frac{f(0.75)}{f'(0.75)} = 0.75 - \frac{0.1718}{2.6875} \approx 0.6860
+\end{align*}
+En pocas iteraciones, nos acercamos rápidamente al valor real.
+
 \begin{center}
   \begin{tikzpicture}
     \begin{axis}[
@@ -243,88 +197,32 @@ Supongamos la función \(f(x)= \frac{1}{4}x^2-1\) cuyas raíces son \(-2\) y \(2
     ]
       \addplot[blue, semithick, samples=50, domain=-1:5] {0.25*x^2-1};
       \node[blue] at (axis cs:2,3) {$f(x)=\frac{1}{4}x^2-1$};
+      % Tangente en x0=4
       \addplot[red, thin, dashed, samples=10, domain=-1:5] {2*x-5};
+      % Tangente en x1=2.5
       \addplot[orange, thin, dashed, samples=10, domain=-1:5] {1.25*x-2.56};
-      \addplot[only marks, mark=*, mark size=1pt] coordinates {(2.5,0) (2,0)};
-      \node at (axis cs:2.5,0) [above right] {$x_1=2.5$};
-      \node at (axis cs:2,0) [above left] {$x_2 \approx 2$};
+      \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(2.5,0) (2,0)};
+      \node at (axis cs:2.5,0) [above right] {$x_1$};
+      \node at (axis cs:2,0) [above left] {$x_2 \approx \alpha$};
     \end{axis}
   \end{tikzpicture}
-  \captionof{figure}{Con dos iteraciones se ha obtenido prácticamente el valor de la raíz, con un error muy pequeño comparado con otros métodos}
+  \captionof*{figure}{Interpretación visual: Las tangentes sucesivas "guían" la aproximación hacia la raíz \(\alpha = 2\).}
   \label{fig:ej_aprox_nrf}
 \end{center}
 \end{example}
 
-\subsubsection*{Deducción geométrica}
-Sea \( y = f(x) \), y se considera la recta tangente en \( x_n \), de ecuación:
-\[
-y = f(x_n) + f'(x_n)(x - x_n).
-\]
-Buscamos el punto donde la tangente corta al eje \( x \), es decir, cuando \( y = 0 \):
-\[
-0 = f(x_n) + f'(x_n)(x_{n+1} - x_n) \quad \Rightarrow \quad x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}.
-\]
+Veamos un caso donde no se cumplen las condiciones de convergencia. 
 
-Con esto, podemos establecer las condiciones para que sea aplicable. Para aplicar el método, se necesita que:
-\begin{itemize} 
-  \item \( f \) sea derivable en un entorno de la raíz buscada,
-  \item \( f'(\alpha) \ne 0 \), donde \( \alpha \) es la raíz,
-  \item La estimación inicial \( x_0 \) esté suficientemente cerca de \( \alpha \),
-  \item \( f'' \) exista y sea continua en un entorno de \( \alpha \) (para garantizar convergencia cuadrática).
-\end{itemize}
+\begin{example}
+  Dada $f=\sqrt[3]{x}$, analizar la convergencia del método de las Tangentes en una vecindad de la raíz.
 
-Para poder aplicar el método es necesario conocer un valor de la función en la cercanía de la raíz y que cumpla con la condición de convergencia \((\lvert g'(x) \rvert < 1)\), ya que el método de las tangentes puede verse como un caso particular de punto fijo.
-
-En general si conocemos solamente un punto en la vecindad de la raíz, debemos estudiar la convergencia, es decir, \(\lvert g'(x) \rvert < 1\). Entonces:
+Obsérvese la figura \ref{fig:newton_divergente}, donde la sucesión diverge.
+Si analizamos la condición en \(x_0=1\) y comprobamos el criterio suficiente de convergencia tenemos:
 \begin{align*}
-  g(x) = x - \frac{f(x)}{f'(x)} \quad \Rightarrow \quad g'(x) = 1 - \frac{f'(x)^2 - f(x) \cdot f''(x)}{f'(x)^2}\\ 
-  \text{luego:} \quad g'(x) = 1-\frac{f'(x)^2}{f'(x)^2}+\frac{f(x) \cdot f''(x)}{f'(x)^2}  =\frac{f(x) \cdot f''(x)}{f'(x)^2} \\ 
-  \text{aplicando valor absoluto:} \quad \left\lvert g'(x)\right\rvert = \frac{\left\lvert f(x) \cdot f''(x)\right\rvert}{f'(x)^2} < 1
+  f(1) \cdot f''(1) = 1 \cdot \left(-\frac{2}{9}\right) = -\frac{2}{9} \ngtr 0 \qquad \text{no cumple la condición}
 \end{align*}
 
-Si \( f \) es dos veces continuamente derivable y \( \alpha \) es una raíz simple (es decir, \( f(\alpha) = 0 \), \( f'(\alpha) \ne 0 \)), entonces, para \( x_0 \) suficientemente cercano a \( \alpha \), la sucesión \( \{x_n\} \) converge a \( \alpha \) y lo hace con \textbf{convergencia cuadrática}:
-\[
-\lim_{n \to \infty} \frac{|x_{n+1} - \alpha|}{|x_n - \alpha|^2} = \mu > 0.
-\]
-Esto significa que el número de cifras correctas se duplica aproximadamente en cada iteración, lo que convierte al método de Newton en uno de los más rápidos cuando se aplica correctamente.
-
-\paragraph{Condición de Fourier:}
-
-Sea $f \in C^2([a,b])$, y sea $\alpha \in (a,b)$ tal que $f(\alpha) = 0$ y $f'(\alpha) \ne 0$. Supongamos que:
-\begin{enumerate}
-  \item $f(x) \in C^2$ en un intervalo $I$ que contiene a $\alpha$,
-  \item Existe una constante $M > 0$ tal que $|f''(x)| \le M$ para todo $x \in I$,
-  \item Además, existe una constante $m > 0$ tal que $|f'(x)| \ge m$ para todo $x \in I$.
-\end{enumerate}
-
-Entonces, si la estimación inicial $x_0 \in I$ está lo suficientemente cerca de $\alpha$, el método de Newton genera una sucesión $\{x_n\}$ que: está bien definida (no hay divisiones por cero), permanece en $I$, y converge cuadráticamente a $\alpha$.
-
-La condición de Fourier asegura que la derivada $f'$ no se anula y que la segunda derivada está acotada. Esto implica que el desarrollo en serie de Taylor de $f$ alrededor de $\alpha$ es suficientemente regular como para que la aproximación lineal (la tangente) se acerque rápidamente a la raíz.
-
-\paragraph{Condición $f(x) \cdot f''(x) > 0$:}
-
-Esta es la condición que en general buscaremos aplicar al momento de elegir un punto. Si tenemos un punto \(x_i\), entonces si se cumple que \(f(x_i) \cdot f''(x_i) > 0\), podemos estar seguros de que el método converge.
-
-Esto quiere decir que:
-\begin{itemize}
-  \item $f(x) > 0$ y $f''(x) > 0$, o bien
-  \item $f(x) < 0$ y $f''(x) < 0$
-\end{itemize}
-
-Esta desigualdad tiene un significado geométrico importante:
-la curva de la función y la tangente en $x$ se encuentran del mismo lado respecto al eje $x$.
-Esto implica que la tangente corta al eje más cerca de la raíz real y no se aleja como podría ocurrir si $f''(x)$ y $f(x)$ tuvieran signos contrarios.
-
-Para verlo más explícito:
-\begin{itemize}
-  \item Si $f(x)$ es cóncava hacia arriba y está sobre el eje ($f > 0$, $f'' > 0$), la tangente baja y corta el eje más cerca de la raíz.
-  \item Si $f(x)$ es cóncava hacia abajo y está bajo el eje ($f < 0$, $f'' < 0$), pasa lo mismo.
-  \item Pero si $f(x)$ y $f''(x)$ tienen signos opuestos, la tangente se aleja y puede provocar divergencia.
-\end{itemize}
-
-Por ejemplo, obsérvese la figura \ref{fig:newton_divergente}, donde la sucesión diverge.
-\begin{figure}[ht]
-  \centering
+\begin{center}
   \begin{tikzpicture}
     \begin{axis}[
       width=10cm, height=6cm, 
@@ -344,7 +242,6 @@ Por ejemplo, obsérvese la figura \ref{fig:newton_divergente}, donde la sucesió
       \addplot[blue, semithick, samples=80, domain=0:8]
         { (x)^(1/3) };
       \node[blue] at (axis cs:-4,1.5) {$f(x) = x^{1/3}$};
-
       % Tangente en x0=1
       \addplot[red, dashed, domain=-2:4] {1 + (1/3)*(x-1)};
       \node[red] at (axis cs:2.5,2) {$T_0$};
@@ -366,103 +263,64 @@ Por ejemplo, obsérvese la figura \ref{fig:newton_divergente}, donde la sucesió
 
     \end{axis}
   \end{tikzpicture}
-  \caption{Ejemplo donde el método de Newton-Raphson diverge: la sucesión oscila y se aleja de la raíz \(x = 0\)}
+  \captionof*{figure}{Ejemplo donde el método de Newton-Raphson diverge: la sucesión oscila y se aleja de la raíz \(x = 0\)}
   \label{fig:newton_divergente}
-\end{figure}
+\end{center}
 
-Si analizamos la condición en \(x_0=1\) y comprobamos el criterio suficiente de convergencia tenemos:
-\begin{align*}
-  f(1) \cdot f''(1) = 1 \cdot \left(-\frac{2}{9}\right) = -\frac{2}{9} \ngtr 0 \qquad \text{no cumple la condición}
-\end{align*}
+\end{example}
 
-\subsubsection*{Ejemplo: hallar la raíz de \( f(x) = x^3 + x - 1 \)}
+\subsubsection{Método de las Secantes}
 
-Tomamos:
+El método de las secantes es una variante del método de Newton-Raphson diseñada para evitar el cálculo de la derivada \( f'(x) \). Es especialmente útil cuando la derivada es difícil de obtener analíticamente o costosa de evaluar computacionalmente.
+
+\subsubsection*{Deducción y Fórmula de Recurrencia}
+
+Recordemos la fórmula de Newton: \( x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)} \).
+La idea de este método es aproximar la derivada \( f'(x_n) \) (que es la pendiente de la tangente) mediante la pendiente de la \textbf{recta secante} que pasa por las dos últimas aproximaciones, \( x_n \) y \( x_{n-1} \):
 \[
-f(x) = x^3 + x - 1, \qquad f'(x) = 3x^2 + 1.
+f'(x_n) \approx \frac{f(x_n) - f(x_{n-1})}{x_n - x_{n-1}}
 \]
+Sustituyendo esta aproximación en la fórmula de Newton, obtenemos la fórmula de recurrencia del método de las secantes:
 
-Aplicamos el método de Newton con \( x_0 = 0.5 \):
+\begin{equation}
+    x_{n+1} = x_n - f(x_n) \cdot \frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}
+\end{equation}
 
-\begin{align*}
-x_1 &= 0.5 - \frac{f(0.5)}{f'(0.5)} = 0.5 - \frac{0.5^3 + 0.5 - 1}{3(0.5)^2 + 1} = 0.5 - \frac{0.625 - 1}{0.75 + 1} \\
-&= 0.5 - \frac{-0.375}{1.75} \approx 0.5 + 0.2143 = 0.7143. \\
-x_2 &= 0.7143 - \frac{f(0.7143)}{f'(0.7143)} \approx 0.6832\cdots 
-\end{align*}
+Geométricamente, en lugar de trazar una tangente en \( x_n \), trazamos una recta que une \( (x_{n-1}, f(x_{n-1})) \) y \( (x_n, f(x_n)) \). La intersección de esta secante con el eje \( x \) define el nuevo punto \( x_{n+1} \).
 
-Y así sucesivamente.
+\subsubsection*{Convergencia y Condiciones}
 
-\subsubsection*{Ventajas y desventajas}
+Para iniciar el método, se requieren dos puntos iniciales \( x_0 \) y \( x_1 \), y la función \( f \) debe ser continua en el intervalo de interés.
 
 \begin{itemize}
-\item \textbf{Ventaja:} rápida convergencia (cuadrática) cerca de la raíz.
-\item \textbf{Desventaja:} requiere conocer y evaluar la derivada \( f'(x) \); si la estimación inicial está lejos o si la derivada se anula, el método puede diverger.
+    \item \textbf{Orden de convergencia:} El método tiene una convergencia \textit{superlineal}, es decir, más lento que cuadrática, pero más rápido que lineal, con orden \(\varphi \approx 1.618\).
+    \item \textbf{Comparativa:} Converge más lento que Newton (orden 2) pero más rápido que Bisección (orden 1). Sin embargo, al no calcular derivadas, cada iteración suele ser computacionalmente más barata.
+    \item \textbf{Riesgos:} No asegura convergencia si los puntos iniciales no están cerca de la raíz o si en algún paso \( f(x_n) = f(x_{n-1}) \) (división por cero).
 \end{itemize}
 
-\subsubsection{Método de las secantes}
+\begin{example}
+Busquemos la raíz de \( f(x) = \ln x - 1 \) (cuya solución exacta es \( e \approx 2.718 \)), utilizando \( x_0 = 1.5 \) y \( x_1 = 3 \).
 
-Continuemos con el método de las secantes, que puede considerarse una variante del método de Newton-Raphson, pero evita la necesidad de calcular la derivada explícitamente.
-
-Dada una función $f \colon [a,b] \to \mathbb{R}$ continua, el método de las secantes es un procedimiento iterativo que, partiendo de dos aproximaciones iniciales $x_0$ y $x_1$, genera una sucesión de valores $(x_n)$ que tienden a una raíz de la ecuación $f(x) = 0$, bajo ciertas condiciones.
-
-\subsubsection*{Fórmula de recurrencia}
-
-$$
-x_{n+1} = x_n - f(x_n) \cdot \frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}
-$$
-
-Esta fórmula se obtiene al aproximar la derivada $f'(x_n)$ mediante la pendiente de la recta secante que une los puntos $(x_{n-1}, f(x_{n-1}))$ y $(x_n, f(x_n))$, es decir, una derivada numérica.
-
-También es válida la forma:
+Evaluamos la función en los puntos iniciales:
 \[
-  x_{n+1} = x_{n-1} - f(x_{n-1}) \frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}
+    f(1.5) \approx -0.5945, \qquad f(3) \approx 0.0986
 \]
-
-En lugar de construir una tangente (como en Newton-Raphson), se construye una secante entre dos puntos anteriores de la función. La intersección de esta secante con el eje $x$ se toma como la nueva aproximación $x_{n+1}$.
-
-Esto permite utilizar el método incluso en funciones cuya derivada sea desconocida o costosa de evaluar.
-
-\subsubsection*{Convergencia}
-
-El método de las secantes tiene orden de convergencia superlineal, aproximadamente igual a:
-$$
-\alpha = \frac{1 + \sqrt{5}}{2} \approx 1.618
-$$
-
-Es decir, converge más lentamente que Newton-Raphson (que es cuadrático), pero más rápidamente que el método de bisección (que es lineal). Sin embargo, no garantiza convergencia si las condiciones iniciales no son adecuadas o si $f(x_n) - f(x_{n-1}) = 0$ en algún paso.
-
-\subsubsection*{Condición suficiente para aplicar el método}
-
-A diferencia del método de Newton, aquí no se requiere derivabilidad, pero sí:
-\begin{itemize}
-  \item $f$ continua en un intervalo que contenga la raíz,
-  \item Elección de $x_0$ y $x_1$ suficientemente cercanos a la raíz,
-  \item Que $f(x_n) \neq f(x_{n-1})$ en cada paso.
-\end{itemize}
-
-\subsubsection*{Ejemplo}
-
-Supongamos la función \(f(x) = \ln x -1\). Esta función tiene una raíz real positiva en \(x=e\approx 2.718\).
-
-Vamos a tomar como aproximaciones iniciales \(x_1= 1.5\) y \(x_2=3\).
-Para poder aplicar la formula de recurrencia necesitamos calcular \(f(x_1)\) y \(f(x_2)\):
-\[
-f(1.5) = \ln(1.5) -1 \approx -0.5945 \qquad f(3) = \ln(3) -1 \approx 0.0986
-\]
-Con ello vemos que: i) hay al menos una raíz en ese intervalo ii) al ver su derivada \((f'(x) = \frac{1}{x})\) notamos que solo hay una raíz.
-
-A partir de ahí, aplicaremos la formula de recurrencia.
+Notamos que hay cambio de signo, lo que sugiere una raíz en el intervalo. Aplicamos la fórmula para hallar \( x_2 \):
 \begin{align*}
-  x_3 = x_2 - f(x_2) \frac{x_2 - x_1}{f(x_2)-f(x_1)} \approx 2.7866 \\
-  x_4 = x_3 - f(x_3) \frac{x_3 - x_2}{f(x_3)-f(x_2)} \approx 2.7148 \\
-  x_5 = x_4 - f(x_4) \frac{x_4 - x_3}{f(x_4)-f(x_3)} \approx 2.7183 \\
+    x_2 &= x_1 - f(x_1) \frac{x_1 - x_0}{f(x_1)-f(x_0)} \\
+    x_2 &= 3 - (0.0986) \cdot \frac{3 - 1.5}{0.0986 - (-0.5945)} \\
+    x_2 &= 3 - 0.0986 \cdot \frac{1.5}{0.6931} \approx 3 - 0.2134 = 2.7866
 \end{align*}
-Y así podemos continuar hasta la condición de parada que se haya impuesto, ya sea un error \(\varepsilon\) o una cantidad de iteraciones \(n\).
-\begin{figure}[ht]
-  \centering
+Continuando el proceso con \( x_1 \) y el nuevo \( x_2 \):
+\[
+    x_3 \approx 2.7148
+\]
+El método se acerca rápidamente al valor real \( 2.718 \).
+
+\begin{center}
   \begin{tikzpicture}
     \begin{axis}[
-      width=12cm, height=7cm,
+      width=10cm, height=7cm,
       xmin=1, xmax=4,
       ymin=-1, ymax=0.5,
       axis lines=center,
@@ -470,7 +328,7 @@ Y así podemos continuar hasta la condición de parada que se haya impuesto, ya 
       samples=100,
       legend pos=south east,
       domain=1:4,
-      grid=both,
+      grid=major,
     ]
       % Gráfica de f(x)
       \addplot[blue, thick] {ln(x) - 1};
@@ -478,24 +336,24 @@ Y así podemos continuar hasta la condición de parada que se haya impuesto, ya 
 
       % Puntos iniciales
       \addplot[only marks, mark=*, mark size=2pt] coordinates {(1.5,{ln(1.5)-1}) (3,{ln(3)-1})};
-      \node at (axis cs:1.5,-0.6) [below] {$x_1$};
-      \node at (axis cs:3,0.1) [above] {$x_2$};
+      \node at (axis cs:1.5,-0.6) [below] {$x_0$}; % Cambié a notación x0, x1 estándar
+      \node at (axis cs:3,0.1) [above] {$x_1$};
 
       % Secante entre x0 y x1
-      \addplot[red, dashed, domain=1.2:3.2] 
-        {(ln(3)-1)-(ln(3)-1 - (ln(1.5)-1))/(3 - 1.5)*(3 - x)};
-      \addlegendentry{Secante \(x_1,x_2\)}
+      % Nota: Ajusté la fórmula para mayor claridad en el código, matemáticamente es igual
+      \addplot[red, dashed, domain=1.2:3.5] 
+        { (ln(3)-1) + ( (ln(3)-1) - (ln(1.5)-1) ) / (3 - 1.5) * (x - 3) };
+      \addlegendentry{Secante}
 
       % Intersección con eje x (x2)
-      \addplot[only marks, mark=*, mark size=2pt, color=orange] coordinates {(2.63, 0)};
-      \node at (axis cs:2.63,0) [below right] {$x_3$};
+      \addplot[only marks, mark=*, mark size=2pt, color=orange] coordinates {(2.7866, 0)}; % Valor ajustado al cálculo
+      \node at (axis cs:2.78,0) [below] {$x_2$};
 
-      % Línea vertical hasta la curva (opcional)
-      \addplot[dashed, gray] coordinates {(2.63,0) (2.63,{ln(2.63)-1})};
-      \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(2.63,{ln(2.63)-1})};
+      % Proyección visual del nuevo punto
+      \draw[dashed, gray] (axis cs:2.7866,0) -- (axis cs:2.7866,{ln(2.7866)-1});
     \end{axis}
   \end{tikzpicture}
-  \caption{Primera iteración del método de las secantes para \( f(x) = \ln x - 1 \). La raíz exacta es \( x = e \approx 2.718 \)}
+  \captionof*{figure}{Primera iteración: La secante que une \(x_0\) y \(x_1\) corta al eje \(x\) en \(x_2\), muy cerca de la raíz real.}
   \label{fig:ejemplo_secantes}
-\end{figure}
-En la figura \ref{fig:ejemplo_secantes} se puede apreciar que el punto de color anaranjado correspondiente a la primera iteración se acerca al punto donde la función corta al eje de las \(x\). Por conveniencia y espacio en el gráfico se ha decidido no hacer todas las iteraciones, pero analíticamente se puede ver que el método converge a la raíz.
+\end{center}
+\end{example}

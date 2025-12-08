@@ -10,21 +10,28 @@ Entonces: teniendo \(V(\mathbb{R})\) como espacio vectorial y \(S\) como subespa
   d(u,\varphi^\ast) = \min d(u,\varphi) \quad (\forall \varphi \in S)
 \]
 
-Es decir: \(\varphi^\ast\) es el vector de \(S\) que está más cerca de \(u\) respecto a todos los vectores del subespacio.
+Es decir: \(\varphi^\ast\) es el vector más cercano a $u$.
 
-Para garantizar la existencia de esa aproximación \(\varphi^\ast\), debemos definir en el espacio vectorial una norma y un producto escalar, a partir de lo cual se verificarán unos teoremas asociados a este tema.
+Para garantizar la existencia de esa aproximación \(\varphi^\ast\), debemos definir en el espacio vectorial una norma y un producto escalar, a partir de lo cual se verificarán algunos teoremas asociados a el propio espacio vectorial.
 
 En el espacio vectorial \(V(K)\), hemos definido un producto escalar y una norma (en álgebra lineal anteriores), entonces, se verifican estos teoremas:
 
-\paragraph{Teorema 1} Siempre existe \(\varphi^\ast \in S\) tal que \(\left\lVert u - \varphi^\ast \right\rVert = \min \left\lVert u - \varphi \right\rVert\) \((\forall \varphi \in S)\)
-
-\paragraph{Teorema 2} \(\varphi^\ast \in S\) tal que: \(\left\langle u- \varphi^\ast , \varphi\right\rangle = 0\), \((\forall \varphi \in S)\)
-
-\paragraph{Teorema 3} \(\varphi^\ast \in S\) es única.
+\begin{theorem}
+Siempre existe \(\varphi^\ast \in S\) tal que \(\left\lVert u - \varphi^\ast \right\rVert = \min \left\lVert u - \varphi \right\rVert\) \((\forall \varphi \in S)\).
+\label{teo_existencia}
+\end{theorem}
+\begin{theorem}
+\(\exists\varphi^\ast \in S\) tal que: \(\left\langle u- \varphi^\ast , \varphi\right\rangle = 0\), \((\forall \varphi \in S)\)
+\label{teo_proximidad}
+\end{theorem}
+\begin{theorem}
+\(\varphi^\ast \in S\) es única.
+\label{teo_unicidad}
+\end{theorem}
 
 \section{Análisis de los teoremas}
 
-\paragraph{Teorema 1} Vimos en álgebra lineal que siempre es posible definir una distancia a partir de una norma, por ello tenemos garantía de que siempre se podrá calcular esa distancia y en consecuencia existirá ese vector que verifique estar más cerca que cualquier otro elemento \(u\). Siempre es posible calcular \(d(u,\varphi^\ast) = \left\lVert u - \varphi^\ast \right\rVert\)
+Teorema \ref{teo_existencia}: Vimos en álgebra lineal que siempre es posible definir una distancia a partir de una norma, por ello tenemos garantía de que siempre se podrá calcular esa distancia y en consecuencia existirá ese vector que verifique estar más cerca que cualquier otro elemento \(u\). Siempre es posible calcular \(d(u,\varphi^\ast) = \left\lVert u - \varphi^\ast \right\rVert\)
 
 \paragraph{Teorema 3} El número real asignado a una distancia es único, lo que garantiza que ese vector que verifica la menor distancia al elemento \(u\), será único. Es decir \(d(u,\varphi^\ast) = \left\lVert u - \varphi^\ast \right\rVert\)
 

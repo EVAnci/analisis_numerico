@@ -2,319 +2,190 @@
 
 Los métodos numéricos que en cada paso dan un intervalo cerrado donde se encuentra la raíz buscada, son llamados métodos cerrados. Aquí estudiaremos dos de tales métodos: \emph{el método de Bisección y el método de Posición Falsa}.
 
-\subsubsection{Método de Bisección o Algoritmo de Bolzano}
+\subsubsection{Método de Bisección (Algoritmo de Bolzano)}
 
-El método de Bisección (o método de Bolzano) es un algoritmo para encontrar una raíz de una función continua $f(x)$ en un intervalo $[a, b]$, cuando se sabe que $f(a)$ y $f(b)$ tienen signos opuestos ($f(a) \cdot f(b) < 0$). Esta condición garantiza, por el Teorema de valor medio, que existe al menos una raíz $\alpha \in (a,b)$. 
+\subsubsection*{Definición y Algoritmo}
 
-El método de Bisección consiste en los siguientes pasos: dado un intervalo $[a,b]$:
+Sea $f \in C([a,b])$ una función continua tal que $f(a) \cdot f(b) < 0$. El Teorema de Bolzano garantiza la existencia de al menos una raíz $\alpha \in (a,b)$. El método consiste en generar una sucesión de intervalos encajados que convergen a dicha raíz mediante la división sucesiva del intervalo a la mitad.
+
+El algoritmo procede de la siguiente manera:
 \begin{enumerate}
-  \item Se calcula \(f(a)\cdot f(b)\) y si es negativo, se puede continuar.
-  \item Se calcula el punto medio entre \(a\) y \(b\):
-    \[
-      x_n = \frac{a+b}{2} = a+\frac{b-a}{2}
-    \]
-  \item Si \(f(x_n)\cdot f(a) < 0\) entonces el nuevo intervalo es \([a,x_n]\),
-  \item Sino, si \(f(x_n) \cdot f(b) < 0\) entonces el nuevo intervalo es \([x_n,b]\).
-  \item Con el nuevo intervalo se repite el proceso, hasta que \(\frac{b-a}{2}<\varepsilon\), donde \(\varepsilon\) es el error.
-  \item Si \(f(x_n) = 0\) se ha encontrado la raíz.
+  \item Se verifica la condición de cambio de signo: \(f(a) \cdot f(b) < 0\).
+  \item Se calcula el punto medio: \( x_n = \frac{a+b}{2} \).
+  \item Se evalúa la función en el punto medio para seleccionar el subintervalo que contiene la raíz:
+  \begin{itemize}
+      \item Si \(f(a) \cdot f(x_n) < 0\), la raíz está en \([a, x_n]\). Se hace \(b = x_n\).
+      \item Si \(f(x_n) \cdot f(b) < 0\), la raíz está en \([x_n, b]\). Se hace \(a = x_n\).
+  \end{itemize}
+  \item Se repite el proceso hasta que la longitud del intervalo sea menor a una tolerancia dada: \(\frac{b-a}{2} < \varepsilon\).
 \end{enumerate}
 
-\begin{example}
-  
-Supongamos una función cualquiera que tiene solo una raíz en el intervalo \([a,b]\):
+\subsubsection*{Análisis de Convergencia}
 
-\begin{center}
-  \begin{tikzpicture}
-    \draw (3.5,1) node {$f(x)$};
-    \draw [->,gray] (0,0) -- (6.25,0) node [below] {\small $x$};
-    \draw [semithick, red] 
-       (0,1) to [out=-5,in=145] (6,-1); 
-    \draw [dashed, gray] (0,0) to (0,1);
-    \draw [dashed, gray] (6,0) to (6,-1);
-    \fill (4.31,0) circle (1.6pt) node [above] {$\alpha$};
-    \fill (0,0) circle (1.6pt) node [below] {$a=a_1$};
-    \fill (6,0) circle (1.6pt) node [above] {$b=b_1$};
-  \end{tikzpicture}
-\end{center}
-Analizando el gráfico:
-\begin{itemize}
-  \item El intervalo inicial es $[a_1, b_1] = [a, b]$.
-  \item La raíz $\alpha$ es el punto donde la curva $f(x)$ corta el eje $x$.
-  \item La función cambia de signo entre $f(a_1) > 0$ y $f(b_1) < 0$.
-\end{itemize}
+Dado que en cada paso el intervalo se reduce a la mitad, podemos establecer formalmente la velocidad de convergencia y el error cometido.
 
-\noindent\textit{1. Intervalo inicial}
-
-Se toma $[a_1, b_1] = [a, b]$. Como $f(a_1) > 0$ y $f(b_1) < 0$, sabemos que existe al menos una raíz en el intervalo.
-
-\noindent\textit{2. Primer punto medio}
-
-Calculamos el punto medio:
+\begin{proposition}[Reducción del intervalo]
+Sea $\{[a_n, b_n]\}$ la sucesión de intervalos generada por el método. La longitud del intervalo en la n-ésima iteración está dada por:
 \[
-  x_1 = \frac{a_1 + b_1}{2} 
-\]
-Como no estamos trabajando con números, en el gráfico, marcamos $x_1$:
-\begin{center}
-  \begin{tikzpicture}
-    \draw (3.5,1) node {$f(x)$};
-    \draw [->,gray] (0,0) -- (6.25,0) node [below] {\small $x$};
-    \draw [semithick, red] 
-       (0,1) to [out=-5,in=145] (6,-1); 
-    \draw [dashed, gray] (0,0) to (0,1);
-    \draw [dashed, gray] (6,0) to (6,-1);
-    \fill (4.31,0) circle (1.6pt) node [above] {$\alpha$};
-    \fill (0,0) circle (1.6pt) node [below] {$a$};
-    \fill (6,0) circle (1.6pt) node [above] {$b=b_2$};
-    \fill (3,0) circle (1.6pt) node [below] {$x_1=a_2$};
-  \end{tikzpicture}
-\end{center}
-
-\noindent En este caso podemos observar el gráfico, por lo que sabemos que:
-\begin{itemize}
-  \item Si $f(x_1) = 0$, ya habríamos encontrado la raíz.
-  \item Si $f(x_1) > 0$, la raíz está en $[x_1, b_1]$.
-  \item Si $f(x_1) < 0$, la raíz está en $[a_1, x_1]$.
-\end{itemize}
-También podemos obtener la misma conclusión de la siguiente manera,
-\begin{itemize}
-  \item \(f(x_1)\cdot f(b_1) < 0 \quad \rightarrow \quad [x_1,b_1]\) o bien
-  \item \(f(a_1)\cdot f(x_1) < 0 \quad \rightarrow \quad [a_1,x_1]\)
-\end{itemize}
-Viendo el gráfico, parece que $f(x_1) > 0$, por lo que la raíz está en $[x_1, b_1]$.
-Definimos el nuevo intervalo:
-\[
-  [a_2, b_2] = [x_1, b_1]
-\]
-
-\noindent\textit{3. Segundo punto medio}
-
-Calculamos:
-\[
-  x_2 = \frac{a_2 + b_2}{2}
-\]
-En el gráfico, marcamos ahora $x_2$.
-\begin{center}
-  \begin{tikzpicture}
-    \draw (3.5,1) node {$f(x)$};
-    \draw [->,gray] (0,0) -- (6.25,0) node [below] {\small $x$};
-    \draw [semithick, red] 
-       (0,1) to [out=-5,in=145] (6,-1); 
-    \draw [dashed, gray] (0,0) to (0,1);
-    \draw [dashed, gray] (6,0) to (6,-1);
-    \fill (4.31,0) circle (1.6pt) node [below] {$\alpha$};
-    \fill (0,0) circle (1.6pt) node [below] {$a$};
-    \fill (6,0) circle (1.6pt) node [above] {$b$};
-    \fill (3,0) circle (1.6pt) node [below] {$a_2=a_3$};
-    \fill (4.5,0) circle (1.6pt) node [above right] {$x_2=b_3$};
-  \end{tikzpicture}
-\end{center}
-Evaluamos $f(x_2)$:
-\begin{itemize}
-  \item Si $f(x_2) > 0$, la raíz está en $[x_2, b_2]$.
-  \item Si $f(x_2) < 0$, la raíz está en $[a_2, x_2]$.
-\end{itemize}
-Viendo el dibujo, parece que $f(x_2) < 0$, entonces la raíz está entre $x_1$ y $x_2$:
-\[
-  [a_3, b_3] = [a_2, x_2]
-\]
-
-\noindent\textit{4. Se repite el proceso}
-
-Se calcula el nuevo punto medio del intervalo $[a_3, b_3]$, y así sucesivamente, hasta que el intervalo $[a_n, b_n]$ sea tan pequeño que la raíz $\alpha$ esté aproximada con la precisión deseada.
-
-La precisión o el error \(\varepsilon_n\) asociado a cada iteración se puede calcular de la siguiente manera:
-\[
-  \varepsilon_n = \frac{b_n-a_n}{2}
-\]
-\end{example}
-
-\subsubsection*{Convergencia del método}
-
-A continuación demostrará que si $f$ es una función continua en el intervalo $[a,b]$ y tiene una raíz en dicho intervalo, entonces el método de bisección genera una sucesión convergente $\{x_n\}$.
-
-%---------------------------------------------
-% Longitud del intervalo en la iteración n
-%---------------------------------------------
-\begin{proposition}[Reducción geométrica del intervalo]
-Sea $f$ continua en $[a_1,b_1]$ y supongamos $f(a_1)f(b_1)<0$.
-Construyamos recursivamente los intervalos $[a_n,b_n]$ del método de bisección:
-en el paso $n$, definimos
-\[
-x_n = \frac{a_n + b_n}{2},
-\]
-y tomamos como $[a_{n+1},b_{n+1}]$ aquel subintervalo de $[a_n,b_n]$
-(en concreto, $[a_n,x_n]$ o $[x_n,b_n]$) en el que $f$ cambia de signo.
-Entonces, para todo $n \geqslant 1$ se cumple
-\[
-b_n - a_n \;=\; \frac{b_1 - a_1}{2^{\,n-1}}.
+b_n - a_n = \frac{b_1 - a_1}{2^{n-1}}
 \]
 \end{proposition}
 
 \begin{proof}
-Para $n=1$ la igualdad es trivial:
-$b_1-a_1 = (b_1-a_1)/2^{\,0}$.
-
-Supongamos que la fórmula vale para algún $k > 1$, es decir
-\[
-b_k - a_k = \frac{b_1 - a_1}{2^{\,k-1}}.
-\]
-En la iteración $k$, el punto medio es
-$x_k = \dfrac{a_k + b_k}{2}$,
-y por construcción el siguiente intervalo $[a_{k+1},b_{k+1}]$
-es una de las dos mitades: o bien $[a_k,x_k]$ o bien $[x_k,b_k]$.
-En cualquier caso,
-\[
-b_{k+1} - a_{k+1} = \frac{b_k - a_k}{2}.
-\]
-Sustituyendo la hipótesis inductiva,
-\[
-b_{k+1} - a_{k+1}
-= \frac{1}{2}\,\frac{b_1 - a_1}{2^{\,k-1}}
-= \frac{b_1 - a_1}{2^{\,k}}.
-\]
-Esto establece la fórmula para $k+1$.
-Por inducción, la igualdad vale para todo $n\geqslant 1$.
+Para $n=1$, la longitud es $b_1 - a_1$. En cada iteración siguiente, el algoritmo selecciona una de las mitades, por lo que $b_{n+1} - a_{n+1} = \frac{1}{2}(b_n - a_n)$. Por inducción, se obtiene la fórmula geométrica planteada.
 \end{proof}
 
-Una consecuencia directa de esto es, como \(0 \leq \lvert x_n - \alpha \rvert \leq \frac{b_n - a_n}{2} = \frac{b_1 - a_1}{2^n}\) para todo \(n > 1\), entonces \(\lim_{n \to \infty} \frac{b_1-a_1}{2^n}=0\), es decir, la sucesión \(\{x_n\}\) converge a la raíz \(\alpha\), lo que significa que el método de Bisección \emph{siempre converge}.
+Como consecuencia, y dado que la raíz $\alpha$ siempre está contenida en el intervalo actual, el error absoluto en la iteración $n$ (al tomar $x_n$ como aproximación) está acotado por:
+\begin{equation}
+    |x_n - \alpha| \le \frac{b_n - a_n}{2} = \frac{b_1 - a_1}{2^n}
+\end{equation}
 
-%---------------------------------------------
-% Cota de error para el punto medio
-%---------------------------------------------
-\begin{corollary}[Cota de error del punto medio en bisección]
-Sea $\alpha$ una raíz de $f$ en $[a_1,b_1]$ (garantizada por $f(a_1)f(b_1)<0$
-y continuidad). En la iteración $n$, el aproximante de bisección es
+Esto demuestra que el método de bisección \textbf{siempre converge} (la cota de error tiende a 0 cuando $n \to \infty$), aunque lo hace linealmente (más lento que Newton-Raphson).
+
+\begin{note}
+Para asegurar un error menor a $\varepsilon$, el número mínimo de iteraciones $n$ necesario es:
+\[ n \ge \log_2\left(\frac{b_1 - a_1}{\varepsilon}\right) \]
+\end{note}
+
+\begin{example}
+Supongamos una función continua con $f(a) > 0$ y $f(b) < 0$. A continuación se visualizan las tres primeras iteraciones del algoritmo. Note cómo el intervalo de búsqueda (marcado por los puntos extremos) se reduce a la mitad en cada paso, "encerrando" a la raíz $\alpha$.
+
+\begin{center}
+    % PRIMERA ITERACIÓN
+    \begin{minipage}[b]{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.5, transform shape]
+        \draw (3.5,1) node {\large $f(x)$};
+        \draw [->,gray] (0,0) -- (6.25,0) node [below] {\large $x$};
+        \draw [semithick, red] (0,1) to [out=-5,in=145] (6,-1); 
+        \draw [dashed, gray] (0,0) to (0,1);
+        \draw [dashed, gray] (6,0) to (6,-1);
+        \fill (4.31,0) circle (3pt) node [above] {\large $\alpha$};
+        \fill (0,0) circle (3pt) node [below] {\large $a_1$};
+        \fill (6,0) circle (3pt) node [above] {\large $b_1$};
+    \end{tikzpicture}
+    \captionof*{figure}{\small \textbf{Paso 1:} Intervalo inicial $[a_1, b_1]$.}
+    \end{minipage}
+    \hfill
+    % SEGUNDA ITERACIÓN
+    \begin{minipage}[b]{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.5, transform shape]
+        \draw (3.5,1) node {\large $f(x)$};
+        \draw [->,gray] (0,0) -- (6.25,0) node [below] {\large $x$};
+        \draw [semithick, red] (0,1) to [out=-5,in=145] (6,-1); 
+        \draw [dashed, gray] (0,0) to (0,1);
+        \draw [dashed, gray] (6,0) to (6,-1);
+        \fill (4.31,0) circle (3pt) node [above] {\large $\alpha$};
+        \fill (0,0) circle (3pt) node [below] {\large $a$};
+        \fill (6,0) circle (3pt) node [above] {\large $b$};
+        \fill[blue] (3,0) circle (3pt) node [below] {\large $x_1$};
+    \end{tikzpicture}
+    \captionof*{figure}{\small \textbf{Paso 2:} $x_1$ es punto medio. Como $f(x_1)>0$, la raíz está a la derecha.}
+    \end{minipage}
+    \hfill
+    % TERCERA ITERACIÓN
+    \begin{minipage}[b]{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.5, transform shape]
+        \draw (3.5,1) node {\large $f(x)$};
+        \draw [->,gray] (0,0) -- (6.25,0) node [below] {\large $x$};
+        \draw [semithick, red] (0,1) to [out=-5,in=145] (6,-1); 
+        \draw [dashed, gray] (0,0) to (0,1);
+        \draw [dashed, gray] (6,0) to (6,-1);
+        \fill (4.31,0) circle (3pt) node [below] {\large $\alpha$};
+        \fill (0,0) circle (3pt) node [below] {\large $a$};
+        \fill (6,0) circle (3pt) node [above] {\large $b$};
+        \fill (3,0) circle (3pt) node [below] {\large $a_2$}; % Nuevo a
+        \fill[blue] (4.5,0) circle (3pt) node [above right] {\large $x_2$};
+    \end{tikzpicture}
+    \captionof*{figure}{\small \textbf{Paso 3:} Nuevo intervalo $[x_1, b_1]$. Se calcula $x_2$.}
+    \end{minipage}
+\end{center}
+
+\noindent En el \textbf{Paso 2}, observamos que $f(x_1) > 0$. Como buscamos el cambio de signo y sabemos que $f(b_1) < 0$, el nuevo intervalo de búsqueda se define como $[a_2, b_2] = [x_1, b_1]$.
+En el \textbf{Paso 3}, repetimos el procedimiento calculando $x_2$. Al ser $f(x_2) < 0$, la raíz debe encontrarse en $[a_2, x_2]$.
+\end{example}
+
+\subsubsection{Método de la Posición Falsa (Regula Falsi)}
+
+El método de la Posición Falsa es una técnica iterativa para encontrar una raíz de una función continua $f \in C([a,b])$ tal que $f(a) \cdot f(b) < 0$. A diferencia del método de Bisección, que divide el intervalo ciegamente a la mitad, este método utiliza una interpolación lineal para estimar la posición de la raíz.
+
+La aproximación $x_n$ se define como la intersección con el eje $x$ de la recta secante que une los puntos $(a, f(a))$ y $(b, f(b))$.
+
+\subsubsection*{Deducción de la Fórmula}
+La ecuación de la recta secante que pasa por los puntos $(a,f(a))$ y $(b,f(b))$ es:
 \[
-x_n = \frac{a_n + b_n}{2}.
+y - f(a) = \frac{f(b) - f(a)}{b - a} (x - a)
 \]
-Entonces
+Buscamos el valor $x$ tal que $y=0$ (la intersección con el eje de abscisas). Sustituyendo y despejando:
 \[
-|x_n - \alpha| \;\le\; \frac{b_n - a_n}{2}
-= \frac{1}{2}\,\frac{b_1 - a_1}{2^{\,n-1}}
-= \frac{b_1 - a_1}{2^{\,n}}.
+-f(a) = \frac{f(b) - f(a)}{b - a} (x - a) \quad \Rightarrow \quad x = a - f(a) \cdot \frac{b - a}{f(b) - f(a)}
 \]
-\end{corollary}
+Lo que nos da la fórmula de recurrencia:
+\begin{equation}
+    \boxed{x_n = \frac{a_n f(b_n) - b_n f(a_n)}{f(b_n) - f(a_n)}}
+\end{equation}
 
-\begin{proof}
-Como $\alpha \in [a_n,b_n]$, la distancia de $\alpha$ al punto medio
-no puede exceder la mitad de la longitud del intervalo:
-$|x_n - \alpha| \le (b_n - a_n)/2$.
-El resultado sigue sustituyendo la expresión del Proposición anterior.
-\end{proof}
+\subsubsection*{Convergencia y Criterio de Parada}
+Aunque este método suele converger más rápido que el de bisección, tiene una desventaja teórica conocida como el \textit{extremo fijo}. Si la función es cóncava o convexa en el intervalo, uno de los extremos tiende a permanecer inmóvil, lo que hace que la longitud del intervalo $(b_n - a_n)$ no tienda a cero rápidamente.
 
-%---------------------------------------------
-% Consecuencia práctica: criterio de parada
-%---------------------------------------------
-\begin{remark}[Criterio de parada]
-Si se desea asegurar un error no mayor que $\varepsilon>0$
-(es decir, $|x_n-\alpha|\le \varepsilon$),
-basta pedir
-\[
-\frac{b_1 - a_1}{2^{\,n}} \le \varepsilon
-\quad\Longleftrightarrow\quad
-n \ge \log_2\!\left(\frac{b_1 - a_1}{\varepsilon}\right).
-\]
-En la práctica se toma $n = \left\lceil \log_2\!\big((b_1-a_1)/\varepsilon\big) \right\rceil$\footnote{$\lceil ~ \rceil$: significa que al menos, se toman $n$ iteraciones}.
-\end{remark}
-
-\subsubsection{Método de la Posición Falsa}
-
-El método de la posición falsa, también llamado regula falsi o método de las cuerdas, es un método numérico para encontrar una raíz de una función continua $f(x)$ en un intervalo $[a,b]$, cuando $f(a)$ y $f(b)$ tienen signos opuestos ($f(a)f(b) < 0$) (igual que en el método anterior).
-
-Es similar al método de Bisección, pero en lugar de usar el punto medio, utiliza una interpolación lineal entre los extremos para aproximar mejor la raíz. La idea del método es la siguiente:
+Por tanto, el criterio de parada \textbf{no} debe ser la longitud del intervalo, sino:
 \begin{enumerate}
-  \item Consideremos el intervalo inicial $[a,b]$ con $f(a) < 0$ y $f(b) > 0$.
-  \item Trazamos la recta (la ``cuerda'') que une los puntos $(a, f(a))$ y $(b, f(b))$ en el plano.
-  \item Calculamos la intersección $x_1$ de esta recta con el eje $x$; esa será nuestra primera aproximación de la raíz.
-\end{enumerate}
-En otras palabras, empezamos tomando \(a_1=a,b_1=b\) y encontramos la primera aproximación de la raíz, \(x_1\), como la intersección con el eje \(x\), de la recta secante a la curva que pasa por los puntos \((a_1,f(a_1))\) y \((b_1,f(b_1)))\). Esto se hace usando la siguiente formula:
-\[
-  x_1 = a_1 - \frac{(b_1-a_1)f(a_1)}{f(b_1)-f(a_1)} = \frac{a_1f(b_1)-b_1f(a_1)}{f(b_1) -f(a_1)}
-\]
-Más adelante veremos de donde sale esta fórmula. Ahora, si \(f(x_1)=0\), entonces \(\alpha = x_1\) y el proceso termina.
-
-Si \(f(a_1)f(x_1)<0\) entonces \(\alpha \in (a_1,x_1)\) y tomamos \(a_2=a_1,b_2=x_1\), de lo contrario tomamos \(a_2=x_1, b_2=b_1\).
-
-Aplicamos nuevamente el proceso anterior al intervalo \([a_2,b_2]\), es decir, hacemos:
-\[
-  x_2 = a_2 - \frac{(b_2-a_2)f(a_2)}{f(b_2)-f(a_2)}
-\]
-Después de la \((n-1)\)-ésima iteración, tenemos \(\alpha \in (a_n,b_n)\) y tomamos:
-\begin{equation*}
-  \boxed{x_n = a_n - \frac{(b_n-a_n)f(a_n)}{f(b_n)-f(a_n)}=\frac{a_nf(b_n)-b_nf(a_n)}{f(b_n)-f(a_n)}}
-\end{equation*}
-Observe que en el denominador de la expresión anterior nunca se resta, pues \(f(a_n)f(b_n)<0\).
-\begin{figure}[ht]
-  \centering
-  \begin{tikzpicture}
-    \draw (2.6,-1) node {$f(x)$};
-    \draw [->,gray] (0,0) -- (6.25,0) node [right] {\small $x$};
-    \draw [semithick, red] 
-       (0,-1) to [out=5,in=-135] (6,2.5); 
-    \draw [dashed, gray] (0,0) to (0,-1);
-    \draw [dashed, gray] (6,0) to (6,2.5);
-    \fill (3.1,0) circle (1.6pt) node [below] {$\alpha$};
-    \fill (0,0) circle (1.6pt) node [above] {$a=a_1$};
-    \fill (6,0) circle (1.6pt) node [below] {$b=b_1$};
-    \draw [dashed, blue] (0,-1) to (6,2.5);
-    \draw [dashed, gray] (1.7,0) to (1.7,-0.65);
-    \fill (1.7,0) circle (1.6pt) node [above] {$x_1$}; 
-    \draw [dashed, teal] (1.7,-0.65) to (6,2.5);
-    \fill (2.6,0) circle (1.6pt) node [above] {$x_2$}; 
-  \end{tikzpicture}
-\end{figure}
-
-Este método tiene la desventaja, con respecto al método de Bisección, que la longitud del subintervalo que contiene a la raíz en general no tiende a cero, porque la mayoría de las gráficas de las funciones son cóncavas (hacia arriba o hacia abajo) en la vecindad de la raíz, lo que hace que uno de los extremos de los subintervalos se aproxime a la raíz, mientras que el otro permanece fijo.
-
-\subsubsection*{Error del método}
-
-Por lo anterior, la longitud del subintervalo \([a_n,b_n]\) no puede tomarse como un criterio de aproximación a la raíz; se requiere una tolerancia en el valor de la función en la aproximación \(x_n\), es decir, \(\lvert f(x_n) \rvert < \varepsilon\) o \(\lvert x_n - x_{n-1}\rvert < \varepsilon\) para alguna tolerancia \(\varepsilon> 0\) previamente escogida. El procedimiento termina cuando se alcance la tolerancia o un número máximo de iteraciones previamente establecido. 
-
-\subsubsection*{Deducción de la ecuación de recurrencia}
-
-La ecuación de la recta entre los puntos $(a,f(a))$ y $(b,f(b))$ es:
-$$
-y = f(a) + \frac{f(b) - f(a)}{b-a} (x-a)
-$$
-La intersección con el eje $x$ se da cuando $y = 0$. Resolviendo para $x$, obtenemos:
-\begin{align*} 
-  0 &= f(a)+\frac{f(b)-f(a)}{b-a} (x-a)\\ 
-  -f(a)\frac{b-a}{f(b)-f(a)} &= x-a\\ 
-  x &= a - \frac{f(a)(b-a)}{f(b) - f(a)}
-\end{align*}
-
-Esta expresión es simétrica; también se puede escribir con $b$:
-\[
-  x_n = b - \frac{f(b)(b-a)}{f(b)-f(a)}
-\]
-
-\subsubsection*{Procedimiento de las iteraciones}
-
-\begin{enumerate}
-  \item Calculamos $x_1$ con la fórmula anterior.
-  \item Evaluamos $f(x_1)$.
-    \begin{itemize}
-      \item Si $f(x_1)=0$, encontramos la raíz exacta.
-      \item Si $f(x_1)$ tiene el mismo signo que $f(a)$, reemplazamos $a = x_1$.
-      \item Si $f(x_1)$ tiene el mismo signo que $f(b)$, reemplazamos $b = x_1$.
-    \end{itemize}
-  \item Calculamos $x_2$ con el nuevo intervalo $[a,b]$ y repetimos.
+    \item Error en la imagen: $|f(x_n)| < \varepsilon$.
+    \item Error en el paso: $|x_n - x_{n-1}| < \varepsilon$.
 \end{enumerate}
 
 \begin{example}
-Queremos resolver $f(x) = x^2 - 4 = 0$ en $[1,3]$.
+Queremos hallar la raíz de $f(x) = x^2 - 4$ en el intervalo $[1, 3]$. Sabemos que $f(1) = -3$ y $f(3) = 5$.
 
-1. Valores \(f(1) = -3, \quad f(3) = 5\).
-
-2. Primera aproximación:
-
-\begin{align*}
-  x_1 &= 3 - \frac{f(3)(3-1)}{f(3) - f(1)}\\
-      &= 3 - \frac{5 \cdot 2}{5 - (-3)}\\
-      &= 3 - \frac{10}{8}\\
-      &= 1.75.
-\end{align*}
-Como $f(1.75) < 0$, reemplazamos $a = 1.75$.
-
-3. Segunda aproximación: \(x_2 = 3 - \frac{f(3)(3-1.75)}{f(3) - f(1.75)}\). Y continuamos.
+\vspace{0.5em}
+\noindent
+\begin{minipage}{0.45\textwidth}
+    \textbf{Iteración 1:}
+    Calculamos la intersección de la secante:
+    \[
+    x_1 = 3 - \frac{5(3-1)}{5 - (-3)} = 3 - \frac{10}{8} = 1.75
+    \]
+    Evaluamos $f(1.75) \approx -0.937$.
+    Como $f(1.75) \cdot f(3) < 0$, la raíz está en $[1.75, 3]$.
+    El extremo izquierdo se mueve ($a \leftarrow 1.75$).
+    
+    \vspace{0.5em}
+    \textbf{Iteración 2:}
+    Nueva secante entre $1.75$ y $3$:
+    \[
+    x_2 = 3 - \frac{5(3-1.75)}{5 - (-0.937)} \approx 1.947
+    \]
+    Notamos cómo $x$ se acerca a la raíz real ($\alpha=2$).
+\end{minipage}
+\hfill
+\begin{minipage}{0.5\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.7, transform shape]
+        \draw (2.6,3) node {\large $f(x)$};
+        \draw [->,gray] (0,0) -- (6.25,0) node [right] {\large $x$};
+        
+        % Curva
+        \draw [semithick, red] (0,-1) to [out=5,in=-135] (6,2.5); 
+        
+        % Límites iniciales
+        \draw [dashed, gray] (0,0) to (0,-1);
+        \draw [dashed, gray] (6,0) to (6,2.5);
+        \fill (3.1,0) circle (2pt) node [below] {\large $\alpha$};
+        \fill (0,0) circle (2pt) node [above] {\large $a_1$};
+        \fill (6,0) circle (2pt) node [below] {\large $b_1$};
+        
+        % Secante 1 (Azul)
+        \draw [densely dashed, blue] (0,-1) to (6,2.5);
+        \fill[blue] (1.7,0) circle (2pt) node [above left] {\large $x_1$}; 
+        \draw [dotted, blue] (1.7,0) -- (1.7,-0.65); % Proyección a la curva
+        
+        % Secante 2 (Verde azulado)
+        % Imaginamos el punto en la curva para x1 aprox en (1.7, -0.65)
+        \draw [densely dashed, teal] (1.7,-0.65) to (6,2.5);
+        \fill[teal] (2.6,0) circle (2pt) node [above left] {\large $x_2$}; 
+    \end{tikzpicture}
+    \captionof*{figure}{\small Representación geométrica: Nótese como el extremo $b_1$ permanece fijo mientras $a_n$ avanza hacia la raíz.}
+\end{minipage}
 \end{example}
