@@ -1,0 +1,58 @@
+\section{Error en la interpolación}
+
+Dada una función $f(x)$ y un polinomio interpolante $P(x)$ que pasa por los puntos $(x_0,f(x_0))$, $(x_1,f(x_1)),\dots$, $(x_n,f(x_n))$. Ambas funciones no serán idénticas (a menos que $f(x)$ sea un polinomio de grado $\leqslant n$), por lo que aparecerán diferencias cuando $x$ tome un valor distinto cualquiera de los puntos interpolantes. Así, el error de aproximación puede ser calculado como
+\begin{equation}\label{eq:error_de_interpolacion}
+  E(x)=f(x)-P(x)
+\end{equation}
+Ya que $P(x)$ es igual a $f(x)$ para los $n+1$ puntos interpolantes, entonces $E(x)$ será nula para estos $n+1$ puntos, de modo que podemos expresar al error como un polinomio de grado $n+1$ de la forma 
+\begin{equation}\label{eq:error_de_interpolacion_expresado_de_forma_polinomica}
+  E(x)=(x-x_0)(x-x_1)(x-x_2)\cdots(x-x_n) g(x)
+\end{equation}
+Donde $g(x)$ es un factor de corrección a determinar, tal que garantiza $E(x)=f(x)-P(x)$. De las igualdades \eqref{eq:error_de_interpolacion} y \eqref{eq:error_de_interpolacion_expresado_de_forma_polinomica}, se tiene:
+\begin{gather}
+  0 = f(x)-P(x)-E(x) \notag\\ 
+  0 = f(x)-P(x)-(x-x_0)(x-x_1)\cdots(x-x_n) \label{eq:funcion_de_error_g}
+\end{gather}
+Definimos la función auxiliar $w(t)$ como
+$$
+w(t)=f(t)-P(t)-(t-x_0)(t-x_1)\cdots(t-x_n)g(x)
+$$
+donde $t$ es la variable y $x$ un valor fijo. Esta función será cero cuando $t$ sea cualquiera de los $n+1$ puntos interpolantes. Y también será cero cuando $t=x$ ya que $w$ tomará la forma de la igualdad \eqref{eq:funcion_de_error_g}. Entonces, $w(t)$ tiene $n+2$ raíces.
+
+La derivada $w'(t)$ tendrá una raíz entre cada par de raíces de $w(t)$, por lo que tendrá $n+1$ raíces. De forma análoga, la segunda derivada $w''(t)$ tendrá una raíz entre cada par de raíces de $w'(t)$, por lo que tendrá $n$ raíces. Así cada derivada tendrá una raíz menos que la anterior; hasta llegar a la derivada $n+1$, la cual tendrá solo una raíz que denominamos $\xi$, en algún punto del intervalo que tiene $x_0,x_1$ o $x$ como límite $([x_0,x_1]$, $[x,x_1]$ o $[x_0,x])$
+$$
+w^{(n+1)}(\xi) = 0
+$$
+Operamos la derivada $n+1$ de la definición de $w(t)$,
+\begin{align*}
+  w^{(n+1)}(\xi)&=\frac{d^{n+1}}{dt^{n+1}}[f(t)-P(t)-(t-x_0)\cdots(t-x_n)g(x)] \\ 
+  w^{(n+1)}(\xi)&=\frac{d^{n+1}}{dt^{n+1}}[f(t)]-\frac{d^{n+1}}{dt^{n+1}}[P(t)]-\frac{d^{n+1}}{dt^{n+1}}[(t-x_0)\cdots(t-x_n)g(x)] \\ 
+\end{align*}
+Ya que $P(t)$ es un polinomio de grado $n$, su derivada $(n+1)$ es cero. Y, ya que $(t-x_0)\cdots(t-x_n)g(x)$ es un polinomio de grado $n+1$ es una constante, cuyo valor es igual a $g(x)(n+1)!$.
+
+Entonces, la derivada $n+1$ de $w(t)$ es:
+\begin{equation}\label{eq:expresion_de_funcion_auxiliar_de_error}
+  0=f^{(n+1)}(\xi)-0-g(x)(n+1)!
+\end{equation}
+\begin{note}
+  El teorema de Rolle establece que si una función diferenciable se anula en dos puntos distintos, su derivada debe anularse en al menos un punto entre ellos. Esto, aplicado a $w(t)$ resulta en que $w^{(n+1)}$ tiene solo un punto donde se anula, y lo hemos llamado $\xi$. Por tanto, $w^{(n+1)}(\xi)=0$.
+\end{note}
+A partir de \eqref{eq:expresion_de_funcion_auxiliar_de_error}, es posible despejar $g(x)$:
+\begin{gather*}
+  (n+1)!g(x)=f^{(n+1)}(\xi) \\ 
+  g(x)=\frac{f^{(n+1)(\xi)}}{(n+1)!}
+\end{gather*}
+con esto, el error queda expresado como:
+\begin{gather*}
+  E(x)=(x-x_0)(x-x_1)\cdots(x-x_n)g(x) \\ 
+  E(x)=(x-x_0)(x-x_1)\cdots(x-x_n)\frac{f^{(n+1)}(\xi)}{(n+1)!}
+\end{gather*}
+
+Ya que determinar con exactitud $\xi$ puede ser complicado, usualmente se utiliza el máximo valor que $\frac{f^{(n+1)}(\xi)}{(n+1)!}$ toma en el intervalo $(x_0,x_n)$, representado como $M$.
+$$
+\forall t \in(x_0,x_n)\qquad M\geqslant\frac{f^{(n+1)}(t)}{(n+1)!}
+$$
+De modo que el error queda finalmente expresado como:
+$$
+E(x)=(x-x_0)\cdots(x-x_n)\frac{M}{(n+1)!}
+$$

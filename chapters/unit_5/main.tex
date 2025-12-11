@@ -2,7 +2,7 @@
 
 La interpolación es una técnica de aproximación que permite construir funciones que coinciden exactamente con un conjunto discreto de datos conocidos, y permiten estimar valores intermedios entre ellos. 
 
-Dado un conjunto de puntos:
+Dado un conjunto de $n+1$ puntos:
 \begin{center}
   \begin{tabular}{c|ccccccc}
     $x_i$ & $x_0$ & $x_1$ & $x_2$ & $x_3$ & $\cdots$ & $x_{n-1}$ & $x_n$ \\ 
@@ -10,9 +10,9 @@ Dado un conjunto de puntos:
     $f(x_i)$ & $f(x_0)$ & $f(x_1)$ & $f(x_2)$ & $f(x_3)$ & $\cdots$ & $f(x_{n-1})$ & $f(x_n)$
   \end{tabular}
 \end{center}
-Llamamos \(f(x)\) a la función dada (cuyas imágenes son las de la tabla), se buscará una función \(P(x)\) llamada función interpolante que pase exactamente por los puntos dados.
+Llamamos \(f(x)\) a la función desconocida o a la que nos queremos aproximar (cuyas imágenes son las de la tabla), se buscará una función \(P(x)\) llamada función interpolante que pase exactamente por los puntos dados.
 
-Por ejemplo, consideremos los siguientes puntos:
+Por ejemplo, consideremos los siguientes cinco puntos:
 \begin{center}
   \begin{tabular}{c|ccccc}
     $x_i$ & $x_0$ & $x_1$ & $x_2$ & $x_3$ & $x_4$ \\ 
@@ -23,12 +23,11 @@ Por ejemplo, consideremos los siguientes puntos:
 
 \input{chapters/unit_5/graphics/ej_funcion_interpolante.tex}
 
-En la figura \ref{fig:interpolacion_ejemplo} puede verse claramente que interpolar no es lo mismo que aproximar. Cuando uno interpola un conjunto dado de puntos, puede notar que la función interpolante $P(x)$ pasará por los puntos dato, mientras que cuando uno aproxima, no necesariamente la función aproximante pasa por los puntos dados, sinó lo más cercano posible en base a un criterio determinado. Por ejemplo, como vimos en la sección \ref{sec:minimos_cuadrados} (aproximación por mínimos cuadrados) realizabamos aproximaciones tanto a funciones en algún intervalo como a conjuntos de puntos.
-
-\subsection*{Ejemplo de interpolación}
+En la figura \ref{fig:interpolacion_ejemplo} puede verse claramente que interpolar no es lo mismo que aproximar. Cuando uno interpola un conjunto dado de puntos, puede notar que la función interpolante $P(x)$ pasará por los puntos dato, mientras que cuando uno aproxima, no necesariamente la función aproximante pasa por los puntos dados, sino lo más cercano posible en base a un criterio determinado. Por ejemplo, como vimos en la sección \ref{sec:minimos_cuadrados} (aproximación por mínimos cuadrados) realizabamos aproximaciones tanto a funciones en algún intervalo como a conjuntos de puntos.
 
 Para aclarar más el tema y poder introducirnos a la interpolación lineal, realizaremos un sencillo ejemplo.
 
+\begin{example}
 Consideremos la siguiente tabla de valores:
 \begin{center}
   \begin{tabular}{c|cccc}
@@ -40,167 +39,38 @@ Consideremos la siguiente tabla de valores:
 ¿Qué funciones pueden cumplir con \(P(x_i)=f(x_i)\)? Bueno, pues veamos algunos posibles casos. 
 \begin{itemize}
   \item El caso más sencillo es el de la función identidad: \(P_1(x)=x\),
-  \item otro caso que cumple dicha condición es: \(P_2(x)=x+sen(2\pi x)\),
+  \item otro caso que cumple dicha condición es: \(P_2(x)=x+\sin(2\pi x)\),
   \item otra función es: \(P_3(x) = x - x^2 \cdot (1-cos(2\pi x))\),
-  \item y por otro lado podemos verificar que \(P_4(x) = x^4-6x^3+11x^2-5x\) también pasa por todos los puntos.
+  \item \(P_4(x) = x^4-6x^3+11x^2-5x\) también pasa por todos los puntos.
 \end{itemize}
 La figura \ref{fig:comparacion-polinomios} muestra gráficamente cada una de las funciones y el conjunto de puntos inicial. Ahí se presenta una clara comparación entre cada función interpolante.
-
 \input{chapters/unit_5/graphics/4_interpolation_functions.tex}
+Existen infinitas funciones que pasan por los puntos dados, y por cualquier conjunto de puntos dados.
+\end{example}
 
-\noindent y así podríamos continuar encontrando tantas funciones como deseemos. Existen infinitas funciones que pasan por los puntos dados, y por cualquier conjunto de puntos dados.
-
-\subsection*{¿Cuál de todas me conviene elegir?}
-
-Todo depende de las siguientes cuestiones:
-\begin{itemize}
-  \item Los puntos son o no equidistantes
-  \item Se dispone de una tabla de coeficientes interpolantes
-  \item En qué parte del intervalo se realizará la interpolación
-  \item Cuál es la precisión deseada.
-\end{itemize}
-sin embargo, es tentador elegir la primera función (\(P_1(x)=x\)), ya que es muy cómodo y sencillo trabajar con ella.
-
-En general se desea trabajar con funciones cómodas, de curvas suaves, sin discontinuidades y de expresión analítica conocida. Las más sencillas que cumplen con lo expuesto son las \textbf{polinómicas}. Y además, vamos a optar por el polinomio de \textbf{menor grado} que pase por dichos puntos.
-
-\section{Existencia y unicidad del polinomio interpolante}
+\section{Unicidad del polinomio interpolante}
 
 \begin{proposition}[Teorema de Lagrange]\label{prop:lagrange}
-  Dado un conjunto 
+  Dado un conjunto $S$ de \(n+1\) puntos en \([a,b]\), entonces existe un único polinomio de grado menor o igual a $n$ que interpola a \(f\) en \([a,b]\).
   \[
-    \left\{(x_0,f(x_0)),(x_1,f(x_1)),\cdots,(x_n,f(x_n))\right\}
+    S=\left\{(x_0,f(x_0)),(x_1,f(x_1)),\cdots,(x_n,f(x_n))\right\}
   \] 
-  de \(n+1\) puntos en \([a;b]\), entonces existe un \hl{único} polinomio de \textbf{grado menor o igual a \textit{n}} que interpola a \(f\) en \([a;b]\). 
 \end{proposition}
 
-Lo que la proposición \ref{prop:lagrange} nos dice es que, por ejemplo si tenemos un conjunto de \textbf{cuatro} puntos, entonces existe un único polinomio de grado menor o igual a \textbf{tres} que pasa por todos ellos (es decir interpola los puntos).
-
 \begin{proof}
-  Definimos el siguiente conjunto de polinomios \(t_k(x)\):
-  \[
-    t_k(x) = (x-x_0) (x-x_1) ~ \cdots ~ (x-x_{k-1}) (x-x_{k+1}) ~ \cdots ~ (x-x_n)
-  \]
-  donde \(k\in \mathbb{N}\).
-
-  Observamos que: i) los valores \(x_0,x_1,\cdots\) son valores conocidos (valor $x$ de cada punto), y ii) el valor \(x_k\) no está presente en el polinomio $t_k$, es decir no hay un factor \((x-x_k)\) en el polinomio.
-
-  Como planteamos \(n+1\) puntos, y el punto \(x_k\) no está presente, habrán \(n\) factores del tipo \((x-x_i)\) con \(i\neq k\). Esto implica que el polinomio resultante será, también, de grado \(n\).
-
-  Cada uno de los factores del polinomio nos está indicando los ceros o raices del mismo, de modo que:
-  \[
-    t_k(x_i) = 0 \qquad \forall i \neq k
-  \]
-  Es decir, un polinomio como \(x^2 - 4x + 3\) se puede escribir como \((x-1)(x-3)\). Entonces, por como hemos escrito a \(t_k\), tenemos explícitas todas sus raíces.
-
-  Además, como un polinomio de grado \(n\) tiene a lo sumo \(n\) raices, entonces podemos asegurar que \(t_k(x_k)\neq 0\) 
-
-  Entonces, los polinomios \(t_k\) serán:
-  \begin{align*}
-    t_0(x) &= (x-x_1) (x-x_2) ~ \cdots ~ (x-x_n) \\
-    t_1(x) &= (x-x_0) (x-x_2) ~ \cdots ~ (x-x_n) \\
-           &\vdots \\ 
-    t_{n-1}(x) &= (x-x_0)(x-x_1) ~ \cdots ~ (x-x_{n-2})(x-x_n)\\ 
-    t_n(x) &= (x-x_0)(x-x_1) ~ \cdots ~ (x-x_{n-1})
-  \end{align*}
-
-  \vspace{0.3em}
-
-  Definimos ahora otro conjunto de polinomios de la siguiente manera:
-  \[
-    L_k(x) = \frac{t_k(x)}{t_k(x_k)}
-  \]
-  es decir, como el cociente entre el polinomio $t_k$ y la imagen $t_k(x_k)$.
-
-  Al desarrollar algunos obtenemos:
-  \begin{align*}
-    L_0(x) &= \frac{(x-x_1) (x-x_2) ~ \cdots ~ (x-x_n)}{t_0(x_0)} \\ 
-    L_1(x) &= \frac{(x-x_0) (x-x_2) ~ \cdots ~ (x-x_n)}{t_1(x_1)} \\ 
-           &\vdots \\ 
-    L_{n-1}(x) &= \frac{(x-x_0)(x-x_1) ~ \cdots ~ (x-x_{n-2})(x-x_n)}{t_{n-1}(x_{n-1})} \\ 
-    L_{n}(x) &= \frac{(x-x_0)(x-x_1) ~ \cdots ~ (x-x_{n-2})(x-x_{n-1})}{t_n(x_n)} 
-  \end{align*}
-  Si observamos bien, vemos que \(t_k(x_k)\) es solo una constante, entonces los polinomios \(L_k(x)\) no son más que los polinomios \(t_k(x)\) multiplicados por una constante. Esto significa que: i) tienen las mismas raices, ii) son del mismo grado y iii) si $x=x_k$ tendremos que $t_k(x_k)/t_k(x_k)=1$. Es decir:
-  \begin{align*}
-    \text{i) } &L_k(x_j) = 0 \qquad \forall j \neq k \\ 
-    \text{ii) } &L_k(x) \quad \text{es de grado }n \\
-    \text{iii) } &L_k(x_k) = \frac{t_k(x_k)}{t_k(x_k)} = 1
-  \end{align*}
-
-  \vspace{0.3em}
-
-  Formamos entonces el siguiente (y último) polinomio:
-  \begin{equation}\label{eq:polinomio_de_lagrange}
-    P(x) = \sum_{i=0}^{n} f(x_i)L_i(x)
-  \end{equation}
-  o bien, desarrollando:
-  \[
-    P(x) = f(x_0)L_0(x) + f(x_1)L_1(x) + f(x_2)L_2(x) + \cdots + f(x_n)L_n(x)
-  \]
-  donde \(f(x_i)\) con \(i=0,1,\cdots,n\) son las imágenes o valores $y$ de los puntos dados (ver proposición \ref{prop:lagrange}).
-
-  Este último polinomio (\ref{eq:polinomio_de_lagrange}) es el llamado \textbf{polinomio interpolante de Lagrange} y cumple la premisa inicial de ser un polinomio de grado menor o igual a \(n\) y pasar por los puntos. Verifiquemos estas dos para visualizarlo.
-
-  ¿Es de grado menor o igual a \(n\)? Si, hemos dicho, al definirlo, que a lo sumo es de grado \(n\). Y es muy importante recordar que, no necesariamente será de grado \(n\), ya que si alguno de los factores o términos se anula, entonces el polinomio será de grado \textit{menor} a \(n\).
-
-  ¿Pasa por todos los puntos \((x_i,f(x_i))\)? Desarrollemos algunos puntos para comprobarlo:
-
-  Para el punto $x_0$:
-  \begin{align*}
-    P(x_0) = f(x_0)L_0(x_0) + f(x_1)L_1(x_0) + f(x_2)L_2(x_0) + \cdots + f(x_n)L_n(x_0)
-  \end{align*}
-  En este caso, si recordamos lo anterior, tendremos que:
-  \[
-    L_0(x_0) = 1
-  \]
-  Y como $x_0$ es una raíz para $L_1,L_2,\cdots,L_n$: 
-  \begin{align*}
-    L_1(x_0) &= 0 \\
-    L_2(x_0) &= 0 \\
-             &\vdots \\ 
-    L_n(x_0) &= 0
-  \end{align*}
-  Entonces el polinomio se simplifica a:
-  \[
-    P(x_0) = f(x_0)\cancel{L_0(x_0)} + \cancel{f(x_1)L_1(x_0)} + \cancel{f(x_2)L_2(x_0)} + \cdots + \cancel{f(x_n)L_n(x_0)} \\ 
-  \]
-  \[
-    \boxed{P(x_0) = f(x_0)}
-  \]
-
-  El mismo comportamiento se repite en $x_1,x_2,\cdots x_n$. 
-
-  Por lo tanto generalizando tenemos que:
-  \[
-    \therefore P(x_i) = f(x_i) \qquad \forall i = 0,1,2,\cdots,n
-  \]
-  Con esto hemos probado la existencia del polinomio. 
+  Considere dos polinomios de grado $n$, denominados $P(x)$ y $Q(x)$, tales que ambos pasan por los mismos $n+1$ puntos. Definimos la diferencia entre ellos como
+  $$
+  D(x)=P(x)-Q(x)
+  $$
+  \begin{itemize}
+    \item Ya que tanto $P(x)$ como $Q(x)$ son de grado $n$, entonces el polinomio $D$ es como máximo de grado $n$.
+    \item Ya que $P(x)$ es igual a $Q(x)$ para los $n+1$ puntos, entonces $D(x)$ tiene al menos $n+1$ raíces distintas.
+  \end{itemize}
+  Un polinomio de grado $n$ puede tener hasta $n$ raíces. Sin embargo, vemos que $D(x)$ tiene al menos $n+1$ raíces. Esto sólo es posible si $D(x)=0$, lo que implica que $P(x)=Q(x)$. Con esto queda demostrado que si se tienen $n+1$ puntos, entonces existe sólo un polinomio de grado $n$ que pasa a través de todos los puntos.
   \label{demostracion:existencia_de_lagrange}
 \end{proof}
 
-Ahora nos falta demostrar que el polinomio que hemos encontrado es único. 
-
-\begin{proof}
-  Supongamos que \(P_1(x)\) y \(P_2(x)\) son polinomios interpolantes de los puntos de la proposición \ref{prop:lagrange}, y ambos son de grado \(\leq n\).
-
-  Como \(P_1\) y \(P_2\) cumplen con lo visto en la demostración \ref{demostracion:existencia_de_lagrange}, entonces:
-  \begin{align*}
-    P_1(x_i) =& f(x_i) \qquad \text{y} \\ 
-    P_2(x_i) =& f(x_i) \qquad \forall i = 0,1,2,\cdots,n
-  \end{align*}
-  Como \(P_1(x_i)\) y \(P_2(x_i)\) tienen como resultado a la misma imagen, entonces:
-  \[
-    P_1(x_i) - P_2(x_i) = 0 \qquad \forall i = 0,1,2,\cdots,n
-  \]
-  Esto, podemos reescribirlo como el polinomio que se obtiene como resultado al restar \(P_1\) y \(P_2\):
-  \[
-    (P_1-P_2) (x_i) = 0 \qquad \forall i = 0,1,2,\cdots,n
-  \]
-  Esta última expresión nos está diciendo que el polinomio \((P_1-P_2)\) tiene como raices \(x_0,x_1,x_2,\cdots,x_n\) (es decir \(n+1\) raices). Esto es un absurdo, ya que el polinomio \(P_1-P_2\) es a lo sumo de grado \(n\), y por lo tanto tendrá a lo más \(n\) raices. 
-
-  Por lo tanto, la única posibilidad resultante es que \(P_1 = P_2\).
-
-  Con esto queda probada la unicidad. Es decir, el polinomio interpolante de grado \(\leq n\) que pasa por los \(n+1\) puntos, es único. 
-\end{proof}
+La existencia de un polinomio $P(x)$ puede probarse utilizando la fórmula del polinomio interpolante de Lagrange (o usando diferencias divididas de Newton). Estas fórmulas nos permiten, dado un conjunto de $n+1$ puntos, construir un polinomio de grado $\leqslant n$ que pase por ellos, y este polinomio será único, por tanto cualquier método que se utilice para su obtención dará el mismo resultado.
 
 \section{Formas de calculo del polinomio interpolante}
 
@@ -222,10 +92,10 @@ Entonces, buscamos el polinomio de grado dos que pase por dichos puntos. Como sa
 \end{equation*}
 De aquí obtenemos \(a=1,b=-3\) y \(c=2\). Pero ¿Qué pasaría si tenemos 15 o 30 puntos? Esta forma de obtener los polinomios se vuelve inconveniente, ya que podemos enfrentarnos a SELs inestables donde pequeñas variaciones nos harían obtener un polinomio, tal vez, no deseado.
 
-Uno de los métodos que vamos a ver en esta sección ya lo hemos introducido al demostrar el teorema de Lagrange (ver proposición \ref{prop:lagrange}). 
-
 \input{chapters/unit_5/0_interp_lineal.tex}
 
 \input{chapters/unit_5/1_lagrange.tex}
 
 \input{chapters/unit_5/2_newton.tex}
+
+\input{chapters/unit_5/3_error.tex}

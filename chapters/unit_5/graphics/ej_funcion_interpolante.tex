@@ -1,18 +1,15 @@
 \begin{figure}[ht]
   \centering
-  \begin{tikzpicture}
-    \draw [->] (-0.5,0) -- (7.2,0) node [right] {\small $x$};
-    \draw [->] (0,-0.5) -- (0,4.5) node [above] {\small $y$};
+  \begin{tikzpicture}[scale=.7]
+    \draw [->] (-0.5,0) -- (7.2,0) node [right] {\scriptsize $x$};
+    \draw [->] (0,-0.5) -- (0,4.5) node [above] {\scriptsize $y$};
 
     \draw [red, semithick] 
       (0,0.2) to [out=30, in=-135] (1,1)
       to [out=45, in=180] (4,3) 
       to [out=0, in=180] (5,2)
       to [out=0, in=-135] (6.5,3.5)
-      to [out=60, in=90] (7,3);
-
-    \draw[red] (1,4.3) node {$P(x)$};
-    \draw[teal] (2,4.3) node {$f(x)$};
+      to [out=60, in=90] (7,3) node[right] {\scriptsize$P(x)$};
     
     \draw [teal, dashed, semithick] 
       (0,3) to [out=-90, in=180] (1,1)
@@ -23,16 +20,16 @@
       to [out=-50, in=-110] (5,2)
       to [out=70, in=240] (5.75,4.5)
       to [out=40, in=90] (6.5,3.5)
-      to [out=-85, in=110] (7,1);
+      to [out=-85, in=110] (7,1) node[right] {\scriptsize$f(x)$};
 
     \foreach \x/\y/\i in {1/1/0, 2.5/2.5/1, 4/3/2, 5/2/3, 6.5/3.5/4} {
       \draw[dashed, thin, gray] (0,\y) to (\x,\y);
       \draw[dashed, thin, gray] (\x,0) to (\x,\y);
-      \fill (\x,\y) circle (1.6pt) node [below=3pt] {$p_\i$};
-      \fill (\x,0) circle (1pt) node [below] {$x_\i$};
-      \fill (0,\y) circle (1pt) node [left] {$f(x_\i)$};
+      \fill (\x,\y) circle (1.6pt) node [above] {\scriptsize$p_\i$};
+      \fill (\x,0) circle (1pt) node [below] {\scriptsize$x_\i$};
+      \fill (0,\y) circle (1pt) node [left] {\scriptsize$f(x_\i)$};
     }
   \end{tikzpicture}
-  \caption{Puede verse que para cada punto $x_i$ dado se cumple que $P(x_i)=f(x_i)$.}
+  \caption{Para cada punto $x_i$ dado se cumple que $P(x_i)=f(x_i)$.}
   \label{fig:interpolacion_ejemplo}
 \end{figure}
