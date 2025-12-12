@@ -116,3 +116,25 @@ IfEnd
 LpWhile (B-A)/2>=R
 "EOF"
 ```
+
+## Integracion
+
+### Trapecio
+
+Este programa usa `FUNC ENL` para evaluar $f(x)$.
+```ruby
+"H"?->H:"A"?->A:"B"?->B
+A->X
+Prog "FUNC ENL"
+T->S
+B->X
+Prog "FUNC ENL"
+T+S->S
+0->J
+For H->I To (B-H) Step H
+I->X
+Prog "FUNC ENL"
+J+T->J
+Next
+(H/2)(S+2J) *show*
+```
