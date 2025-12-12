@@ -133,7 +133,7 @@ B->X
 Prog "FUNC ENL"
 T+S->S
 0->J
-For H->I To (B-H) Step H
+For (H+A)->I To (B-H) Step H
 I->X
 Prog "FUNC ENL"
 J+T->J
@@ -151,15 +151,15 @@ T->S
 B->X
 Prog "FUNC ENL"
 T+S->S
-1/H->N
+(B-A)/H->N
 0->J
 For 1->I To ((N-2)/2)
-2IxH->X
+2IxH+A->X
 Prog "FUNC ENL"
 J+T->J
 Next
 For 1->I To (N/2)
-(2I-1)xH->X
+(2I-1)xH+A->X
 Prog "FUNC ENL"
 J+2T->J
 Next
