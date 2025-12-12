@@ -121,7 +121,9 @@ LpWhile (B-A)/2>=R
 
 ### Trapecio
 
-Este programa usa `FUNC ENL` para evaluar $f(x)$.
+Este programa usa `FUNC ENL` (función para ecuaciones no lineales) para evaluar $f(x)$.
+
+Si bien `FUNC ENL` no fue creado inicialmente para las integrales, es útil no tener que cambiar 100 veces la funcion. Además no cambio el nombre de `FUNC ENL` porque debería cambiar todos los demás programas también.
 ```ruby
 "H"?->H:"A"?->A:"B"?->B
 A->X
@@ -137,4 +139,29 @@ Prog "FUNC ENL"
 J+T->J
 Next
 (H/2)(S+2J) *show*
+```
+
+### Simpson 3 puntos
+
+```ruby
+"H"?->H:"A"?->A:"B"?->B
+A->X
+Prog "FUNC ENL"
+T->S
+B->X
+Prog "FUNC ENL"
+T+S->S
+1/H->N
+0->J
+For 1->I To ((N-2)/2)
+2IxH->X
+Prog "FUNC ENL"
+J+T->J
+Next
+For 1->I To (N/2)
+(2I-1)xH->X
+Prog "FUNC ENL"
+J+2T->J
+Next
+(H/3)(S+2J) *show*
 ```
