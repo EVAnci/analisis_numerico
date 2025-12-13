@@ -1,0 +1,28 @@
+\section{Diferenciación numérica}
+
+Mediante la diferenciación numérica se busca aproximar la derivada de una función en un punto, utilizando como datos sólo un conjunto finito de puntos. Ya sea porque la función a derivar es muy complicada o porque dicho conjunto de puntos son los únicos datos conocidos, obtenidos de forma experimental. En cualquier caso, se trabaja con la función discreta o discretizada, es decir generando un conjunto de puntos entre dos valores determinados.
+
+Los principales métodos para aproximar una derivada son:
+\begin{itemize}
+  \item Diferencias hacia adelante,
+  \item Diferencias hacia atrás, 
+  \item Diferencias centradas.
+\end{itemize}
+
+Las diferencias hacia atrás son esencialmente iguales a las diferencias hacia adelante, pero se toman las diferencias divididas del cateto opuesto del triángulo de diferencias divididas de Newton (al igual que se hace con el polinomio con diferencias hacia atrás).
+
+\subsection{Diferencias hacia adelante}
+
+Dada una función $f(x)$ desconocida, esta fórmula permite calcular la derivada en un punto $x_0$, teniendo como datos las imágenes de $f(x)$ en $x_0,x_1,\dots, x_n$. Siendo todos los datos de entrada equidistantes y crecientes, es decir, que cumplen:
+$$
+x_{j+1}-x_j=h \qquad \text{y}\qquad x_{j}<x_{j+1} \quad\text{para }j=0,1,\dots,n
+$$
+
+Cuanto mayor sea la cantidad de puntos, mejor será la aproximación. 
+
+Conocido un conjunto de puntos $(x_0,f(x_0)),(x_1,f(x_1)),\dots,(x_n,f(x_n))$ de una función desconocida $f$, una forma inmediata de aproximar la derivada en un punto desconocido es diferenciando su polinomio interpolante. Trabajamos con el polinomio interpolante de Newton,
+\begin{gather*}
+  f(x)\approx P(x)\\
+  f(x)\approx f(x_0)+f[x_0](x-x_0)+f[x_0,x_1](x-x_0)(x-x_1) + \cdots \\
+  \cdots+ f[x_0,\dots,x_n](x-x_0)\cdots(x-x_{n-1})
+\end{gather*}
