@@ -35,35 +35,3 @@ donde $h = \frac{b-a}{2}$.
 
 \input{chapters/unit_6/diferenciacion.tex}
 
-\section{Diferenciación numérica}
-
-Para obtener la derivada primera de una función en un punto $x_i$, utilizamos aproximaciones basadas en diferencias finitas derivadas de la serie de Taylor.
-
-\subsection{Diferencias hacia adelante (Forward)}
-Utiliza el punto actual $x_i$ y el siguiente $x_{i+1}$.
-\[
-  f'(x_i) \approx \frac{f(x_{i+1}) - f(x_i)}{h}
-\]
-El error es de orden $O(h)$.
-
-\subsection{Diferencias hacia atrás (Backward)}
-Utiliza el punto actual $x_i$ y el anterior $x_{i-1}$.
-\[
-  f'(x_i) \approx \frac{f(x_i) - f(x_{i-1})}{h}
-\]
-El error es de orden $O(h)$.
-
-\subsection{Diferencias centradas (Central)}
-Utiliza el punto anterior $x_{i-1}$ y el siguiente $x_{i+1}$.
-\[
-  f'(x_i) \approx \frac{f(x_{i+1}) - f(x_{i-1})}{2h}
-\]
-El error es de orden $O(h^2)$, por lo que es más precisa que las anteriores.
-
-\subsection{Error en la diferenciación}
-El error de truncamiento proviene de despreciar los términos de orden superior en la serie de Taylor.
-\begin{itemize}
-    \item \textbf{Hacia adelante/atrás:} Error proporcional a $h$ ($O(h)$).
-    \item \textbf{Centrada:} Error proporcional a $h^2$ ($O(h^2)$).
-\end{itemize}
-Sin embargo, al reducir mucho $h$, el error de redondeo (debido a la precisión de la máquina) aumenta. Existe un $h$ óptimo que minimiza la suma del error de truncamiento y el error de redondeo.

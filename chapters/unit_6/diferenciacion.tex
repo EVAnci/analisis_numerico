@@ -1,28 +1,307 @@
 \section{Diferenciación numérica}
+\label{sec_diferenciacion_numerica}
 
 Mediante la diferenciación numérica se busca aproximar la derivada de una función en un punto, utilizando como datos sólo un conjunto finito de puntos. Ya sea porque la función a derivar es muy complicada o porque dicho conjunto de puntos son los únicos datos conocidos, obtenidos de forma experimental. En cualquier caso, se trabaja con la función discreta o discretizada, es decir generando un conjunto de puntos entre dos valores determinados.
 
 Los principales métodos para aproximar una derivada son:
 \begin{itemize}
-  \item Diferencias hacia adelante,
-  \item Diferencias hacia atrás, 
-  \item Diferencias centradas.
+  \item Diferencias hacia adelante, utiliza el punto actual $x_i$ y el siguiente $x_{i+1}$
+    \[
+      f'(x_i) \approx \frac{f(x_{i+1}) - f(x_i)}{h}
+    \]
+  \item Diferencias hacia atrás, utiliza el punto actual $x_i$ y el anterior $x_{i-1}$
+    \[
+      f'(x_i) \approx \frac{f(x_i) - f(x_{i-1})}{h}
+    \]
+  \item Diferencias centradas, utiliza el punto anterior $x_{i-1}$ y el siguiente $x_{i+1}$
+    \[
+      f'(x_i) \approx \frac{f(x_{i+1}) - f(x_{i-1})}{2h}
+    \]
 \end{itemize}
 
 Las diferencias hacia atrás son esencialmente iguales a las diferencias hacia adelante, pero se toman las diferencias divididas del cateto opuesto del triángulo de diferencias divididas de Newton (al igual que se hace con el polinomio con diferencias hacia atrás).
 
 \subsection{Diferencias hacia adelante}
 
-Dada una función $f(x)$ desconocida, esta fórmula permite calcular la derivada en un punto $x_0$, teniendo como datos las imágenes de $f(x)$ en $x_0,x_1,\dots, x_n$. Siendo todos los datos de entrada equidistantes y crecientes, es decir, que cumplen:
+Una primera aproximación se vió en la sección \ref{sec_diferenciacion_numerica}, que consiste en aproximar la derivada usando el cociente incremental (sin el límite), usando un punto actual (donde se quiere calcular la derivada) y un punto siguiente. Sin embargo esta estimación es muy limitada y requiere conocer el punto en donde se quiere calcular la derivada. Otra aproximación más útil para estimar la derivada en un punto cualquiera en un intervalo consiste en aproximar la función con el polinomio interpolante de Newton, así, se puede calcular la derivada en cualquier punto intermedio.
+
+Dada una función $f(x)$ desconocida, esta fórmula permite calcular la derivada en un punto $x$, teniendo como datos las imágenes de $f(x)$ en $x_0,x_1,\dots, x_n$. Siendo todos los datos de entrada equidistantes y crecientes, es decir, que cumplen:
 $$
 x_{j+1}-x_j=h \qquad \text{y}\qquad x_{j}<x_{j+1} \quad\text{para }j=0,1,\dots,n
 $$
+\begin{note}
+  Recuerde que cuando los puntos son equidistantes, se cumple que 
+  $$
+  f[x_0,\cdots,x_k]=\frac{\Delta^k f(x_k)}{k!h^k}
+  $$
+\end{note}
 
 Cuanto mayor sea la cantidad de puntos, mejor será la aproximación. 
 
 Conocido un conjunto de puntos $(x_0,f(x_0)),(x_1,f(x_1)),\dots,(x_n,f(x_n))$ de una función desconocida $f$, una forma inmediata de aproximar la derivada en un punto desconocido es diferenciando su polinomio interpolante. Trabajamos con el polinomio interpolante de Newton,
 \begin{gather*}
   f(x)\approx P(x)\\
-  f(x)\approx f(x_0)+f[x_0](x-x_0)+f[x_0,x_1](x-x_0)(x-x_1) + \cdots \\
+  f(x)\approx f(x_0)+f[x_0](x-x_0)+f[x_0,x_1,x_3](x-x_0)(x-x_1) + \cdots \\
   \cdots+ f[x_0,\dots,x_n](x-x_0)\cdots(x-x_{n-1})
 \end{gather*}
+Para simplificar un poco la notación, utilizaremos la sustitución
+$$
+a_k = f[x_0,\dots,x_k]
+$$
+de modo que la función queda como
+$$
+f(x) \approx  a_0 + a_1(x-x_0)+a_2(x-x_0)(x-x_1)+\cdots+a_n(x-x_0)\cdots(x-x_{n-1})
+$$
+
+Debemos buscar una fórmula que describa la primera derivada del polinomio interpolante de Newton. Para ello, derivamos para el caso de cuatro puntos e intentamos buscar un patrón.
+\begin{align*}
+  f(x) \approx  & a_0 + a_1(x-x_0)+a_2(x-x_0)(x-x_1)+\cdots+a_n(x-x_0)\cdots(x-x_{n-1})\\ 
+  f'(x)\approx & \frac{d}{dx}\left( a_0 \right) + \frac{d}{dx}\left(a_1(x-x_0)+a_2(x-x_0)(x-x_1)\right) + \cdots \\
+               &\cdots + \frac{d}{dx}\left(a_n(x-x_1)\cdots(x-x_{n-1}) \right)
+\end{align*}
+Derivando término a término, tenemos
+\begin{itemize}
+\item Término 0
+$$
+\frac{d}{dx}(a_0)=0
+$$
+\item Término 1
+$$
+\frac{d}{dx}\left( a_1(x-x_0) \right) =a_0\frac{d}{dx}\left( x-x_0 \right) = a_0
+$$
+\item Término 2
+\begin{gather*}
+\frac{d}{dx}\left( a_2(x-x_0)(x-x_1) \right) \\ 
+a_2 ~\frac{d}{dx}\left( x^2-xx_1-xx_0 +x_0x_1 \right) \\
+a_2((x-x_1)+(x-x_0))
+\end{gather*}
+\item Término 3
+\begin{gather*}
+  \frac{d}{dx}\left( a_3(x-x_0)(x-x_1)(x-x_2) \right) \\
+  a_3 ~\frac{d}{dx}\left( (x-x_0)(x-x_1)(x-x_2) \right) \\ 
+  a_3 (3x^2-2x_2x-2x_1x+x_1x_2-2x_0x+x_0x_2+x_0x_1)\\ 
+  a_3 ((x-x_1)(x-x_2)+(x-x_0)(x-x_2)+(x-x_0)(x-x_1))
+\end{gather*}
+\end{itemize}
+De estos resultados podemos deducir la forma de cada sumando de la derivada:
+\begin{itemize}
+  \item para $n=0$
+    $$
+    0
+    $$
+  \item para $n=1$
+    $$
+    a_1
+    $$
+  \item para $x\geqslant 2$ 
+    $$
+    a_n\sum_{i=0}^{n-1}\prod_{j=0;\,j\neq i}^{n-1}(x-x_j)
+    $$
+\end{itemize}
+Así, la derivada de $f(x)$ en cualquier punto $x\in[x_0,x_n]$ puede ser aproximada mediante su polinomio interpolante de Newton de la forma 
+\begin{align*}
+  f'(x)\approx& \frac{d}{dx}(P(x))\\
+  f'(x)\approx& a_1 + \sum_{k=2}^n a_k\sum_{i=0}^{k-1}\prod_{j=0;\,j\neq i}^{k-1}(x-x_j)
+\end{align*}
+donde $a_1=f[x_0,x_1]$ y $a_k=f[x_0,\dots,x_k]$.
+\begin{note}
+  Se puede calcular la derivada en otro punto $x\notin[x_0,x_n]$, pero en este caso se estaría extrapolando (usando el polinomio interpolante fuera del intervalo de puntos interpolados) y esto puede llevar a errores grandes.
+\end{note}
+
+\subsection{Diferencias hacia atrás}
+
+En esencia tenemos el mismo problema que en la sección de diferencias hacia adelante, la fórmula de la sección \ref{sec_diferenciacion_numerica} nos permite aproximar la derivada, pero esta aproximación es limitada. Entonces, procedemos de la misma forma, usando el polinomio interpolante de Newton.
+
+Dada una función $f(x)$ desconocida, esta fórmula permite calcular la derivada en un punto $x$, teniendo como datos las imágenes de $f(x)$ en $x_0,\dots,x_n$. Siendo todos los puntos equidistantes y crecientes, es decir, que cumplen:
+$$
+x_{j+1}-x_j=h \qquad \text{y}\qquad x_{j}<x_{j+1} \quad\text{para }j=0,1,\dots,n
+$$
+Cuanto mayor sea la cantidad de puntos, mejor será la aproximación.
+
+La función $f(x)$ puede aproximarse con su polinomio interpolante de Newton con diferencias divididas pero esta vez, tomamos las diferencias regresivas,
+\begin{gather*}
+  f(x)\approx P(x)\\
+  f(x)\approx f(x_n)+f[x_n,x_{n-1}](x-x_n)+f[x_n,x_{n-1},x_{n-2}](x-x_n)(x-x_{n-1})  \\
+  +\cdots+ f[x_n,\dots,x_0](x-x_n)\cdots(x-x_1)
+\end{gather*}
+Para simplificar la notación, análogamente al caso anterior, definimos los coeficientes $a_k$ basándonos en las diferencias divididas regresivas (comenzando desde $x_n$ hacia atrás):
+$$
+a_k = f[x_n, x_{n-1}, \dots, x_{n-k}]
+$$
+De modo que el polinomio interpolante se reescribe como:
+$$
+f(x) \approx a_0 + a_1(x-x_n) + a_2(x-x_n)(x-x_{n-1}) + \cdots + a_n(x-x_n)\cdots(x-x_1)
+$$
+
+Ahora procedemos a derivar término a término para encontrar el patrón de la derivada $f'(x)$.
+\begin{align*}
+  f'(x)\approx & \frac{d}{dx}\left( a_0 \right) + \frac{d}{dx}\left(a_1(x-x_n)\right) + \frac{d}{dx}\left(a_2(x-x_n)(x-x_{n-1})\right) + \cdots \\
+               &\cdots + \frac{d}{dx}\left(a_n(x-x_n)\cdots(x-x_1) \right)
+\end{align*}
+
+Desarrollando los primeros términos:
+\begin{itemize}
+\item Término 0
+$$
+\frac{d}{dx}(a_0)=0
+$$
+\item Término 1
+$$
+\frac{d}{dx}\left( a_1(x-x_n) \right) = a_1
+$$
+\item Término 2
+\begin{gather*}
+\frac{d}{dx}\left( a_2(x-x_n)(x-x_{n-1}) \right) \\ 
+a_2 \left( (x-x_{n-1}) + (x-x_n) \right)
+\end{gather*}
+\item Término 3
+\begin{gather*}
+  \frac{d}{dx}\left( a_3(x-x_n)(x-x_{n-1})(x-x_{n-2}) \right) \\
+  a_3 \left( (x-x_{n-1})(x-x_{n-2}) + (x-x_n)(x-x_{n-2}) + (x-x_n)(x-x_{n-1}) \right)
+\end{gather*}
+\end{itemize}
+
+Observamos que la estructura es idéntica a la de diferencias hacia adelante, con la única diferencia de que los nodos involucrados comienzan en $x_n$ y retroceden. Podemos deducir la forma general de cada sumando:
+
+\begin{itemize}
+  \item para $k=1$
+    $$
+    a_1
+    $$
+  \item para $k\geqslant 2$ 
+    $$
+    a_k\sum_{i=0}^{k-1}\prod_{j=0;\,j\neq i}^{k-1}(x-x_{n-j})
+    $$
+\end{itemize}
+
+Finalmente, la fórmula de aproximación para la derivada utilizando diferencias hacia atrás es:
+\begin{align*}
+  f'(x)\approx& a_1 + \sum_{k=2}^n a_k\sum_{i=0}^{k-1}\prod_{j=0;\,j\neq i}^{k-1}(x-x_{n-j})
+\end{align*}
+donde $a_1=f[x_n, x_{n-1}]$ y $a_k=f[x_n, \dots, x_{n-k}]$.
+
+\begin{note}
+Esta formulación es especialmente útil cuando estamos en el extremo derecho de un intervalo de datos y no disponemos de puntos futuros para usar diferencias centrales o hacia adelante. Nótese que esta fórmula (hacia atrás) no se puede aplicar en $x_0$, así como la fórmula para diferencias hacia adelante no puede aplicarse en $x_n$.
+\end{note}
+
+\subsection{Diferencias centradas}
+
+Dada una función $f(x)$, podemos expresar a partir de su serie de Taylor centrada en $x_0$ como 
+$$
+f(x)=f(x_0)+(x-x_0)\frac{f'(x_0)}{1!}+(x-x_0)^2\frac{f''(x_0)}{2!}+\cdots+(x-x_0)^n \frac{f^{(n)}(x_0)}{n!}
+$$
+Podemos aproximar el resultado truncando la serie:
+$$
+f(x)\approx f(x_0)+(x-x_0)\frac{f'(x_0)}{1!}+(x-x_0)^2\frac{f''(x_0)}{2!}
+$$
+\begin{note}
+  Esta última expresión también es conocida como el polinomio de Taylor, que fué lo que posteriormente dió origen a la expresión de su serie, publicado en \textit{Methodus Incementorum Directa \& Inversa} por Brook Taylor.
+\end{note}
+Evaluamos la función en $x_0+h$
+\begin{gather}
+f(x_0+h)\approx f(x_0)+f(x_0)+(x_0+h-x_0)\frac{f'(x_0)}{1!}+(x_0+h-x_0)^2\frac{f''(x_0)}{2!}\notag\\ 
+f(x_0+h)\approx f(x_0)+hf'(x_0)+h^2\frac{f''(x_0)}{2}
+\label{eq_diferencia_centrada_mas_h}
+\end{gather}
+Evaluamos $f(x)$ en $x_0-h$
+\begin{gather}
+  f(x_0-h)\approx f(x_0)+(x_0-h-x_0)\frac{f'(x_0)}{1!}+(x_0-h-x_0)^2\frac{f''(x_0)}{2!}\notag\\ 
+  f(x_0-h)\approx f(x_0)-hf'(x_0)+h^2\frac{f''(x_0)}{2}
+  \label{eq_diferencia_centrada_menos_h}
+\end{gather}
+Evaluamos la función en $x_0+2h$
+\begin{gather}
+f(x_0+2h)\approx f(x_0)+f(x_0)+(x_0+2h-x_0)\frac{f'(x_0)}{1!}+(x_0+2h-x_0)^2\frac{f''(x_0)}{2!}\notag\\ 
+f(x_0+2h)\approx f(x_0)+2hf'(x_0)+4h^2\frac{f''(x_0)}{2}
+\label{eq_diferencia_centrada_mas_2h}
+\end{gather}
+Evaluamos $f(x)$ en $x_0-2h$
+\begin{gather}
+  f(x_0-2h)\approx f(x_0)+(x_0-2h-x_0)\frac{f'(x_0)}{1!}+(x_0-2h-x_0)^2\frac{f''(x_0)}{2!}\notag\\ 
+  f(x_0-2h)\approx f(x_0)-2hf'(x_0)+4h^2\frac{f''(x_0)}{2}
+  \label{eq_diferencia_centrada_menos_2h}
+\end{gather}
+Operando de forma adecuada con \eqref{eq_diferencia_centrada_mas_h}, \eqref{eq_diferencia_centrada_menos_h}, \eqref{eq_diferencia_centrada_mas_2h} y \eqref{eq_diferencia_centrada_menos_2h} podemos obtener aproximaciones por diferencias centradas para la derivada en $x_0$.
+
+Designamos $f_{h^+}=f(x_0+h)$ y $f_{h^-}=f(x_0-h)$ para mantener una notación más compacta. Así, la primera derivada a partir de dos puntos resulta
+\begin{gather*}
+  f_{h^+}-f_{h^-} \approx \left(f(x_0)+hf'(x_0)+h^2\frac{f''(x_0)}{2}\right) - \left(f(x_0)-hf'(x_0)+h^2\frac{f''(x_0)}{2}\right)\\ 
+  f(x_0+h)-f(x_0-h)\approx 2hf'(x_0)\\ 
+  f'(x_0)\approx \frac{f(x_0+h)-f(x_0-h)}{2h}
+\end{gather*}
+
+También podemos obtener la segunda derivada a partir de dos puntos:
+\begin{gather*}
+  f_{h^+}+f_{h^-} \approx \left(f(x_0)+hf'(x_0)+h^2\frac{f''(x_0)}{2}\right) - \left(f(x_0)-hf'(x_0)+h^2\frac{f''(x_0)}{2}\right)\\ 
+  f(x_0+h)+f(x_0-h)\approx 2f(x_0)+2h^2\frac{f''(x_0)}{2} \\ 
+  f''(x_0)\approx \frac{f(x_0+h)+f(x_0-h)-2f(x_0)}{h^2}
+\end{gather*}
+
+\subsubsection{Aproximaciones con más puntos}
+
+También podemos utilizar más de dos puntos para aproximar la derivada, por ejemplo la expresión de la derivada a partir de cuatro puntos es:
+$$
+f'(x_0)\approx \frac{f(x_0-2h)-8f(x_0-h)+8f(x_0+h)-f(x_0+2h)}{12h}
+$$
+que se obtiene a partir de aproximar 
+$$
+f(x_0+2h)-f(x_0+2h)+8(f(x_0+h)-f(x_0-h))
+$$
+con el polinomio de Taylor. También puede obtenerse la derivada segunda usando 
+$$
+16(f(x_0+h)+f(x_0-h)) - f(x_0+2h) - f(x_0-2h)
+$$
+resultando 
+$$
+f''(x_0)=\frac{-f(x_0-2h)+16f(x_0-h)-30f(x_0)+16f(x_0+h)-f(x_0+2h)}{12h^2}
+$$
+
+\subsection{Error en la diferenciación numérica}
+
+En lugar de aproximar el valor de la función, podemos expresarla de forma exacta agregando un término de error:
+\begin{gather*}
+  f(x) \approx P(x)\\ 
+  f(x) = P(x) + \varepsilon(x)
+\end{gather*}
+De forma tal que la derivada se calcula como 
+$$
+f'(x) = P'(x) + \varepsilon'(x)
+$$
+Para un polinomio interpolante de Newton construido sobre $n+1$ puntos ($x_0,$ $\dots,$ $x_n$), el error de interpolación $\varepsilon(x)$ es:
+$$
+\varepsilon(x)=\frac{f^{(n+1)}(\alpha)}{(n+1)!}\prod_{j=0}^n (x-x_j) \qquad \alpha\in[x_0,x_n]
+$$
+Para obtener el error de la derivada, derivamos $\varepsilon(x)$. Suponiendo que la variación de $\alpha$ respecto a $x$ es despreciable o evaluando en los nodos donde se anula el término adicional, aplicamos la regla del producto a la productoria:
+\begin{gather}
+  \varepsilon'(x) \approx \frac{f^{(n+1)}(\alpha)}{(n+1)!} \frac{d}{dx}\left( \prod_{j=0}^n (x-x_j) \right) \notag\\ 
+  \varepsilon'(x) = \frac{f^{(n+1)}(\alpha)}{(n+1)!}\sum_{i=0}^{n}\prod_{\substack{j=0 \\ j\neq i}}^{n}(x-x_j)
+  \label{eq_error_para_aproximacion_de_derivadas}
+\end{gather}
+El error de la derivación estará acotado por este valor.
+
+\begin{example}
+  Para $n=3$ (polinomio de grado 3 con 4 puntos), la sumatoria tiene 4 términos:
+  $$
+  \varepsilon'(x)=\frac{f^{(iv)}(\alpha)}{4!}\sum_{i=0}^3 \prod_{\substack{j=0 \\ j\neq i}}^3 (x-x_j)
+  $$
+\end{example}
+
+\subsubsection{Para puntos equidistantes}
+
+Si tenemos un conjunto de puntos equidistantes y queremos evaluar el error específicamente en el punto inicial $x=x_0$, la fórmula se simplifica drásticamente. En la ecuación \eqref{eq_error_para_aproximacion_de_derivadas}, cualquier término de la sumatoria que contenga el factor $(x-x_0)$ se hará cero al evaluar en $x_0$. 
+
+El único término que sobrevive es aquel donde el factor $(x-x_0)$ fue derivado (convirtiéndose en 1). Este corresponde al índice $i=0$. Así resulta:
+\begin{gather*}
+  \varepsilon'(x_0) = \frac{f^{(n+1)}(\alpha)}{(n+1)!}\prod_{j=1}^n (x_0-x_j) \\ 
+  \varepsilon'(x_0) = \frac{f^{(n+1)}(\alpha)}{(n+1)!} ((x_0-x_1)(x_0-x_2)\cdots(x_0-x_n))
+\end{gather*}
+Dado que $x_{j} - x_{j-1} = h$, tenemos que $x_0 - x_j = -jh$. Sustituyendo:
+\begin{gather*}
+  \varepsilon'(x_0) = \frac{f^{(n+1)}(\alpha)}{(n+1)!}((-h)(-2h)(-3h)\cdots(-nh))\\ 
+  \varepsilon'(x_0) = \frac{f^{(n+1)}(\alpha)}{(n+1)!} (-1)^n h^n (1\cdot 2 \cdot 3 \cdots n) \\
+  \varepsilon'(x_0) = \frac{f^{(n+1)}(\alpha)}{(n+1)!} (-1)^n h^n n! 
+\end{gather*}
+Simplificando los factoriales $\frac{n!}{(n+1)!} = \frac{1}{n+1}$:
+$$
+  \varepsilon'(x_0) = \frac{f^{(n+1)}(\alpha)}{n+1} (-1)^n h^n \qquad \text{con }\alpha\in[x_0,x_n]
+$$
