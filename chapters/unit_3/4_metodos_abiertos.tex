@@ -76,53 +76,7 @@ Analicemos la convergencia en el intervalo \( [0, 0.8] \). El valor absoluto de 
     |g_2'(0.5)| \approx 0.53 < 1
 \]
 Como \( |g_2'(x)| < 1 \) en la vecindad de la raíz, este despeje garantiza la convergencia.
-
-\begin{center}
-  \captionsetup{type=figure}
-  \begin{subfigure}[t]{0.48\linewidth}
-    \centering
-    \begin{tikzpicture}[scale=.65]
-      \begin{axis}[
-        width=6.5cm, height=6.5cm, 
-        xlabel={$x$}, ylabel={$y$},
-        xmin=-0.5, xmax=1.5,
-        ymin=0, ymax=1.5,
-        axis lines=center,
-        grid=major
-      ] 
-      % Línea y=x para referencia visual del punto fijo
-      \addplot[gray, dashed, domain=0:1.5] {x};
-      \node[gray, font=\footnotesize] at (axis cs:1.2,1.3) {$y=x$};
-      
-      % g(x) convergente
-      \addplot[blue, thick, samples=100, domain=0:1] {(1 - x)^(1/3)};
-      \node[blue] at (axis cs:0.2, 1.1) {$g_2(x)$};
-      \end{axis}
-    \end{tikzpicture}
-    \caption{La función \(g_2(x)\) cruza suavemente a \(y=x\).}
-  \end{subfigure}
-  \hfill
-  \begin{subfigure}[t]{0.48\linewidth}
-    \centering
-    \begin{tikzpicture}[scale=.65]
-      \begin{axis}[
-        width=6.5cm, height=6.5cm, 
-        xlabel={$x$}, ylabel={$|g'|$},
-        xmin=0, xmax=0.9,
-        ymin=0, ymax=2,
-        axis lines=center,
-        grid=major
-      ]
-        % Derivada
-        \addplot[teal, thick, samples=100, domain=0:0.9] {1/(3*(1-x)^(2/3))};
-        \addplot[red, dashed, domain=0:0.9] {1};
-        \node[red, font=\footnotesize] at (axis cs:0.2, 1.1) {Límite $|g'|=1$};
-      \end{axis}
-    \end{tikzpicture}
-    \caption{Derivada \(|g_2'(x)|\). Se mantiene \(<1\) cerca de la raíz.}
-  \end{subfigure}
-  \captionof{figure}{Comparación visual: para que exista un punto fijo estable, la curva debe ser "menos empinada" que la recta \(y=x\).}
-\end{center}
+\input{chapters/unit_3/media/punto_fijo.tex}
 \end{example}
 
 \subsubsection{Método de Newton-Raphson (Tangentes)}
@@ -185,30 +139,7 @@ Aplicando la fórmula:
     x_2 &= 0.75 - \frac{f(0.75)}{f'(0.75)} = 0.75 - \frac{0.1718}{2.6875} \approx 0.6860
 \end{align*}
 En pocas iteraciones, nos acercamos rápidamente al valor real.
-
-\begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=10cm, height=6cm, 
-      ylabel={$y$},
-      xmin=-1.25, xmax=5,
-      ymin=-1.25, ymax=5,
-      axis lines=center,
-    ]
-      \addplot[blue, semithick, samples=50, domain=-1:5] {0.25*x^2-1};
-      \node[blue] at (axis cs:2,3) {$f(x)=\frac{1}{4}x^2-1$};
-      % Tangente en x0=4
-      \addplot[red, thin, dashed, samples=10, domain=-1:5] {2*x-5};
-      % Tangente en x1=2.5
-      \addplot[orange, thin, dashed, samples=10, domain=-1:5] {1.25*x-2.56};
-      \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(2.5,0) (2,0)};
-      \node at (axis cs:2.5,0) [above right] {$x_1$};
-      \node at (axis cs:2,0) [above left] {$x_2 \approx \alpha$};
-    \end{axis}
-  \end{tikzpicture}
-  \captionof*{figure}{Interpretación visual: Las tangentes sucesivas "guían" la aproximación hacia la raíz \(\alpha = 2\).}
-  \label{fig:ej_aprox_nrf}
-\end{center}
+\input{chapters/unit_3/media/newton_raphson.tex}
 \end{example}
 
 Veamos un caso donde no se cumplen las condiciones de convergencia. 
@@ -222,51 +153,7 @@ Si analizamos la condición en \(x_0=1\) y comprobamos el criterio suficiente de
   f(1) \cdot f''(1) = 1 \cdot \left(-\frac{2}{9}\right) = -\frac{2}{9} \ngtr 0 \qquad \text{no cumple la condición}
 \end{align*}
 
-\begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=10cm, height=6cm, 
-      ylabel={$y$},
-      xmin=-8.5, xmax=8.5,
-      ymin=-2.5, ymax=2.5,
-      axis lines=center,
-      samples=200,
-      domain=-8:8,
-      xtick={-8,-4,0,4,8},
-      ytick={-2,-1,0,1,2},
-      grid=both
-    ]
-      % Función
-      \addplot[blue, semithick, samples=80, domain=-8:0]
-        { -((-x)^(1/3)) };
-      \addplot[blue, semithick, samples=80, domain=0:8]
-        { (x)^(1/3) };
-      \node[blue] at (axis cs:-4,1.5) {$f(x) = x^{1/3}$};
-      % Tangente en x0=1
-      \addplot[red, dashed, domain=-2:4] {1 + (1/3)*(x-1)};
-      \node[red] at (axis cs:2.5,2) {$T_0$};
-      \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(1,1)};
-      \node at (axis cs:1,1) [below right] {$x_0=1$};
-
-      % x1
-      \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(-2,0)};
-      \node at (axis cs:-2,0) [above left] {$x_1=-2$};
-
-      % Tangente en x1=-2
-      \addplot[orange, dashed, domain=-6:4] {-1.26 + (0.21)*(x+2)};
-      \node[orange] at (axis cs:-4.5,-1.2) {$T_1$};
-      \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(-2,-1.26)};
-
-      % x2
-      \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(4,0)};
-      \node at (axis cs:4,0) [below right] {$x_2=4$};
-
-    \end{axis}
-  \end{tikzpicture}
-  \captionof*{figure}{Ejemplo donde el método de Newton-Raphson diverge: la sucesión oscila y se aleja de la raíz \(x = 0\)}
-  \label{fig:newton_divergente}
-\end{center}
-
+\input{chapters/unit_3/media/newton_raphson_divergente.tex}
 \end{example}
 
 \subsubsection{Método de las Secantes}
@@ -316,44 +203,5 @@ Continuando el proceso con \( x_1 \) y el nuevo \( x_2 \):
     x_3 \approx 2.7148
 \]
 El método se acerca rápidamente al valor real \( 2.718 \).
-
-\begin{center}
-  \begin{tikzpicture}
-    \begin{axis}[
-      width=10cm, height=7cm,
-      xmin=1, xmax=4,
-      ymin=-1, ymax=0.5,
-      axis lines=center,
-      xlabel={$x$}, ylabel={$y$},
-      samples=100,
-      legend pos=south east,
-      domain=1:4,
-      grid=major,
-    ]
-      % Gráfica de f(x)
-      \addplot[blue, thick] {ln(x) - 1};
-      \addlegendentry{$f(x) = \ln x - 1$}
-
-      % Puntos iniciales
-      \addplot[only marks, mark=*, mark size=2pt] coordinates {(1.5,{ln(1.5)-1}) (3,{ln(3)-1})};
-      \node at (axis cs:1.5,-0.6) [below] {$x_0$}; % Cambié a notación x0, x1 estándar
-      \node at (axis cs:3,0.1) [above] {$x_1$};
-
-      % Secante entre x0 y x1
-      % Nota: Ajusté la fórmula para mayor claridad en el código, matemáticamente es igual
-      \addplot[red, dashed, domain=1.2:3.5] 
-        { (ln(3)-1) + ( (ln(3)-1) - (ln(1.5)-1) ) / (3 - 1.5) * (x - 3) };
-      \addlegendentry{Secante}
-
-      % Intersección con eje x (x2)
-      \addplot[only marks, mark=*, mark size=2pt, color=orange] coordinates {(2.7866, 0)}; % Valor ajustado al cálculo
-      \node at (axis cs:2.78,0) [below] {$x_2$};
-
-      % Proyección visual del nuevo punto
-      \draw[dashed, gray] (axis cs:2.7866,0) -- (axis cs:2.7866,{ln(2.7866)-1});
-    \end{axis}
-  \end{tikzpicture}
-  \captionof*{figure}{Primera iteración: La secante que une \(x_0\) y \(x_1\) corta al eje \(x\) en \(x_2\), muy cerca de la raíz real.}
-  \label{fig:ejemplo_secantes}
-\end{center}
+\input{chapters/unit_3/media/secantes.tex}
 \end{example}

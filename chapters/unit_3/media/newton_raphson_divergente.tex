@@ -1,0 +1,45 @@
+
+\begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=10cm, height=6cm, 
+      ylabel={$y$},
+      xmin=-8.5, xmax=8.5,
+      ymin=-2.5, ymax=2.5,
+      axis lines=center,
+      samples=200,
+      domain=-8:8,
+      xtick={-8,-4,0,4,8},
+      ytick={-2,-1,0,1,2},
+      grid=both
+    ]
+      % Función
+      \addplot[blue, semithick, samples=80, domain=-8:0]
+        { -((-x)^(1/3)) };
+      \addplot[blue, semithick, samples=80, domain=0:8]
+        { (x)^(1/3) };
+      \node[blue] at (axis cs:-4,1.5) {$f(x) = x^{1/3}$};
+      % Tangente en x0=1
+      \addplot[red, dashed, domain=-2:4] {1 + (1/3)*(x-1)};
+      \node[red] at (axis cs:2.5,2) {$T_0$};
+      \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(1,1)};
+      \node at (axis cs:1,1) [below right] {$x_0=1$};
+
+      % x1
+      \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(-2,0)};
+      \node at (axis cs:-2,0) [above left] {$x_1=-2$};
+
+      % Tangente en x1=-2
+      \addplot[orange, dashed, domain=-6:4] {-1.26 + (0.21)*(x+2)};
+      \node[orange] at (axis cs:-4.5,-1.2) {$T_1$};
+      \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(-2,-1.26)};
+
+      % x2
+      \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(4,0)};
+      \node at (axis cs:4,0) [below right] {$x_2=4$};
+
+    \end{axis}
+  \end{tikzpicture}
+  \captionof*{figure}{Ejemplo donde el método de Newton-Raphson diverge: la sucesión oscila y se aleja de la raíz \(x = 0\)}
+  \label{fig:newton_divergente}
+\end{center}

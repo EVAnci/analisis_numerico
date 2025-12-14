@@ -1,24 +1,20 @@
-\subsection{Interpolación polinómica de Lagrange}
+\section{Interpolación polinómica de Lagrange}
 
 Sea una función \(f(x)\) conocida solo en ciertos puntos \(x_0, x_1, \dots, x_n\), con valores \(f(x_0), f(x_1), \dots, f(x_n)\). Se busca un polinomio \(P_n(x)\) de grado \(n\) tal que:
-
 \[
 P_n(x_i) = f(x_i) \quad \text{para } i = 0, 1, \dots, n
 \]
-
 Este problema puede resolverse por distintos métodos. A continuación se presenta el método propuesto por Lagrange, que permite construir el polinomio sin resolver sistemas.
 
-\subsubsection{Interpolación de Lagrange}
-
-Aquí realizaremos un pequeño repaso para refrescar lo que hemos visto anteriormente. Mas, para su sorpresa, el desarrollo completo del polinomio de Lagrange ya lo vimos completo (ver la proposición \ref{prop:lagrange} y su demostración).
+\subsection{Interpolación de Lagrange}
 
 Se define una familia de polinomios \(L_i(x)\), llamados polinomios base de Lagrange, que cumplen:
 
 \[
 L_i(x_j) = 
 \begin{cases}
-1 & \text{si } i = j \\
-0 & \text{si } i \ne j
+1 & \text{si } j = i \\
+0 & \text{si } j \neq i 
 \end{cases}
 \]
 

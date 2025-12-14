@@ -1,30 +1,17 @@
 \section{Tipos de error}
 
-Considere una magnitud, cuyo valor real es $x$ y cuyo valor aproximado es $X$.
+Considere una magnitud, cuyo valor real es \(x\) y cuyo valor aproximado es \(X\).
 
 \begin{definition}[Error absoluto]
-  Se define el \textbf{error absoluto} $\varepsilon_x$ como la diferencia entre el valor exacto y el aproximado:
-  $$
+  Se define el \textbf{error absoluto} \(\varepsilon_x\) como la diferencia entre el valor exacto y el aproximado:
+  \[
   \varepsilon_x = x - X
-  $$
+  \]
 \end{definition}
 
 \begin{example}
   Supongamos que hemos medido el diámetro de una esfera con una regla (escalada en cm) un valor \(X=1 \texttt{cm}\). 
-  \begin{center}
-    \begin{tikzpicture}
-      \shade[ball color=orange] (0.515,1) circle (.515);
-      \shade[top color=white,bottom color=lightgray,opacity=.7] (-0.3,0) rectangle (6.3,1);
-      \draw[thin] (-0.3,0) rectangle (6.3,1);
-      \foreach \x in {0,...,5} {
-        \draw (\x,1) -- (\x,.8) node[below] {\scriptsize$\x$};
-        \foreach \m in {1,...,9} {
-          \draw ($(\x+0.\m,1)$) -- ($(\x+0.\m,0.9)$);
-        }
-      }
-      \draw (6,1) -- (6,.8) node[below] {\scriptsize$6$};
-    \end{tikzpicture}
-  \end{center}
+  \input{chapters/unit_1/media/rule_example.tex}
   Como la menor escala de la regla es el milímetro, entonces hay un error de lectura de medida. Digamos que conocemos que la medida real del elemento es \(x=1.03\) entonces el error absoluto será de:
   \[
     \varepsilon_x = x - X = 1.03 - 1 = 0.03
@@ -44,17 +31,17 @@ Es muy raro que se conozcan los valores reales\footnote{Si se puede conocer el v
     X-\Delta_x^\circ\leq x \leq X+ \Delta_x^\circ\quad \Rightarrow \quad x = X \pm \Delta_x^\circ
     \label{eq_cota_error_absoluto}
   \end{equation}
-  Siendo el resultado \eqref{eq_cota_error_absoluto} la forma más usual de representar el valor $x$ en la práctica.
+  Siendo el resultado \eqref{eq_cota_error_absoluto} la forma más usual de representar el valor \(x\) en la práctica.
 \end{definition}
 
 Manteniendo el ejemplo \ref{ej_error_absoluto}, como puede observar, si no conocemos el valor real, entonces, se puede decir que como mucho estará alejado \(0.05\texttt{cm}\) del valor medido. Entonces \(\Delta_x^\circ = 0.05 \texttt{cm}\) y como \(x=1.03\texttt{cm}\), se tiene
-$$
-  0.05 \texttt{cm} \geqslant \left\lvert 1.03 - 1 \right\rvert [\texttt{cm}] = 0.03 \texttt{cm}
-$$
+\[
+0.05 \texttt{cm} \geqslant \left\lvert 1.03 - 1 \right\rvert [\texttt{cm}] = 0.03 \texttt{cm}
+\]
 Donde el signo igual se debe a que el valor real puede tomar a lo menos \(0.95\texttt{cm}\) o a lo sumo \(1.05\texttt{cm}\). Esto es la cota de error absoluto.
-$$
-  x=1\pm0.05
-$$
+\[
+x=1\pm0.05
+\]
 En otras palabras, queremos asegurar que el valor real esté contenido o \textit{acotado} en el intervalo:
 \[
   x \in [X-\Delta_x^\circ,X+\Delta_x^\circ]
@@ -63,7 +50,7 @@ En otras palabras, queremos asegurar que el valor real esté contenido o \textit
 
 El error absoluto nos da un valor de error en la misma unidad en la que se está trabajando. En el ejemplo \ref{ej_error_absoluto} vimos que el error absoluto era de \(0.03\) \textbf{\texttt{cm}}. Esta forma de ver el error no nos permite saber si el error es grande o pequeño, solo nos muestra el valor crudo. Para poder saber qué tan grande o pequeño es un error usamos el \textbf{error relativo}.
 \begin{definition}[Error relativo]
-  Se define el error relativo $\rho_x$ como el error absoluto por unidad de valor exacto
+  Se define el error relativo \(\rho_x\) como el error absoluto por unidad de valor exacto
   \[
     \rho_x = \frac{\varepsilon_x}{x} = \frac{x-X}{x}
   \]
@@ -85,10 +72,10 @@ Vea que el error relativo indica qué tanto error tiene la medida que realizamos
   \rho_x \cdot 100\% = 2.9\%
 \]
 \begin{definition}[Error relativo porcentual]
-  Se define el error porcentual $\delta_x$ como el error relativo expresado como porcentaje:
-  $$
+  Se define el error porcentual \(\delta_x\) como el error relativo expresado como porcentaje:
+  \[
   \delta_x = 100\rho_x
-  $$
+  \]
   Al igual que el error absoluto, el error relativo también puede ser positivo o negativo.
 \end{definition}
 
@@ -97,21 +84,21 @@ Véase que el error relativo (o relativo porcentual) ya no presenta unidades, es
 Debido a la imposibilidad de determinar los valores exactos, en la realidad se trabaja utilizando \textit{cotas de error}, números positivos mayores o iguales a los valores absolutos del error. Consecuentemente, así como se tiene la cota de error absoluto, también usamos la \textbf{cota de error relativo}.
 
 \begin{definition}[Cota de error relativo]
-  La cota de error relativo $\rho_x^\circ$ representa, en la mayoría de los casos, el máximo valor que el error relativo puede tomar
+  La cota de error relativo \(\rho_x^\circ\) representa, en la mayoría de los casos, el máximo valor que el error relativo puede tomar
   \[
     \rho_x^\circ = \frac{\Delta_x^\circ}{\lvert X\rvert}
   \]
   de modo que 
-  $$
+  \[
   \rho_x^\circ \geqslant \rho_x
-  $$
+  \]
 \end{definition}
 
 \begin{definition}[Cota de error relativo porcentual]
   Es la cota de error relativo expresada como porcentaje 
-  $$
+  \[
   \delta_x^\circ = 100 \rho_x^\circ
-  $$
+  \]
 \end{definition}
 
 \section{Propagación del error}
@@ -122,7 +109,7 @@ Al operar con variables con error se generan resultados con errores. La influenc
 
 Se tienen dos aproximaciones \(X\) e \(Y\) de dos valores \(x\) e \(y\) junto con sus respectivos errores absolutos \(\varepsilon_x\) y \(\varepsilon_y\). 
 
-Representamos la suma real de los valores como $s$ y la suma de las mediciones como $S$,
+Representamos la suma real de los valores como \(s\) y la suma de las mediciones como \(S\),
 \begin{align*}
   s&=x+y \\ 
   S&=X+Y
@@ -148,7 +135,7 @@ El mismo comportamiento si se trata de una resta.
 
 \subsection{Multiplicación}
 
-Se tienen dos aproximaciones $X$ e $Y$ de dos valores $x$ e $y$ junto con sus errores absolutos. Representamos al producto real de los valores como $p$ y al producto de las mediciones como $P$,
+Se tienen dos aproximaciones \(X\) e \(Y\) de dos valores \(x\) e \(y\) junto con sus errores absolutos. Representamos al producto real de los valores como \(p\) y al producto de las mediciones como \(P\),
 \begin{gather*}
   p=xy \\ 
   P=XY
@@ -160,7 +147,7 @@ El error absoluto es
   \varepsilon_p = xy - ((x-\varepsilon_x)(y-\varepsilon_y)) \\ 
   \varepsilon_p = xy - (xy-x\varepsilon_y - y\varepsilon_x + \varepsilon_x\varepsilon_y)
 \end{gather*}
-Y utilizando una aproximación de primer orden (asumiendo $\varepsilon_x\varepsilon_y\approx 0$), entonces:
+Y utilizando una aproximación de primer orden (asumiendo \(\varepsilon_x\varepsilon_y\approx 0\)), entonces:
 \begin{gather*}
   \varepsilon_p = xy - (xy-x\varepsilon_y-y\varepsilon_x+\varepsilon_x\varepsilon_y) \\ 
   \varepsilon_p \approx xy-xy+x\varepsilon_y+y\varepsilon_x \\ 
@@ -173,25 +160,25 @@ El error relativo entonces puede calcularse como:
   \boxed{\rho_p\approx\rho_x+\rho_y}
 \end{gather*}
 Vemos que en el producto los errores relativos se suman. Luego, las cotas de error serán: 
-$$
+\[
 \Delta_p^\circ = \lvert X \rvert \Delta_y + \lvert Y \rvert \Delta_x \qquad \text{y}\qquad \rho_p^\circ = \rho_x^\circ + \rho_y^\circ
-$$
+\]
 
 Evidentemente, si buscamos una igualdad estricta, esta demostración no es una igualdad sino una aproximación. En la práctica, se usan estas aproximaciones de primer orden debido a que los errores son, en general, muy pequeños.
 
 \begin{example}
-  ¿Por qué, a pesar de ser pequeño, se desprecia $\varepsilon_x\varepsilon_y$? El argumento se basa en el orden de magnitud.
+  ¿Por qué, a pesar de ser pequeño, se desprecia \(\varepsilon_x\varepsilon_y\)? El argumento se basa en el orden de magnitud.
 
-  Supongamos que los errores son del orden de $10^{-3}=0.001$. Los errores lineales $\varepsilon_x$ y $\varepsilon_y$ tienen magnitud de $10^{-3}$. El término cuadrático $\varepsilon_x\varepsilon_y$ tiene magnitud de $10^{-3}\times10^{-3}=10^{-6}$. Es decir, el término cruzado es inmensamente más pequeño que los otros dos. Por eso se dice que ``se desprecia por ser infinitésimo de orden superior''.
+  Supongamos que los errores son del orden de \(10^{-3}=0.001\). Los errores lineales \(\varepsilon_x\) y \(\varepsilon_y\) tienen magnitud de \(10^{-3}\). El término cuadrático \(\varepsilon_x\varepsilon_y\) tiene magnitud de \(10^{-3}\times10^{-3}=10^{-6}\). Es decir, el término cruzado es inmensamente más pequeño que los otros dos. Por eso se dice que ``se desprecia por ser infinitésimo de orden superior''.
 \end{example}
 
 \subsection{Radicación}
 
-Se tiene una aproximación $X$ de un valor real $x$, junto con su respectivo error absoluto $\varepsilon_x$. Representamos la raíz real de $x$ como $r$ y la raíz de la aproximación como $R$,
+Se tiene una aproximación \(X\) de un valor real \(x\), junto con su respectivo error absoluto \(\varepsilon_x\). Representamos la raíz real de \(x\) como \(r\) y la raíz de la aproximación como \(R\),
 \begin{gather*}
-  r=\sqrt{x} \qquad \text{y} \qquad R=\sqrt{X}
-\end{gather*}
-El error absoluto de la radicación es,
+  r=\sqrt{x} \qquad \text{y} \qquad R=\sqrt{X} 
+\end{gather*} 
+El error absoluto de la radicación es, 
 \begin{align*}
   \varepsilon_r &= r-R \\ 
   \varepsilon_r &= x^{1/2} - X^{1/2} \\ 
@@ -199,17 +186,17 @@ El error absoluto de la radicación es,
 \end{align*}
 \begin{note}
   Utilice la serie binomial (o generalización del binomio de Newton) para expandir el binomio del miembro derecho. La serie binomial para este caso es 
-  $$
+  \[
   (x-y)^k = \sum_{n=0}^\infty \begin{pmatrix}
-    r \\ n
-  \end{pmatrix} (-1)^n y^n x^{r-n}
-  $$
+      r \\ n
+    \end{pmatrix} (-1)^n y^n x^{r-n}
+  \]
   donde el coeficiente combinatorio se calcula como
-  $$
+  \[
   \begin{pmatrix}
-    r \\ n
-  \end{pmatrix} = \frac{r(r-1)(r-2)\cdots(r-n+1)}{n!}
-  $$
+      r \\ n
+    \end{pmatrix} = \frac{r(r-1)(r-2)\cdots(r-n+1)}{n!}
+  \]
 \end{note}
 Aplicando la serie binomial
 \begin{align*}
@@ -218,7 +205,7 @@ Aplicando la serie binomial
   \end{pmatrix} (-1)^n y^n x^{1/2-n} \\ 
     \varepsilon_r &= x^{1/2} - \left(x^{1/2}-\frac{1}{2}\varepsilon_x x^{-1/2}-\frac{1}{8}\varepsilon_x^2 x^{-3/2}-\cdots\right) \\ 
 \end{align*}
-Podemos despreciar los términos que contienen $\varepsilon_x^n$ con $n\geqslant 2$, 
+Podemos despreciar los términos que contienen \(\varepsilon_x^n\) con \(n\geqslant 2\), 
 \begin{align*}
   \varepsilon_r &\approx x^{1/2}-\left( x^{1/2}-\frac{1}{2}\varepsilon_x x^{-1/2} \right) \\ 
   \varepsilon_r &\approx \cancel{x^{1/2}} - \cancel{x^{1/2}}+\frac{1}{2}\varepsilon_x x^{-1/2} \\ 
@@ -240,10 +227,10 @@ Reemplazando \eqref{eq_error_radicacion} en \eqref{eq_error_rel_radicacion}, res
   \rho_r &= \frac{1}{2}\cdot\frac{\varepsilon_x}{\sqrt{x}\sqrt{x}} \\ 
   \rho_r &= \frac{1}{2}\cdot\frac{\varepsilon_x}{x}
 \end{align*}
-Nótese que la radicación atenúa el error. Dado la imposibilidad de calcular $\rho_r$ debido a que no se puede conocer $\varepsilon_x$, podemos usar las cotas de error; resultando
-$$
+Nótese que la radicación atenúa el error. Dado la imposibilidad de calcular \(\rho_r\) debido a que no se puede conocer \(\varepsilon_x\), podemos usar las cotas de error; resultando
+\[
 \rho_r^\circ = \frac{1}{2}\frac{\Delta_x^\circ}{X}
-$$
+\]
 
 \subsection{División}
 
@@ -265,10 +252,10 @@ Q=\frac{X+\varepsilon_x}{Y+\varepsilon_y}
 = \frac{X+\varepsilon_x}{Y}\cdot\frac{1}{1+\dfrac{\varepsilon_y}{Y}}.
 \]
 \begin{note}
-  Use la serie geométrica (o binomial con exponente $-1$) para obtener una expresión equivalente en el denominador. La serie geométrica convergente es 
-  $$
+  Use la serie geométrica (o binomial con exponente \(-1\)) para obtener una expresión equivalente en el denominador. La serie geométrica convergente es 
+  \[
   \frac{1}{1-r}=\sum_{n=0}^\infty r^n \qquad \text{con } |r|<1
-  $$
+  \]
 \end{note}
 Sea \(u=\dfrac{\varepsilon_y}{Y}\). Para \(|u|<1\) podemos usar la serie
 \[
@@ -349,17 +336,17 @@ Buscamos determinar la cota de error superior del error de una función genéric
 
 \subsection*{\color{gray}Variable única}
 
-Sea $f$ una función dependiente de una sola variable independiente $x$ y sea $X$ una aproximación de $x$. La cota de error absoluto al evaluar $f$ sobre la aproximación puede calcularse como 
+Sea \(f\) una función dependiente de una sola variable independiente \(x\) y sea \(X\) una aproximación de \(x\). La cota de error absoluto al evaluar \(f\) sobre la aproximación puede calcularse como 
 \begin{equation}
   \Delta_f^\circ = \lvert f(x)-f(X)\rvert
   \label{eq_error_variable_unica_funcion}
 \end{equation}
-El problema para evaluar $\Delta_f^\circ$ es que se desconoce $f(x)$ porque se desconoce $x$. Podemos superar esta dificultad mediante la serie de Taylor centrada en $X$, siempre que $f(x)$ sea continua y diferenciable.
+El problema para evaluar \(\Delta_f^\circ\) es que se desconoce \(f(x)\) porque se desconoce \(x\). Podemos superar esta dificultad mediante la serie de Taylor centrada en \(X\), siempre que \(f(x)\) sea continua y diferenciable.
 \begin{gather*}
   f(x)=f(X)+f'(X)(x-X)+\frac{f''(X)}{2}(x-X)^2 +\cdots\\
   f(x)=f(X)+f'(X)\varepsilon_x+\frac{f''(X)}{2}\varepsilon_x^2 +\cdots 
 \end{gather*}
-Ya que en los términos superiores a $n=1$ son de la forma $\varepsilon_x^n$ con $n\geqslant2$, estos términos pueden ser despreciables. De forma que podemos realizar una aproximación de primer orden a la solución
+Ya que en los términos superiores a \(n=1\) son de la forma \(\varepsilon_x^n\) con \(n\geqslant2\), estos términos pueden ser despreciables. De forma que podemos realizar una aproximación de primer orden a la solución
 \begin{gather}
   f(x)=f(X)+f'(X)\varepsilon_x+\frac{f''(X)}{2}\cancel{\varepsilon_x^2} + \frac{f'''(X)}{6}\cancel{\varepsilon_x^3}+\cdots \notag\\ 
   f(x)\approx f(X)+f'(X)\varepsilon_x\notag\\ 
@@ -372,7 +359,7 @@ Reemplazamos \eqref{eq_error_variable_unica_funcion_aproximacion} en \eqref{eq_e
   \Delta_f^\circ = \lvert f(x)-f(X)\rvert \\ 
   \Delta_f^\circ \approx \lvert f'(X)\varepsilon_x\rvert
 \end{gather*}
-En la realidad, no podemos determinar el error real $\varepsilon_x$, pero si la cota de error $\Delta_x^\circ$. Y ya que $\Delta_x^\circ > \varepsilon_x$, es válido expresar la cota de error de la función como 
+En la realidad, no podemos determinar el error real \(\varepsilon_x\), pero si la cota de error \(\Delta_x^\circ\). Y ya que \(\Delta_x^\circ > \varepsilon_x\), es válido expresar la cota de error de la función como 
 \begin{gather*}
   \Delta_f^\circ \approx \lvert f'(X)\Delta_x^\circ \rvert \\ 
   \Delta_f^\circ \approx \lvert f'(X)\rvert \Delta_x^\circ
@@ -381,12 +368,12 @@ Este valor representa una estimación del error de la función, pero no su valor
 
 \subsection*{\color{gray}Variable múltiple}
 
-Sea $f$ una función de varias variables $(x_1,x_2,\dots,x_n)$, de las cuales tenemos las aproximaciones $(X_1,X_2,\dots,X_n)$. La cota de error superior al evaluar $f$ sobre la aproximación puede calcularse como 
+Sea \(f\) una función de varias variables \((x_1,x_2,\dots,x_n)\), de las cuales tenemos las aproximaciones \((X_1,X_2,\dots,X_n)\). La cota de error superior al evaluar \(f\) sobre la aproximación puede calcularse como 
 \begin{equation}
   \Delta_f^\circ =\lvert f(x_1,x_2,\dots,x_n)-f(X_1,X_2,\dots,X_n)\rvert
   \label{eq_error_multivariable}
 \end{equation}
-El problema para evaluar $\Delta_f^\circ$, al igual que para las funciones de una única variable, es que se desconoce $f(x_1,x_2,\dots,x_n)$ porque se desconocen $x_1,x_2,\dots,x_n$. Podemos superar esta dificultad mediante la serie de Taylor de múltiples variables centrada en $(X_1,X_2,\dots,X_n)$, siempre que $f$ sea continua y diferenciable.
+El problema para evaluar \(\Delta_f^\circ\), al igual que para las funciones de una única variable, es que se desconoce \(f(x_1,x_2,\dots,x_n)\) porque se desconocen \(x_1,x_2,\dots,x_n\). Podemos superar esta dificultad mediante la serie de Taylor de múltiples variables centrada en \((X_1,X_2,\dots,X_n)\), siempre que \(f\) sea continua y diferenciable.
 
 Planteamos los vectores
 \begin{gather*}
@@ -403,26 +390,26 @@ Planteamos los vectores
 \begin{note}
   En esta demostración usaremos la serie de Taylor para funciones de varias variables de orden uno (gradiente). También puede demostrarse para términos de orden dos (Hessiana) o de orden superior (notación multi-índice). En cualquier caso, la conclusión de la demostración es la misma.
 
-  Para una función escalar $f:\mathbb{R}^n \mapsto \mathbb{R}$ que es suficientemente suave, podemos aproximarla cerca de un punto $a=(a_1,a_2,\dots,a_n)$ mediante polinomios en las variables $(x_1-a_1,x_2-a_2,\dots,x_n-a_n)$.
+  Para una función escalar \(f:\mathbb{R}^n \mapsto \mathbb{R}\) que es suficientemente suave, podemos aproximarla cerca de un punto \(a=(a_1,a_2,\dots,a_n)\) mediante polinomios en las variables \((x_1-a_1,x_2-a_2,\dots,x_n-a_n)\).
 
   La serie de Taylor para terminos de primer orden es 
-  $$
+  \[
   f(x_1,x_2,\dots,x_n)\approx f(a_1,a_2,\dots,a_n) + \sum_{m=1}^n \frac{\partial f}{\partial x_i}(a)(x_i-a_i)
-  $$
+  \]
   Nótese que esta serie, tiene como resultado un polinomio de grado uno, y por tanto es una aproximación lineal.
 \end{note}
-Con esto, planteamos la serie de Taylor centrada en $\vec{X}$ como 
+Con esto, planteamos la serie de Taylor centrada en \(\vec{X}\) como 
 \begin{gather*}
   f(\vec{x})\approx f(\vec{X}) + \nabla\left. f \right\rvert_{\vec{X}} \cdot \left(\vec{x}-\vec{X}\right)  \\
   f(\vec{x})\approx f(\vec{X}) + \nabla\left. f \right\rvert_{\vec{X}} \cdot \vec{\varepsilon}_x 
 \end{gather*}
 \begin{note}
-  Aquí, $\nabla$ es el operador gradiente. Esto es 
-  $$
+  Aquí, \(\nabla\) es el operador gradiente. Esto es 
+  \[
   \nabla = \frac{\partial}{\partial x_1} + \frac{\partial}{\partial x_2} + \cdots + \frac{\partial}{\partial x_n}
-  $$
+  \]
 \end{note}
-En este caso no hay términos cuadráticos, debido a que la serie que hemos tomado ya es una representación lineal de $f$. Sin embargo, si se hubiese tomado la representación de orden dos (o de orden superior) los términos superiores a $n=2$ contienen productos de errores absolutos: $\varepsilon_n\varepsilon_m$, los cuales pueden ser despreciados. De esta forma podemos aproximar la solución a:
+En este caso no hay términos cuadráticos, debido a que la serie que hemos tomado ya es una representación lineal de \(f\). Sin embargo, si se hubiese tomado la representación de orden dos (o de orden superior) los términos superiores a \(n=2\) contienen productos de errores absolutos: \(\varepsilon_n\varepsilon_m\), los cuales pueden ser despreciados. De esta forma podemos aproximar la solución a:
 \begin{align}
   f(\vec{x}) &\approx f(\vec{X})+\nabla \left. f\right\rvert_{\vec{X}}\cdot \vec{\varepsilon}_x  \notag\\ 
   f(\vec{x}) - f(\vec{X}) &\approx \nabla \left. f\right\rvert_{\vec{X}}\cdot \vec{\varepsilon}_x  \notag\\ 
@@ -443,7 +430,7 @@ Al reemplazar \eqref{eq_error_multivariable_taylor} en \eqref{eq_error_multivari
    \left\lvert \left.\frac{\partial f}{\partial x_2}\right|_{\vec{X}} \cdot \varepsilon_2 \right\rvert + \cdots +
    \left\lvert \left.\frac{\partial f}{\partial x_n}\right|_{\vec{X}} \cdot \varepsilon_n \right\rvert 
 \end{align*}
-Operando de la misma manera que para funciones de una sola variable, en la realidad no podemos determinar los errores $\varepsilon_1,\varepsilon_2,\dots,\varepsilon_n$, pero si las cotas de error absoluto $\Delta_1^\circ,\Delta_2^\circ,\dots,\Delta_n^\circ$. Y ya que $\Delta_i^\circ > \varepsilon_i$, es válido expresar la cota de error de la función como
+Operando de la misma manera que para funciones de una sola variable, en la realidad no podemos determinar los errores \(\varepsilon_1,\varepsilon_2,\dots,\varepsilon_n\), pero si las cotas de error absoluto \(\Delta_1^\circ,\Delta_2^\circ,\dots,\Delta_n^\circ\). Y ya que \(\Delta_i^\circ > \varepsilon_i\), es válido expresar la cota de error de la función como
 \begin{align*}
   \Delta_f^\circ &\approx  
    \left\lvert \left.\frac{\partial f}{\partial x_1}\right|_{\vec{X}} \cdot \Delta_1^\circ \right\rvert + 
@@ -456,23 +443,23 @@ Operando de la misma manera que para funciones de una sola variable, en la reali
 \end{align*}
 
 \begin{example}
-  Sea $d=3.7\pm 0.05$\texttt{cm} el diámetro de una esfera. Determinar las cotas para el error absoluto y relativo para el cálculo de su volumen $v$. Considérese la siguiente aproximación de $\pi\approx\Pi=3.14$.
+  Sea \(d=3.7\pm 0.05\)\texttt{cm} el diámetro de una esfera. Determinar las cotas para el error absoluto y relativo para el cálculo de su volumen \(v\). Considérese la siguiente aproximación de \(\pi\approx\Pi=3.14\).
 
-  Se sabe que $v=\frac{\pi d^3}{6}\approx26.51\text{\texttt{cm}}^3$. Esta será la función a analizar. Entonces 
-  $$
-  \Delta_v^\circ = \left\lvert \frac{\partial v}{\partial \Pi}(\Pi,D) \right\rvert \Delta_\Pi^\circ + \left\lvert \frac{\partial v}{\partial D}(\Pi,D) \right\rvert \Delta_D^\circ
-  $$
-  Donde $\Pi$ y $D$ son las aproximaciones de $\pi$ y $d$. Por tanto,
+  Se sabe que \(v=\frac{\pi d^3}{6}\approx26.51\text{\texttt{cm}}^3\). Esta será la función a analizar. Entonces 
+  \[
+\Delta_v^\circ = \left\lvert \frac{\partial v}{\partial \Pi}(\Pi,D) \right\rvert \Delta_\Pi^\circ + \left\lvert \frac{\partial v}{\partial D}(\Pi,D) \right\rvert \Delta_D^\circ
+\]
+  Donde \(\Pi\) y \(D\) son las aproximaciones de \(\pi\) y \(d\). Por tanto,
   \begin{align*}
     \left\lvert \frac{\partial v}{\partial \Pi}(\Pi,D) \right\rvert &= \frac{D^3}{6} = 8.44 \text{\texttt{cm}}\\
     \left\lvert \frac{\partial v}{\partial D}(\Pi,D) \right\rvert &= 3D^2\frac{\Pi}{6} = \frac{\Pi D^2}{2} = 21.49 \text{\texttt{cm}}
   \end{align*}
-  De la consigna podemos obtener la cota de error de $D$, siendo $\Delta_D^\circ=0.05$. La cota de error de $\Pi$, asumiendo redondeo correcto, podemos usar $\Delta_\Pi^\circ = 0.005$. Entonces, reemplazando en $\Delta_v^\circ$
-  $$
+  De la consigna podemos obtener la cota de error de \(D\), siendo \(\Delta_D^\circ=0.05\). La cota de error de \(\Pi\), asumiendo redondeo correcto, podemos usar \(\Delta_\Pi^\circ = 0.005\). Entonces, reemplazando en \(\Delta_v^\circ\)
+  \[
   \Delta_v^\circ = (8.44)(0.005)+(21.49)(0.05) = 1.12\text{\texttt{cm}}^3
-  $$
-  Así, entonces $v=26.51\pm 1.12\text{\texttt{cm}}^3$. Y el error relativo resulta,
-  $$
+  \]
+  Así, entonces \(v=26.51\pm 1.12\text{\texttt{cm}}^3\). Y el error relativo resulta,
+  \[
   \rho_v^\circ = \frac{1.12}{26.51}=0.04 \qquad \Rightarrow \qquad \delta_v =100\rho_x^\circ = 4\%
-  $$
+  \]
 \end{example}

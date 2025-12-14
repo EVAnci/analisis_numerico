@@ -1,0 +1,47 @@
+\begin{minipage}{0.45\textwidth}
+    \textbf{Iteración 1:}
+    Calculamos la intersección de la secante:
+    \[
+    x_1 = 3 - \frac{5(3-1)}{5 - (-3)} = 1.75
+    \]
+    Evaluamos $f(1.75) \approx -0.937$.
+    Como $f(1.75) \cdot f(3) < 0$, la raíz está en $[1.75, 3]$.
+    El extremo izquierdo se mueve ($a \leftarrow 1.75$).
+    
+    \vspace{0.5em}
+    \textbf{Iteración 2:}
+    Nueva secante entre $1.75$ y $3$:
+    \[
+    x_2 = 3 - \frac{5(3-1.75)}{5 - (-0.937)} \approx 1.947
+    \]
+    Notamos cómo $x$ se acerca a la raíz real ($\alpha=2$).
+\end{minipage}
+\hfill
+\begin{minipage}{0.5\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.7, transform shape]
+        \draw (2.6,3) node {\large $f(x)$};
+        \draw [->,gray] (0,0) -- (6.25,0) node [right] {\large $x$};
+        
+        % Curva
+        \draw [semithick, red] (0,-1) to [out=5,in=-135] (6,2.5); 
+        
+        % Límites iniciales
+        \draw [dashed, gray] (0,0) to (0,-1);
+        \draw [dashed, gray] (6,0) to (6,2.5);
+        \fill (3.1,0) circle (2pt) node [below] {\large $\alpha$};
+        \fill (0,0) circle (2pt) node [above] {\large $a_1$};
+        \fill (6,0) circle (2pt) node [below] {\large $b_1$};
+        
+        % Secante 1 (Azul)
+        \draw [densely dashed, blue] (0,-1) to (6,2.5);
+        \fill[blue] (1.7,0) circle (2pt) node [above left] {\large $x_1$}; 
+        \draw [dotted, blue] (1.7,0) -- (1.7,-0.65); % Proyección a la curva
+        
+        % Secante 2 (Verde azulado)
+        % Imaginamos el punto en la curva para x1 aprox en (1.7, -0.65)
+        \draw [densely dashed, teal] (1.7,-0.65) to (6,2.5);
+        \fill[teal] (2.6,0) circle (2pt) node [above left] {\large $x_2$}; 
+    \end{tikzpicture}
+    \captionof*{figure}{\footnotesize Representación geométrica: Nótese como el extremo $b_1$ permanece fijo mientras $a_n$ avanza hacia la raíz.}
+\end{minipage}

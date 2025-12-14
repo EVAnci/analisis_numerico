@@ -1,0 +1,52 @@
+\begin{center}
+    % PRIMERA ITERACIÓN
+    \begin{minipage}[b]{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.5, transform shape]
+        \draw (3.5,1) node {\large $f(x)$};
+        \draw [->,gray] (0,0) -- (6.25,0) node [below] {\large $x$};
+        \draw [semithick, red] (0,1) to [out=-5,in=145] (6,-1); 
+        \draw [dashed, gray] (0,0) to (0,1);
+        \draw [dashed, gray] (6,0) to (6,-1);
+        \fill (4.31,0) circle (3pt) node [above] {\large $\alpha$};
+        \fill (0,0) circle (3pt) node [below] {\large $a_1$};
+        \fill (6,0) circle (3pt) node [above] {\large $b_1$};
+    \end{tikzpicture}
+    \captionof*{figure}{\small \textbf{Paso 1:} Intervalo inicial $[a_1, b_1]$.}
+    \end{minipage}
+    \hfill
+    % SEGUNDA ITERACIÓN
+    \begin{minipage}[b]{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.5, transform shape]
+        \draw (3.5,1) node {\large $f(x)$};
+        \draw [->,gray] (0,0) -- (6.25,0) node [below] {\large $x$};
+        \draw [semithick, red] (0,1) to [out=-5,in=145] (6,-1); 
+        \draw [dashed, gray] (0,0) to (0,1);
+        \draw [dashed, gray] (6,0) to (6,-1);
+        \fill (4.31,0) circle (3pt) node [above] {\large $\alpha$};
+        \fill (0,0) circle (3pt) node [below] {\large $a$};
+        \fill (6,0) circle (3pt) node [above] {\large $b$};
+        \fill[blue] (3,0) circle (3pt) node [below] {\large $x_1$};
+    \end{tikzpicture}
+    \captionof*{figure}{\small \textbf{Paso 2:} $x_1$ es punto medio. Como $f(x_1)>0$, la raíz está a la derecha.}
+    \end{minipage}
+    \hfill
+    % TERCERA ITERACIÓN
+    \begin{minipage}[b]{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.5, transform shape]
+        \draw (3.5,1) node {\large $f(x)$};
+        \draw [->,gray] (0,0) -- (6.25,0) node [below] {\large $x$};
+        \draw [semithick, red] (0,1) to [out=-5,in=145] (6,-1); 
+        \draw [dashed, gray] (0,0) to (0,1);
+        \draw [dashed, gray] (6,0) to (6,-1);
+        \fill (4.31,0) circle (3pt) node [below] {\large $\alpha$};
+        \fill (0,0) circle (3pt) node [below] {\large $a$};
+        \fill (6,0) circle (3pt) node [above] {\large $b$};
+        \fill (3,0) circle (3pt) node [below] {\large $a_2$}; % Nuevo a
+        \fill[blue] (4.5,0) circle (3pt) node [above right] {\large $x_2$};
+    \end{tikzpicture}
+    \captionof*{figure}{\small \textbf{Paso 3:} Nuevo intervalo $[x_1, b_1]$. Se calcula $x_2$.}
+    \end{minipage}
+\end{center}

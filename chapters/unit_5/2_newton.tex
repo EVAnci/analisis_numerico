@@ -49,15 +49,15 @@ Es decir, el patrón indica que se forma un factorial:
 Pero ¿Qué patrón se forma en el numerador? Para saberlo, primero tenemos que ver una definición.
 
 \begin{definition}[Diferencias finitas]
-  Se llama diferencia finita progresiva de orden 1 de $f_i$ al siguiente valor:
+  Se llama diferencia finita progresiva de orden 1 de \(f_i\) al siguiente valor:
   \[
     \Delta f_i = f_{i+1} - f_i
   \]
-  Y diferencia finita progresiva de orden $n+1$ de $f_i$ al valor:
+  Y diferencia finita progresiva de orden \(n+1\) de \(f_i\) al valor:
   \[
     \Delta^{n+1}f_i = \Delta^n f_{i+1} - \Delta^n f_{i}
   \]
-  es decir, una diferencia de dos diferencias progresivas de orden $n$. Esta es la parte \textbf{recursiva} de la definición.
+  es decir, una diferencia de dos diferencias progresivas de orden \(n\). Esta es la parte \textbf{recursiva} de la definición.
   \label{def:diferencias-finitas}
 \end{definition}
 
@@ -65,9 +65,9 @@ Para entender mejor el concepto veamos un ejemplo de cómo se aplica la definici
 
 \begin{center}
   \begin{tabular}{c|c|c|c|c|c}
-    $f_0$ & $f_1$ & $f_2$ & $f_3$ & $f_4$ & $f_5$ \\
+    \(f_0\) & \(f_1\) & \(f_2\) & \(f_3\) & \(f_4\) & \(f_5\) \\
     \hline 
-    $2$ & $5$ & $7$ & $10$ & $12$ & $16$
+    \(2\) & \(5\) & \(7\) & \(10\) & \(12\) & \(16\)
   \end{tabular}
 \end{center}
 
@@ -106,13 +106,13 @@ Y ya con esto tenemos el método para encontrar el polinomio interpolante.
 Hallar el polinomio que intepola los siguientes puntos:
 \begin{center}
   \begin{tabular}{c|ccccccc}
-    $x_i$ & $-3$ & $-1$ & $1$ & $3$ & $5$ & $7$ & $9$ \\
+    \(x_i\) & \(-3\) & \(-1\) & \(1\) & \(3\) & \(5\) & \(7\) & \(9\) \\
     \hline
-    $f(x_i)$ & $39$ & $19$ & $-21$ & $-57$ & $-65$ & $-21$ & $99$ 
+    \(f(x_i)\) & \(39\) & \(19\) & \(-21\) & \(-57\) & \(-65\) & \(-21\) & \(99\) 
   \end{tabular}
 \end{center}
 
-\noindent Si se tiene que realizar este ejercicio mediante el método de Lagrange tendríamos que encontrar 7 polinomios $L_k$. Veamos cómo resulta con este método:
+\noindent Si se tiene que realizar este ejercicio mediante el método de Lagrange tendríamos que encontrar 7 polinomios \(L_k\). Veamos cómo resulta con este método:
 
 \paragraph{Paso 1:} Verificamos que sean puntos equiespaciados.
 
@@ -128,11 +128,11 @@ Tenemos, para cada \(x_i\) que:
 Son equiespaciados y \(h=2\). Entonces podemos calcular todas las diferencias finitas. Antes de empezar a calcularlas, es importante que aprendas una técnica que te ayudará muchísimo a hacerlo rápidamente.
 
 Recordando \(\Delta f_i = f_{i+1} - f_i\) y \(\Delta^{n+1} f_i = \Delta^n f_{i+1} - \Delta^n f_{i}\). Entonces, con los primeros valores vamos a aplicar una técnica que se basa en representar las diferencias finitas mediante un diagrama triangular, y la próxima diferencia finita entre dos \(f_i\) se encuentra haciendo el elemento de abajo menos el elemento de arriba en el ``triangulo de diferencias''. Gráficamente es:
-\input{chapters/unit_5/graphics/demo_diff_finitas_triangular.tex}
+\input{chapters/unit_5/media/demo_diff_finitas_triangular.tex}
 
 Ahora si, procedemos a calcular todas las diferencias finitas. En la figura \ref{fig:triangulo_de_diferencias_finitas} están los valores calculados.
 
-\input{chapters/unit_5/graphics/ej_diferencias_finitas.tex}
+\input{chapters/unit_5/media/ej_diferencias_finitas.tex}
 
 Como podemos ver en la figura \ref{fig:triangulo_de_diferencias_finitas} a partir de la tercer diferencia finita \((\Delta^3)\) se obtienen valores nulos. Esto significa que tenemos diferencias finitas hasta de orden 3, sin embargo, este es un caso particular. Para una cantidad de \(n+1\) puntos dados, se tendrán, como máximo, \(n\) diferencias finitas. En este caso se podían tener como máximo 6 diferencias finitas.
 
@@ -154,7 +154,7 @@ Entonces, el polinomio (hasta \(a_3\)) será:
 \begin{align*}
   P(x) = a_0 + a_1(x-x_0) + a_2(x-x_0)(x-x_1) + a_3(x-x_0)(x-x_1)(x-x_2)
 \end{align*}
-En este caso solo se ha escrito hasta el coeficiente $a_3$ ya que el resto de coeficientes son cero, y se anularán. Entonces, reemplazando cada valor nos queda:
+En este caso solo se ha escrito hasta el coeficiente \(a_3\) ya que el resto de coeficientes son cero, y se anularán. Entonces, reemplazando cada valor nos queda:
 \begin{align*}
   P(x) &= 39 - 10(x+3) - \frac{5}{2}(x+3)(x+1) + \frac{1}{2}(x+3)(x+1)(x-1)
 \end{align*}
@@ -163,14 +163,14 @@ Esta respuesta es suficiente en general, pero si se pide el polinomio en forma n
   P(x)=\frac{1}{2}x^3 - x^2 - \frac{41}{2}x
 \]
 
-\paragraph{Pregunta extra:} Por todos los puntos dados y por el siguiente punto $(10,150)$ ¿Cuántos polinomios pasan de grado 3,6,7 y 10?
+\paragraph{Pregunta extra:} Por todos los puntos dados y por el siguiente punto \((10,150)\) ¿Cuántos polinomios pasan de grado 3,6,7 y 10?
 
 La idea de esta pregunta no es volver a calcular todo, sino utilizar aquello que hemos realizado para responder. Analicemos lo siguiente, al principio disponíamos de estos primeros 7 puntos:
 \begin{center}
   \begin{tabular}{c|ccccccc}
-    $x_i$ & $-3$ & $-1$ & $1$ & $3$ & $5$ & $7$ & $9$ \\
+    \(x_i\) & \(-3\) & \(-1\) & \(1\) & \(3\) & \(5\) & \(7\) & \(9\) \\
     \hline
-    $f(x_i)$ & $39$ & $19$ & $-21$ & $-57$ & $-65$ & $-21$ & $99$ 
+    \(f(x_i)\) & \(39\) & \(19\) & \(-21\) & \(-57\) & \(-65\) & \(-21\) & \(99\) 
   \end{tabular}
 \end{center}
 Sabemos de antemano (ya que lo hemos calculado) que por esos 7 puntos hay un \textbf{único} polinomio de grado 3 que pasa por todos ellos. Y no hay ningún otro polinomio de grado menor o igual a 6 (por el teorema de Lagrange). Entonces al agregar un nuevo punto, podemos sencillamente verificar si también pasa por el mismo polinomio de grado 3 que hemos calculado. Hacemos:
@@ -207,16 +207,16 @@ La diferencia finita regresiva de orden 1 se calcula como:
 \[
   \nabla f_i = f_i - f_{i-1}
 \]
-Al contrario de la progresiva, la regresiva toma la anterior y la resta a la $f_i$ actual. También puede definirse en forma recursiva como:
+Al contrario de la progresiva, la regresiva toma la anterior y la resta a la \(f_i\) actual. También puede definirse en forma recursiva como:
 \[
   \nabla^{n+1} f_i = \nabla^n f_i - \nabla^n f_{i-1} 
 \]
 Recordemos el ejemplo que vimos en la diferencia progresiva. Habíamos planteado la siguiente tabla:
 \begin{center}
   \begin{tabular}{c|c|c|c|c|c}
-    $f_0$ & $f_1$ & $f_2$ & $f_3$ & $f_4$ & $f_5$ \\
+    \(f_0\) & \(f_1\) & \(f_2\) & \(f_3\) & \(f_4\) & \(f_5\) \\
     \hline 
-    $2$ & $5$ & $7$ & $10$ & $12$ & $16$
+    \(2\) & \(5\) & \(7\) & \(10\) & \(12\) & \(16\)
   \end{tabular}
 \end{center}
 Si se quiere calcular la diferencia regresiva de orden 1 de \(f_3\) entonces se tiene:
@@ -234,14 +234,14 @@ Atención al siguiente detalle; ¿Cómo sería la diferencia progresiva de \(f_2
 Hallar el polinomio que intepola los siguientes puntos:
 \begin{center}
   \begin{tabular}{c|ccccccc}
-    $x_i$ & $-3$ & $-1$ & $1$ & $3$ & $5$ & $7$ & $9$ \\
+    \(x_i\) & \(-3\) & \(-1\) & \(1\) & \(3\) & \(5\) & \(7\) & \(9\) \\
     \hline
-    $f(x_i)$ & $39$ & $19$ & $-21$ & $-57$ & $-65$ & $-21$ & $99$ 
+    \(f(x_i)\) & \(39\) & \(19\) & \(-21\) & \(-57\) & \(-65\) & \(-21\) & \(99\) 
   \end{tabular}
 \end{center}
 Aquí, como ya se mencionó, podemos utilizar el mismo triangulo de diferencias finitas que ya calculamos, como se muestra en la figura \ref{fig:diff_regresivas}.
 
-\input{chapters/unit_5/graphics/diff_regresivas.tex}
+\input{chapters/unit_5/media/diff_regresivas.tex}
 
 Aquí, en vez de utilizar la parte superior del triángulo, vamos a utilizar la parte inferior ¿Por qué? La respuesta está en la misma ecuación de recursividad de diferencias regresivas, aquí se busca \(f_n\), no \(f_0\) como en diferencias progresivas.
 
@@ -276,58 +276,58 @@ Para abordar la interpolación de Newton-Gregory con el rigor necesario, primero
 
 \subsection{El Problema de Interpolación y la Base de Newton}
 
-Formalmente, supongamos que disponemos de un conjunto de $n+1$ puntos distintos en el plano, $(x_0, y_0), (x_1, y_1), \dots, (x_n, y_n)$, donde los valores $x_i$ (nodos) son únicos. Buscamos un polinomio $P_n(x)$ de grado menor o igual a $n$ que satisfaga la condición de interpolación:
-$$
-P_n(x_i) = y_i, \quad \text{para todo } i = 0, 1, \dots, n 
-$$
-El Teorema de Existencia y Unicidad garantiza que tal polinomio existe y es único. Sin embargo, la elección de la base para el espacio vectorial de los polinomios $\Pi_n$ determina la forma del interpolante.
+Formalmente, supongamos que disponemos de un conjunto de \(n+1\) puntos distintos en el plano, \((x_0, y_0), (x_1, y_1), \dots, (x_n, y_n)\), donde los valores \(x_i\) (nodos) son únicos. Buscamos un polinomio \(P_n(x)\) de grado menor o igual a \(n\) que satisfaga la condición de interpolación:
+\[
+P_n(x_i) = y_i, \quad \text{para todo } i = 0, 1, \dots, n
+\]
+El Teorema de Existencia y Unicidad garantiza que tal polinomio existe y es único. Sin embargo, la elección de la base para el espacio vectorial de los polinomios \(\Pi_n\) determina la forma del interpolante.
 \begin{itemize}
-  \item Base Monomial: $\{1, x, x^2, \dots, x^n\}$. Conduce a un sistema de ecuaciones lineales cuya matriz es la matriz de Vandermonde. Esta matriz suele estar mal condicionada, lo que hace que el cálculo de los coeficientes sea numéricamente inestable para $n$ grande.
-  \item Base de Lagrange: $\{L_0(x), L_1(x), \dots, L_n(x)\}$. Los polinomios base de Lagrange son ortogonales en los nodos (es decir, $L_i(x_j) = \delta_{ij}$). Aunque teóricamente hermosa, esta forma es computacionalmente rígida; añadir un nuevo punto requiere recalcular toda la base.
-  \item Base de Newton: $\{1, (x-x_0), (x-x_0)(x-x_1), \dots, \prod_{i=0}^{n-1}(x-x_i)\}$. Esta base triangular es la clave de la interpolación de Newton.
+  \item Base Monomial: \(\{1, x, x^2, \dots, x^n\}\). Conduce a un sistema de ecuaciones lineales cuya matriz es la matriz de Vandermonde. Esta matriz suele estar mal condicionada, lo que hace que el cálculo de los coeficientes sea numéricamente inestable para \(n\) grande.
+  \item Base de Lagrange: \(\{L_0(x), L_1(x), \dots, L_n(x)\}\). Los polinomios base de Lagrange son ortogonales en los nodos (es decir, \(L_i(x_j) = \delta_{ij}\)). Aunque teóricamente hermosa, esta forma es computacionalmente rígida; añadir un nuevo punto requiere recalcular toda la base.
+  \item Base de Newton: \(\{1, (x-x_0), (x-x_0)(x-x_1), \dots, \prod_{i=0}^{n-1}(x-x_i)\}\). Esta base triangular es la clave de la interpolación de Newton.
 \end{itemize}
 La forma de Newton del polinomio interpolador se expresa como una combinación lineal de los elementos de la base de Newton:
-$$
+\[
 P_n(x) = a_0 + a_1(x-x_0) + a_2(x-x_0)(x-x_1) + \dots + a_n(x-x_0)(x-x_1)\cdots(x-x_{n-1})
-$$
+\]
 \begin{note}
-La estructura de esta base revela su potencia. Observe que el término $k$-ésimo depende solo de los nodos $x_0$ hasta $x_{k-1}$. Esto significa que el sistema lineal para encontrar los coeficientes $a_k$ es triangular inferior.
+La estructura de esta base revela su potencia. Observe que el término \(k\)-ésimo depende solo de los nodos \(x_0\) hasta \(x_{k-1}\). Esto significa que el sistema lineal para encontrar los coeficientes \(a_k\) es triangular inferior.
 \end{note}
-Para encontrar $a_0$, evaluamos en $x_0$: $P_n(x_0) = a_0 = y_0$.
-Para encontrar $a_1$, evaluamos en $x_1$: $P_n(x_1) = a_0 + a_1(x_1-x_0) = y_1$, de donde despejamos $a_1$.
-Este proceso secuencial implica que el coeficiente $a_k$ solo depende de los puntos $(x_0, y_0), \dots, (x_k, y_k)$. Si decidimos añadir un punto $(x_{n+1}, y_{n+1})$, no necesitamos alterar los coeficientes $a_0, \dots, a_n$ ya calculados; simplemente añadimos un término más al polinomio.
+Para encontrar \(a_0\), evaluamos en \(x_0\): \(P_n(x_0) = a_0 = y_0\).
+Para encontrar \(a_1\), evaluamos en \(x_1\): \(P_n(x_1) = a_0 + a_1(x_1-x_0) = y_1\), de donde despejamos \(a_1\).
+Este proceso secuencial implica que el coeficiente \(a_k\) solo depende de los puntos \((x_0, y_0), \dots, (x_k, y_k)\). Si decidimos añadir un punto \((x_{n+1}, y_{n+1})\), no necesitamos alterar los coeficientes \(a_0, \dots, a_n\) ya calculados; simplemente añadimos un término más al polinomio.
 
 \subsection{Deducción de Diferencias Divididas}
 
-Los coeficientes $a_k$ en la forma de Newton no son números arbitrarios; son cantidades matemáticas precisas conocidas como diferencias divididas. Su definición recursiva es fundamental para la implementación algorítmica.
+Los coeficientes \(a_k\) en la forma de Newton no son números arbitrarios; son cantidades matemáticas precisas conocidas como diferencias divididas. Su definición recursiva es fundamental para la implementación algorítmica.
 
-Denotamos la diferencia dividida de la función $f$ sobre los nodos $x_i, \dots, x_{i+k}$ como $f[x_i, \dots, x_{i+k}]$.
+Denotamos la diferencia dividida de la función \(f\) sobre los nodos \(x_i, \dots, x_{i+k}\) como \(f[x_i, \dots, x_{i+k}]\).
 \begin{definition}
   \textbf{Diferencia de orden 0:} Es simplemente el valor de la función.
-  $$
-  f[x_i] = y_i
-  $$
+  \[
+f[x_i] = y_i
+\]
   \textbf{Diferencia de orden 1:} Representa la tasa de cambio promedio entre dos puntos.
-  $$
-  f[x_i, x_{i+1}] = \frac{f[x_{i+1}] - f[x_i]}{x_{i+1} - x_i}
-  $$
-  \textbf{Diferencia de orden $k$:} Se construye a partir de las diferencias de orden $k-1$.
-  $$
-  f[x_i, x_{i+1}, \dots, x_{i+k}] = \frac{f[x_{i+1}, \dots, x_{i+k}] - f[x_i, \dots, x_{i+k-1}]}{x_{i+k} - x_i}
-  $$
+  \[
+f[x_i, x_{i+1}] = \frac{f[x_{i+1}] - f[x_i]}{x_{i+1} - x_i}
+\]
+  \textbf{Diferencia de orden \(k\):} Se construye a partir de las diferencias de orden \(k-1\).
+  \[
+f[x_i, x_{i+1}, \dots, x_{i+k}] = \frac{f[x_{i+1}, \dots, x_{i+k}] - f[x_i, \dots, x_{i+k-1}]}{x_{i+k} - x_i}
+\]
 \end{definition}
-El coeficiente $a_k$ del polinomio de Newton resulta ser exactamente 
-$$
+El coeficiente \(a_k\) del polinomio de Newton resulta ser exactamente 
+\[
 f[x_0, x_1, \dots, x_k]
-$$ 
+\] 
 Así, el polinomio se reescribe como:
-$$
+\[
 P_n(x) = \sum_{k=0}^{n} f[x_0, \dots, x_k] \prod_{j=0}^{k-1} (x - x_j)
-$$
+\]
 \begin{property}
   \begin{itemize}
-    \item Invariancia ante Permutaciones: El valor de $f[x_0, \dots, x_k]$ no cambia si reordenamos los argumentos $x_i$. Esto es contraintuitivo dada la definición recursiva que parece depender del orden, pero es una propiedad crucial. Significa que el coeficiente principal del polinomio interpolador es independiente del orden en que procesamos los puntos.
-    \item Relación con Derivadas: Si $f$ es $k$ veces diferenciable, entonces $f[x_0, \dots, x_k] = \frac{f^{(k)}(\xi)}{k!}$ para algún $\xi$ en el intervalo que contiene los nodos. Esto confirma que las diferencias divididas son aproximaciones discretas de las derivadas normalizadas.
+    \item Invariancia ante Permutaciones: El valor de \(f[x_0, \dots, x_k]\) no cambia si reordenamos los argumentos \(x_i\). Esto es contraintuitivo dada la definición recursiva que parece depender del orden, pero es una propiedad crucial. Significa que el coeficiente principal del polinomio interpolador es independiente del orden en que procesamos los puntos.
+    \item Relación con Derivadas: Si \(f\) es \(k\) veces diferenciable, entonces \(f[x_0, \dots, x_k] = \frac{f^{(k)}(\xi)}{k!}\) para algún \(\xi\) en el intervalo que contiene los nodos. Esto confirma que las diferencias divididas son aproximaciones discretas de las derivadas normalizadas.
     \end{itemize}
 \end{property}
 
@@ -335,99 +335,131 @@ $$
 
 La transición de la interpolación general de Newton a la de Newton-Gregory ocurre cuando imponemos una restricción estructural a los datos: la equidistancia.
 
-Supongamos que los nodos están espaciados uniformemente con un paso constante $h > 0$.
-$$x_i = x_0 + i \cdot h, \quad i = 0, 1, \dots, n$$
+Supongamos que los nodos están espaciados uniformemente con un paso constante \(h > 0\).
+\[
+x_i = x_0 + i \cdot h, \quad i = 0, 1, \dots, n
+\]
 Esta regularidad permite simplificar las diferencias divididas (que requieren divisiones costosas y propensas a error por diferencias de coordenadas) en diferencias finitas (que solo requieren restas).
 
-Para formular las ecuaciones de Newton-Gregory, definimos dos operadores fundamentales que actúan sobre la secuencia de valores $y_i$.
+Para formular las ecuaciones de Newton-Gregory, definimos dos operadores fundamentales que actúan sobre la secuencia de valores \(y_i\).
 
-\paragraph{Operador de Diferencia Progresiva ($\Delta$)}
+\paragraph{Operador de Diferencia Progresiva (\(\Delta\))}
 La diferencia hacia adelante evalúa el cambio hacia valores próximos de la secuencia.
-$$\Delta f(x) = f(x+h) - f(x)$$
+\[
+\Delta f(x) = f(x+h) - f(x)
+\]
 
-Para la secuencia discreta: $\Delta y_i = y_{i+1} - y_i$.
+Para la secuencia discreta: \(\Delta y_i = y_{i+1} - y_i\).
 
-Las potencias del operador se definen iterativamente: $\Delta^k y_i = \Delta(\Delta^{k-1} y_i)$.
+Las potencias del operador se definen iterativamente: \(\Delta^k y_i = \Delta(\Delta^{k-1} y_i)\).
 
 Por ejemplo, la segunda diferencia es:
-$$\Delta^2 y_0 = \Delta(y_1 - y_0) = (y_2 - y_1) - (y_1 - y_0) = y_2 - 2y_1 + y_0$$
+\[
+\Delta^2 y_0 = \Delta(y_1 - y_0) = (y_2 - y_1) - (y_1 - y_0) = y_2 - 2y_1 + y_0
+\]
 
 Este patrón se asemeja a los coeficientes binomiales (triángulo de Pascal), pero con signos alternados.
 
-\paragraph{Operador de Diferencia Regresiva ($\nabla$)}
+\paragraph{Operador de Diferencia Regresiva (\(\nabla\))}
 La diferencia hacia atrás evalúa el cambio respecto a valores anteriores.
 
-$$\nabla f(x) = f(x) - f(x-h)$$
+\[
+\nabla f(x) = f(x) - f(x-h)
+\]
 
-Para la secuencia discreta: $\nabla y_i = y_i - y_{i-1}$.
+Para la secuencia discreta: \(\nabla y_i = y_i - y_{i-1}\).
 
-Análogamente: $\nabla^k y_i = \nabla(\nabla^{k-1} y_i)$.
+Análogamente: \(\nabla^k y_i = \nabla(\nabla^{k-1} y_i)\).
 
 \subsubsection{De Diferencias Divididas a Diferencias Finitas}
 
 El puente matemático entre el método general y el método de Gregory es la siguiente identidad, válida solo para nodos equidistantes:
-$$f[x_0, x_1, \dots, x_k] = \frac{\Delta^k y_0}{k! h^k}$$
-Consideremos el caso $k=1$:
-$$f[x_0, x_1] = \frac{y_1 - y_0}{x_1 - x_0} = \frac{\Delta y_0}{h} = \frac{\Delta^1 y_0}{1! h^1}$$
-Consideremos $k=2$:
-$$f[x_0, x_1, x_2] = \frac{f[x_1, x_2] - f[x_0, x_1]}{x_2 - x_0}$$
+\[
+f[x_0, x_1, \dots, x_k] = \frac{\Delta^k y_0}{k! h^k}
+\]
+Consideremos el caso \(k=1\):
+\[
+f[x_0, x_1] = \frac{y_1 - y_0}{x_1 - x_0} = \frac{\Delta y_0}{h} = \frac{\Delta^1 y_0}{1! h^1}
+\]
+Consideremos \(k=2\):
+\[
+f[x_0, x_1, x_2] = \frac{f[x_1, x_2] - f[x_0, x_1]}{x_2 - x_0}
+\]
 Sustituyendo las diferencias de primer orden:
-$$f[x_0, x_1, x_2] = \frac{\frac{\Delta y_1}{h} - \frac{\Delta y_0}{h}}{2h} = \frac{\Delta y_1 - \Delta y_0}{2h^2} = \frac{\Delta^2 y_0}{2! h^2}$$
-Observe cómo el denominador $x_2 - x_0 = 2h$ introduce el factor $2$ y aumenta la potencia de $h$. Por inducción, surge el factor factorial $k!$ y la potencia $h^k$.
+\[
+f[x_0, x_1, x_2] = \frac{\frac{\Delta y_1}{h} - \frac{\Delta y_0}{h}}{2h} = \frac{\Delta y_1 - \Delta y_0}{2h^2} = \frac{\Delta^2 y_0}{2! h^2}
+\]
+Observe cómo el denominador \(x_2 - x_0 = 2h\) introduce el factor \(2\) y aumenta la potencia de \(h\). Por inducción, surge el factor factorial \(k!\) y la potencia \(h^k\).
 
-Esta simplificación es profunda: elimina la necesidad de calcular y almacenar los denominadores variables $(x_{i+k} - x_i)$ característicos de las diferencias divididas generales.
+Esta simplificación es profunda: elimina la necesidad de calcular y almacenar los denominadores variables \((x_{i+k} - x_i)\) característicos de las diferencias divididas generales.
 
 \subsubsection{Fórmula de Newton-Gregory Progresiva}
 
-Esta variante es óptima para interpolar valores cercanos al inicio del conjunto de datos ($x_0$). Utiliza las diferencias que descienden por la diagonal superior de la tabla de diferencias ($\Delta^0 y_0, \Delta^1 y_0, \Delta^2 y_0, \dots$).
+Esta variante es óptima para interpolar valores cercanos al inicio del conjunto de datos (\(x_0\)). Utiliza las diferencias que descienden por la diagonal superior de la tabla de diferencias (\(\Delta^0 y_0, \Delta^1 y_0, \Delta^2 y_0, \dots\)).
 
-Introducimos una variable adimensional $s$ que representa la ``distancia normalizada'' desde $x_0$:
-$$s = \frac{x - x_0}{h} \quad \Rightarrow \quad x = x_0 + sh$$
-Los polinomios base de Newton se transforman mediante este cambio de variable. El término general $(x-x_0)(x-x_1)\cdots(x-x_{k-1})$ se convierte en:
-$$(sh)(sh-h)(sh-2h)\cdots(sh-(k-1)h) = h^k s(s-1)(s-2)\cdots(s-k+1)$$
-El producto $s(s-1)\cdots(s-k+1)$ se denomina factorial descendente y se denota como $(s)_k$.
+Introducimos una variable adimensional \(s\) que representa la ``distancia normalizada'' desde \(x_0\):
+\[
+s = \frac{x - x_0}{h} \quad \Rightarrow \quad x = x_0 + sh
+\]
+Los polinomios base de Newton se transforman mediante este cambio de variable. El término general \((x-x_0)(x-x_1)\cdots(x-x_{k-1})\) se convierte en:
+\[
+(sh)(sh-h)(sh-2h)\cdots(sh-(k-1)h) = h^k s(s-1)(s-2)\cdots(s-k+1)
+\]
+El producto \(s(s-1)\cdots(s-k+1)\) se denomina factorial descendente y se denota como \((s)_k\).
 
 Sustituyendo esto en la serie de Newton:
 \begin{align*}
   P_n(x) &= \sum_{k=0}^{n} f[x_0, \dots, x_k] \prod_{j=0}^{k-1} (x-x_j) 
          &= \sum_{k=0}^{n} \left( \frac{\Delta^k y_0}{k! h^k} \right) \left( h^k (s)_k \right)
 \end{align*}
-Los términos $h^k$ se cancelan, revelando la estructura combinatoria pura:
-$$P_n(x_0 + sh) = \sum_{k=0}^{n} \frac{(s)_k}{k!} \Delta^k y_0 = \sum_{k=0}^{n} \binom{s}{k} \Delta^k y_0$$
-Esta es la Fórmula de Newton-Gregory Progresiva. Su belleza radica en que utiliza los coeficientes binomiales generalizados $\binom{s}{k}$ para ponderar las diferencias finitas, análogamente a una expansión de Taylor discreta.
+Los términos \(h^k\) se cancelan, revelando la estructura combinatoria pura:
+\[
+P_n(x_0 + sh) = \sum_{k=0}^{n} \frac{(s)_k}{k!} \Delta^k y_0 = \sum_{k=0}^{n} \binom{s}{k} \Delta^k y_0
+\]
+Esta es la Fórmula de Newton-Gregory Progresiva. Su belleza radica en que utiliza los coeficientes binomiales generalizados \(\binom{s}{k}\) para ponderar las diferencias finitas, análogamente a una expansión de Taylor discreta.
 
 \subsubsection{Fórmula de Newton-Gregory Regresiva}
 
-Cuando el punto de interés $x$ está cerca del final de la tabla ($x_n$), la fórmula progresiva es inadecuada porque las diferencias $\Delta^k y_0$ dependen de puntos lejanos ($x_0, \dots, x_k$). En su lugar, utilizamos las diferencias que ``ascienden'' desde $y_n$ en la tabla (la diagonal inferior: $\nabla^0 y_n, \nabla^1 y_n, \nabla^2 y_n, \dots$).
+Cuando el punto de interés \(x\) está cerca del final de la tabla (\(x_n\)), la fórmula progresiva es inadecuada porque las diferencias \(\Delta^k y_0\) dependen de puntos lejanos (\(x_0, \dots, x_k\)). En su lugar, utilizamos las diferencias que ``ascienden'' desde \(y_n\) en la tabla (la diagonal inferior: \(\nabla^0 y_n, \nabla^1 y_n, \nabla^2 y_n, \dots\)).
 
-Definimos $s$ relativo a $x_n$:
-$$s = \frac{x - x_n}{h}$$
+Definimos \(s\) relativo a \(x_n\):
+\[
+s = \frac{x - x_n}{h}
+\]
 \begin{note}
-  Si interpolamos dentro del rango, $x < x_n$, por lo que $s$ será negativo).
+  Si interpolamos dentro del rango, \(x < x_n\), por lo que \(s\) será negativo).
 \end{note}
-Reordenando los nodos de $x_n$ hacia atrás hasta $x_0$, obtenemos la Fórmula de Newton-Gregory Regresiva:
-$$P_n(x_n + sh) = \sum_{k=0}^{n} \binom{s+k-1}{k} \nabla^k y_n$$
+Reordenando los nodos de \(x_n\) hacia atrás hasta \(x_0\), obtenemos la Fórmula de Newton-Gregory Regresiva:
+\[
+P_n(x_n + sh) = \sum_{k=0}^{n} \binom{s+k-1}{k} \nabla^k y_n
+\]
 Expandida, esta fórmula toma la forma:
-$$P_n(x) = y_n + s \nabla y_n + \frac{s(s+1)}{2!} \nabla^2 y_n + \frac{s(s+1)(s+2)}{3!} \nabla^3 y_n + \dots$$
+\[
+P_n(x) = y_n + s \nabla y_n + \frac{s(s+1)}{2!} \nabla^2 y_n + \frac{s(s+1)(s+2)}{3!} \nabla^3 y_n + \dots
+\]
 \begin{note}
-  Observe el cambio de signo en los factores del numerador: $s(s+1)\dots$ en lugar de $s(s-1)\dots$. Esto refleja la simetría del problema. Al movernos hacia atrás desde el final, ``retroceder'' en el índice implica sumar pasos positivos en la lógica de conteo inverso.
+  Observe el cambio de signo en los factores del numerador: \(s(s+1)\dots\) en lugar de \(s(s-1)\dots\). Esto refleja la simetría del problema. Al movernos hacia atrás desde el final, ``retroceder'' en el índice implica sumar pasos positivos en la lógica de conteo inverso.
 \end{note}
 
 \subsubsection{Análisis de Error y Convergencia}
 
-Ninguna herramienta numérica debe usarse sin comprender sus limitaciones. El error en la interpolación polinómica surge porque estamos forzando a un polinomio a comportarse como una función general $f(x)$ que podría ser mucho más compleja.
+Ninguna herramienta numérica debe usarse sin comprender sus limitaciones. El error en la interpolación polinómica surge porque estamos forzando a un polinomio a comportarse como una función general \(f(x)\) que podría ser mucho más compleja.
 
-El error $E_n(x) = f(x) - P_n(x)$ para la interpolación de Newton (y Newton-Gregory) está dado por:
-$$E_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!} \prod_{i=0}^{n} (x - x_i)$$
-donde $\xi$ es un valor desconocido en el intervalo $(x_0, x_n)$.
+El error \(E_n(x) = f(x) - P_n(x)\) para la interpolación de Newton (y Newton-Gregory) está dado por:
+\[
+E_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!} \prod_{i=0}^{n} (x - x_i)
+\]
+donde \(\xi\) es un valor desconocido en el intervalo \((x_0, x_n)\).
 
-El error es proporcional a la derivada de orden $n+1$. Esto implica que si la función original es un polinomio de grado $n$ o menor, la derivada será cero y la interpolación será exacta (error nulo), lo cual es consistente. Sin embargo, para funciones que oscilan rápidamente (como $\sin(x)$ o $e^{x}$ con altas frecuencias), las derivadas de orden alto pueden crecer factorialmente, degradando la aproximación.
+El error es proporcional a la derivada de orden \(n+1\). Esto implica que si la función original es un polinomio de grado \(n\) o menor, la derivada será cero y la interpolación será exacta (error nulo), lo cual es consistente. Sin embargo, para funciones que oscilan rápidamente (como \(\sin(x)\) o \(e^{x}\) con altas frecuencias), las derivadas de orden alto pueden crecer factorialmente, degradando la aproximación.
 
-El Polinomio Nodal $\omega(x)$: El término $\prod (x - x_i)$ determina la ``geometría'' del error. Este término es cero en los nodos (como debe ser) y alcanza máximos locales entre los nodos.
+El Polinomio Nodal \(\omega(x)\): El término \(\prod (x - x_i)\) determina la ``geometría'' del error. Este término es cero en los nodos (como debe ser) y alcanza máximos locales entre los nodos.
 \begin{note}
-En el caso de Newton-Gregory, donde los nodos son equidistantes, los lóbulos de $\omega(x)$ cerca de los extremos del intervalo $[x_0, x_n]$ crecen desproporcionadamente a medida que $n$ aumenta. Esto lleva al Fenómeno de Runge, donde el polinomio interpolador oscila violentamente en los bordes, divergiendo de la función real incluso si el número de puntos tiende a infinito. Esto nos enseña una lección crítica: más puntos no siempre significan mejor interpolación si están espaciados uniformemente. Para mitigar esto, se requerirían nodos de Chebyshev, que agrupan los puntos en los extremos para ``aplastar'' el error, pero esto nos sacaría del dominio de Newton-Gregory (intervalos iguales) hacia la interpolación general de Newton con nodos no uniformes.
+En el caso de Newton-Gregory, donde los nodos son equidistantes, los lóbulos de \(\omega(x)\) cerca de los extremos del intervalo \([x_0, x_n]\) crecen desproporcionadamente a medida que \(n\) aumenta. Esto lleva al Fenómeno de Runge, donde el polinomio interpolador oscila violentamente en los bordes, divergiendo de la función real incluso si el número de puntos tiende a infinito. Esto nos enseña una lección crítica: más puntos no siempre significan mejor interpolación si están espaciados uniformemente. Para mitigar esto, se requerirían nodos de Chebyshev, que agrupan los puntos en los extremos para ``aplastar'' el error, pero esto nos sacaría del dominio de Newton-Gregory (intervalos iguales) hacia la interpolación general de Newton con nodos no uniformes.
 \end{note}
 
-Para nodos equidistantes, el producto nodal se convierte en $h^{n+1} s(s-1)\cdots$ $(s-n)$. Si asumimos que la derivada de orden superior no varía drásticamente, podemos aproximar el error usando la siguiente diferencia finita disponible en la tabla (si tuviéramos un punto más):
-$$E_n(x) \approx \frac{\Delta^{n+1} y_0}{(n+1)!} s(s-1)\cdots(s-n)$$
+Para nodos equidistantes, el producto nodal se convierte en \(h^{n+1} s(s-1)\cdots\) \((s-n)\). Si asumimos que la derivada de orden superior no varía drásticamente, podemos aproximar el error usando la siguiente diferencia finita disponible en la tabla (si tuviéramos un punto más):
+\[
+E_n(x) \approx \frac{\Delta^{n+1} y_0}{(n+1)!} s(s-1)\cdots(s-n)
+\]
 Esto proporciona una heurística valiosa: el error de truncamiento es aproximadamente del orden del primer término despreciado en la serie de Newton.

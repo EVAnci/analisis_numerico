@@ -1,0 +1,46 @@
+\begin{center}
+  \captionsetup{type=figure}
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=.65]
+      \begin{axis}[
+        width=6.5cm, height=6.5cm, 
+        xlabel={$x$}, ylabel={$y$},
+        xmin=-0.5, xmax=1.5,
+        ymin=0, ymax=1.5,
+        axis lines=center,
+        grid=major
+      ] 
+      % Línea y=x para referencia visual del punto fijo
+      \addplot[gray, dashed, domain=0:1.5] {x};
+      \node[gray, font=\footnotesize] at (axis cs:1.2,1.3) {$y=x$};
+      
+      % g(x) convergente
+      \addplot[blue, thick, samples=100, domain=0:1] {(1 - x)^(1/3)};
+      \node[blue] at (axis cs:0.2, 1.1) {$g_2(x)$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{La función \(g_2(x)\) cruza suavemente a \(y=x\).}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=.65]
+      \begin{axis}[
+        width=6.5cm, height=6.5cm, 
+        xlabel={$x$}, ylabel={$|g'|$},
+        xmin=0, xmax=0.9,
+        ymin=0, ymax=2,
+        axis lines=center,
+        grid=major
+      ]
+        % Derivada
+        \addplot[teal, thick, samples=100, domain=0:0.9] {1/(3*(1-x)^(2/3))};
+        \addplot[red, dashed, domain=0:0.9] {1};
+        \node[red, font=\footnotesize] at (axis cs:0.2, 1.1) {Límite $|g'|=1$};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Derivada \(|g_2'(x)|\). Se mantiene \(<1\) cerca de la raíz.}
+  \end{subfigure}
+  \captionof{figure}{Comparación visual: para que exista un punto fijo estable, la curva debe ser "menos empinada" que la recta \(y=x\).}
+\end{center}

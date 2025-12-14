@@ -1,0 +1,24 @@
+
+\begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=10cm, height=6cm, 
+      ylabel={$y$},
+      xmin=-1.25, xmax=5,
+      ymin=-1.25, ymax=5,
+      axis lines=center,
+    ]
+      \addplot[blue, semithick, samples=50, domain=-1:5] {0.25*x^2-1};
+      \node[blue] at (axis cs:2,3) {$f(x)=\frac{1}{4}x^2-1$};
+      % Tangente en x0=4
+      \addplot[red, thin, dashed, samples=10, domain=-1:5] {2*x-5};
+      % Tangente en x1=2.5
+      \addplot[orange, thin, dashed, samples=10, domain=-1:5] {1.25*x-2.56};
+      \addplot[only marks, mark=*, mark size=1.5pt] coordinates {(2.5,0) (2,0)};
+      \node at (axis cs:2.5,0) [above right] {$x_1$};
+      \node at (axis cs:2,0) [above left] {$x_2 \approx \alpha$};
+    \end{axis}
+  \end{tikzpicture}
+  \captionof*{figure}{Interpretación visual: Las tangentes sucesivas "guían" la aproximación hacia la raíz \(\alpha = 2\).}
+  \label{fig:ej_aprox_nrf}
+\end{center}
