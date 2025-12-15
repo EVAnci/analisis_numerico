@@ -1,11 +1,12 @@
+% No se utiliza por ahora. Este ejemplo estaba repetido y ocupaba mucho espacio
 
 \begin{center}
-\begin{tikzpicture}[every node/.style={font=\small}]
+\begin{tikzpicture}[every node/.style={font=\scriptsize},scale=0.7,>=stealth]
   % Primer columna: f_i
-  \node (f0) at (0,0) {$f_0=39$};
-  \node (f1) at (0,-1.5) {$f_1=19$};
-  \node (f2) at (0,-3) {$f_2=-21$};
-  \node (f3) at (0,-4.5) {$f_3=-57$};
+  \node (f0) at (-.5,0) {$f_0=39~$};
+  \node (f1) at (-.5,-1.5) {$f_1=19~$};
+  \node (f2) at (-.5,-3) {$f_2=-21$};
+  \node (f3) at (-.5,-4.5) {$f_3=-57$};
 
   % Segunda columna: \Delta^1 f
   \node (df0) at (2,-0.75) {$\Delta f_0=-20$};
@@ -13,11 +14,11 @@
   \node (df2) at (2,-3.75) {$\Delta f_2=-36$};
 
   % Tercera columna: \Delta^2 f
-  \node (ddf0) at (4,-1.5) {$\Delta^2 f_0=-20$};
-  \node (ddf1) at (4,-3) {$\Delta^2 f_1=4$};
+  \node (ddf0) at (5,-1.5) {$\Delta^2 f_0=-20$};
+  \node (ddf1) at (5,-3) {$~\Delta^2 f_1=4~$};
 
   % Cuarta columna: \Delta^3 f
-  \node (dddf0) at (6,-2.25) {$\Delta^3 f_0=24$};
+  \node (dddf0) at (8,-2.25) {$\Delta^3 f_0=24$};
 
   % Flechas entre nodos f_i y \Delta f_i
   \draw[->] (f0) -- (df0);

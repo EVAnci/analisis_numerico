@@ -6,7 +6,7 @@ P_n(x_i) = f(x_i) \quad \text{para } i = 0, 1, \dots, n
 \]
 Este problema puede resolverse por distintos métodos. A continuación se presenta el método propuesto por Lagrange, que permite construir el polinomio sin resolver sistemas.
 
-\subsection{Interpolación de Lagrange}
+\subsection{Fórmula de Lagrange}
 
 Se define una familia de polinomios \(L_i(x)\), llamados polinomios base de Lagrange, que cumplen:
 
@@ -19,21 +19,21 @@ L_i(x_j) =
 \]
 
 Para cada \(i\), el polinomio base \(L_i(x)\) se construye como:
-
-\[
-L_i(x) = \prod_{\substack{0 \le k \le n \\ k \ne i}} \frac{x - x_k}{x_i - x_k}
-\]
+\begin{equation}\label{eq_lagrange_lk}
+L_i(x) = \prod_{\substack{k=0 \\ k \ne i}}^n \frac{x - x_k}{x_i - x_k}
+\end{equation}
 
 Finalmente, el polinomio interpolador es:
-
-\[
+\begin{equation}\label{eq_lagrange_p}
 P_n(x) = \sum_{i=0}^{n} f(x_i) \cdot L_i(x)
-\]
+\end{equation}
 
 Este polinomio es único, tiene grado menor o igual a \(n\), y cumple \(P_n(x_i) = f(x_i)\) para todos los puntos dados.
+\begin{note}
+  Algunas bibliografías omiten el índice de \(P_n\), ya que el grado no necesariamente será \(n\), puede ser menor.
+\end{note}
 
-\subsubsection*{Ejemplo}
-
+\begin{example}\label{ex_polinomio_de_lagrange}
 Buscar el polinomio de menor grado usando la fórmula de Lagrange que pase por los siguientes puntos:
 \begin{center}
   \begin{tabular}{c|cccc}
@@ -43,25 +43,14 @@ Buscar el polinomio de menor grado usando la fórmula de Lagrange que pase por l
   \end{tabular}
 \end{center}
 
-\paragraph{Paso 1:} Interpretamos el problema y establecemos las incógnitas:
-
-En este caso tenemos 4 puntos, entonces buscamos un polinomio de grado \(\leq 3\).
-
-\paragraph{Paso 2:} Buscamos los polinomios \(t_k(x)\) y \(L_k(x)\).
+En este caso tenemos 4 puntos, entonces buscamos un polinomio de grado \(\leq 3\). Buscamos cada \(L_k\),
 \begin{align*}
-  t_0(x) = (x-1)(x-2)(x-4) \quad \rightarrow \quad L_0(x) = \frac{(x-1)(x-2)(x-4)}{t_0(0)} \\ 
-  t_1(x) = (x-0)(x-2)(x-4) \quad \rightarrow \quad L_1(x) = \frac{(x-0)(x-2)(x-4)}{t_1(1)} \\ 
-  t_2(x) = (x-0)(x-1)(x-4) \quad \rightarrow \quad L_2(x) = \frac{(x-0)(x-1)(x-4)}{t_2(2)} \\ 
-  t_3(x) = (x-0)(x-1)(x-2) \quad \rightarrow \quad L_3(x) = \frac{(x-0)(x-1)(x-2)}{t_3(4)}
+  L_0(x) &= \frac{(x-1)(x-2)(x-4)}{(0-1)(0-2)(0-4)} = -\frac{1}{8} (x-1)(x-2)(x-4) \\ 
+  L_1(x) &= \frac{(x-0)(x-2)(x-4)}{(1-0)(1-2)(1-4)} = \frac{1}{3} x(x-2)(x-4) \\ 
+  L_2(x) &= \frac{(x-0)(x-1)(x-4)}{(2-0)(2-1)(2-4)} = -\frac{1}{4} x(x-1)(x-4)\\ 
+  L_3(x) &= \frac{(x-0)(x-1)(x-2)}{(4-0)(4-1)(4-2)} = \frac{1}{24} x(x-1)(x-2)
 \end{align*}
-Resolviendo y simplificando cada \(L_k\):
-\begin{align*}
-  L_0(x) = \frac{(x-1)(x-2)(x-4)}{t_0(0)} &= -\frac{1}{8} (x-1)(x-2)(x-4) \\
-  L_1(x) = \frac{(x-0)(x-2)(x-4)}{t_1(1)} &= \frac{1}{3} x(x-2)(x-4) \\
-  L_2(x) = \frac{(x-0)(x-1)(x-4)}{t_2(2)} &= -\frac{1}{4} x(x-1)(x-4)\\
-  L_3(x) = \frac{(x-0)(x-1)(x-2)}{t_3(4)} &= \frac{1}{24} x(x-1)(x-2)
-\end{align*}
-\paragraph{Paso 3:} Armamos la fórmula de Lagrange:
+Usando la formula de Lagrange, arme el polinomio:
 \[
   P(x) = \sum_{i=0}^{4} f(x_i)L_i(x) = 1L_0(x) + 1L_1(x) + 2L_2(x) + 5L_3(x)
 \]
@@ -79,3 +68,32 @@ Reordenando los términos queda:
   \boxed{P(x) = -\frac{1}{12}x^3 +\frac{3}{4}x^2 -\frac{2}{3}x + 1}
 \]
 Ahora para verificar el ejercicio, se puede comprobar que para cada \(x_i\) de la tabla \(P(x_i) = f(x_i)\). Esto nos garantiza que el ejercicio ha sido realizado de forma correcta. 
+\end{example}
+
+\subsection{El problema de la interpolación de Lagrange}
+
+En el ejercicio del ejemplo \ref{ex_polinomio_de_lagrange} que realizamos donde teníamos un conjunto de cuatro puntos y buscamos un polinomio de grado menor o igual a tres, tuvimos que realizar bastantes cálculos. Si bien el método de Lagrange es más conveniente que resolver sistemas de ecuaciones lineales, aún es poco conveniente si tenemos más de 6 o 7 puntos, ya que el número de operaciones crece cuadráticamente (\(O(n^2)\)). Vea que, dados \(n+1\) puntos \((x_0, y_0), (x_1, y_1), \dots, (x_n, y_n)\), el polinomio de interpolación de Lagrange está dado por las ecuaciones \eqref{eq_lagrange_p} y \eqref{eq_lagrange_lk}. Para un \(L_k(x)\) fijo el numerador es el producto de \(n\) términos \((x - x_j)\) para \(j \neq k\). Para formar simbólicamente cada \(L_k(x)\) como polinomio expandido se requieren muchos cálculos, pero usualmente se evalúa directamente sin expandir. Por otro lado el denominador (llamemos \(d_k\)) se calcula una vez y se guarda:  
+\[
+d_k = \prod_{\substack{j=0 \\ j \neq k}}^{n} (x_k - x_j)
+\]
+Calcular \(d_k\) cuesta \(n\) restas y \(n-1\) multiplicaciones, esto es \(O(n)\) operaciones por \(k\). Hay \(n+1\) valores de \(k\), así que el costo de precalcular todos los denominadores \(d_k\) es:
+\[
+(n+1) \times O(n) = O(n^2)
+\]
+
+Si ya tenemos precalculados los \(d_k\), entonces, para cada \(k\):
+\begin{enumerate}
+\item Calcular numerador \(N_k(x) = \prod_{j \neq k} (x - x_j)\):  
+      \(n\) restas y \(n-1\) multiplicaciones: \(O(n)\).
+\item Dividir \(N_k(x)\) entre \(d_k\): 1 división, obtenemos \(L_k(x)\).
+\item Multiplicar por \(y_k\): 1 multiplicación.
+\item Sumar al total.
+\end{enumerate}
+Costo por \(k\): \(O(n)\) operaciones. Como hay \(n+1\) valores de \(k\):
+\[
+\text{Costo total por evaluación} = (n+1) \times O(n) = O(n^2)
+\]
+Y esto es sin contar el precalculo de \(d_k\), que es otra \(O(n^2)\) inicial.
+\begin{note}
+  Se ha usado la notación ``Big \textit{O}'', usada principalmente en ciencias de la computación. Esta notación es una forma rápida de saber como se comporta un algoritmo con \(n\) operaciones. En este caso, \(O(n^2)\) significa que su complejidad computacional crece cuadráticamente. 
+\end{note}

@@ -52,14 +52,14 @@ La figura \ref{fig:comparacion-polinomios} muestra gráficamente cada una de las
 Existen infinitas funciones que pasan por los puntos dados, y por cualquier conjunto de puntos dados.
 \end{example}
 
-\section{Unicidad del polinomio interpolante}
+\section{Propiedades del polinomio interpolante}
 
-\begin{proposition}[Teorema de Lagrange]\label{prop:lagrange}
+\begin{theorem}[Unicidad del polinomio interpolante]
   Dado un conjunto $S$ de \(n+1\) puntos en \([a,b]\), entonces existe un único polinomio de grado menor o igual a $n$ que interpola a \(f\) en \([a,b]\).
   \[
     S=\left\{(x_0,f(x_0)),(x_1,f(x_1)),\cdots,(x_n,f(x_n))\right\}
   \] 
-\end{proposition}
+\end{theorem}
 
 \begin{proof}
   Considere dos polinomios de grado $n$, denominados $P(x)$ y $Q(x)$, tales que ambos pasan por los mismos $n+1$ puntos. Definimos la diferencia entre ellos como
@@ -76,9 +76,21 @@ Existen infinitas funciones que pasan por los puntos dados, y por cualquier conj
 
 La existencia de un polinomio $P(x)$ puede probarse utilizando la fórmula del polinomio interpolante de Lagrange (o usando diferencias divididas de Newton). Estas fórmulas nos permiten, dado un conjunto de $n+1$ puntos, construir un polinomio de grado $\leqslant n$ que pase por ellos, y este polinomio será único, por tanto cualquier método que se utilice para su obtención dará el mismo resultado.
 
-\section{Formas de calculo del polinomio interpolante}
+\section{Formas de cálculo del polinomio interpolante}
 
-Existen muchas maneras de obtener un polinomio interpolante. Una de las más comunes antes de haber visto interpolación consiste en construir un SEL donde las incógnitas son los coeficientes del polinomio. Por ejemplo, digamos que tenemos tres puntos:
+Formalmente, supongamos que disponemos de un conjunto de \(n+1\) puntos distintos en el plano, \((x_0, y_0), (x_1, y_1), \dots, (x_n, y_n)\), donde los valores \(x_i\) (nodos) son únicos. Buscamos un polinomio \(P_n(x)\) de grado menor o igual a \(n\) que satisfaga la condición de interpolación:
+\[
+P_n(x_i) = y_i, \quad \text{para todo } i = 0, 1, \dots, n
+\]
+Existen muchas maneras de obtener un polinomio interpolante. El Teorema de Existencia y Unicidad garantiza que tal polinomio existe y es único. Sin embargo, la elección de la base para el espacio vectorial de los polinomios \(\Pi_n\) determina la forma del interpolante.
+\begin{itemize}
+  \item Base Monomial: \(\{1, x, x^2, \dots, x^n\}\). Conduce a un sistema de ecuaciones lineales cuya matriz es la matriz de Vandermonde. Esta matriz suele estar mal condicionada, lo que hace que el cálculo de los coeficientes sea numéricamente inestable para \(n\) grande.
+  \item Base de Lagrange: \(\{L_0(x), L_1(x), \dots, L_n(x)\}\). Los polinomios base de Lagrange son ortogonales en los nodos (es decir, \(L_i(x_j) = \delta_{ij}\)). Aunque teóricamente hermosa, esta forma es computacionalmente rígida; añadir un nuevo punto requiere recalcular toda la base.
+  \item Base de Newton: \(\{1, (x-x_0), (x-x_0)(x-x_1), \dots, \prod_{i=0}^{n-1}(x-x_i)\}\). Esta base triangular es la clave de la interpolación de Newton. Permite añadir puntos sin destruir el trabajo previo y utilizar diferencias finitas (o divididas) para el cálculo de los coeficientes.
+\end{itemize}
+Más adelante veremos en detalle cada una. Esto ha sido una presentación de los temas que se estudiarán.
+
+Una de las formas más comunes de interpolar antes de haber visto interpolación consiste en el primer método. Por ejemplo, digamos que tenemos tres puntos:
 \begin{center}
   \begin{tabular}{c|ccc}
     $x$ & $0$ & $1$ & $2$ \\ 
@@ -97,6 +109,10 @@ Entonces, buscamos el polinomio de grado dos que pase por dichos puntos. Como sa
 De aquí obtenemos \(a=1,b=-3\) y \(c=2\). Pero ¿Qué pasaría si tenemos 15 o 30 puntos? Esta forma de obtener los polinomios se vuelve inconveniente, ya que podemos enfrentarnos a SELs inestables donde pequeñas variaciones nos harían obtener un polinomio, tal vez, no deseado.
 
 \input{chapters/unit_5/0_interp_lineal.tex}
+
+\begin{note}
+A continuación se presentan secciones separadas para el polinomio de Lagrange y Newton, ya que, si bien son formas de cálculo del polinomio interpolante, merecen una sección separada por su importancia.
+\end{note}
 
 \input{chapters/unit_5/1_lagrange.tex}
 
