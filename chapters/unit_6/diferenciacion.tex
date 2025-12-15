@@ -107,6 +107,16 @@ donde \(a_1=f[x_0,x_1]\) y \(a_k=f[x_0,\dots,x_k]\).
   Se puede calcular la derivada en otro punto \(x\notin[x_0,x_n]\), pero en este caso se estaría extrapolando (usando el polinomio interpolante fuera del intervalo de puntos interpolados) y esto puede llevar a errores grandes.
 \end{note}
 
+\subsubsection{Para el punto inicial}
+
+Si queremos calcular la derivada en el punto inicial \(x_0\), entonces la formula se simplifica ampliamente, ya que varios términos se cancelarán. La fórmula resultante tras usar la formula obtenida anteriormente es 
+\[
+  f'(x_0)=\frac{1}{h}\left( \frac{\Delta f(x_0)}{1}-\frac{\Delta^2f(x_0)}{2}+\cdots+(-1)^{n+1}\frac{\Delta^nf(x_0)}{n} \right)
+\]
+Esta última igualdad es la fórmula en diferencias hacia adelante para calcular la derivada de una función en un punto \(x_0\) (siendo la sucesión \(x_0,\dots,x_n\) creciente).
+
+Nos permite calcular la derivada de una función en un punto, teniendo como datos un conjunto de puntos equidistantes posteriores al valor donde se busca la derivada.
+
 \subsection{Diferencias hacia atrás}
 
 En esencia tenemos el mismo problema que en la sección de diferencias hacia adelante, la fórmula de la sección \ref{sec_diferenciacion_numerica} nos permite aproximar la derivada, pero esta aproximación es limitada. Entonces, procedemos de la misma forma, usando el polinomio interpolante de Newton.
@@ -182,6 +192,16 @@ donde \(a_1=f[x_n, x_{n-1}]\) y \(a_k=f[x_n, \dots, x_{n-k}]\).
 \begin{note}
 Esta formulación es especialmente útil cuando estamos en el extremo derecho de un intervalo de datos y no disponemos de puntos futuros para usar diferencias centrales o hacia adelante. Nótese que esta fórmula (hacia atrás) no se puede aplicar en \(x_0\), así como la fórmula para diferencias hacia adelante no puede aplicarse en \(x_n\).
 \end{note}
+
+\subsubsection{Para el punto inicial}
+
+Si queremos calcular la derivada en el punto final \(x_n\) (o un punto donde disponemos de muchos puntos anteriores), entonces la fórmula se simplifica ampliamente ya que muchos términos (al igual que en las diferencias hacia adelante) se cancelarán. La expresión resultante es 
+\[
+  f'(x_0)=\frac{1}{h}\left( \frac{\Delta f(x_n)}{1}+\frac{\Delta^2 f(x_n)}{2}+\cdots+\frac{\Delta^n f(x_n)}{n} \right)
+\]
+Esta última igualdad es la fórmula en diferencias hacia atrás para calcular la derivada de una función en un punto \(x_n\) (siendo la sucesión \(x_0,\dots,x_n\) creciente).
+
+Nos permite calcular la derivada de una función en un punto, teniendo en cuenta como datos un conjunto de puntos equidistantes previos al valor donde se busca la derivada.
 
 \subsection{Diferencias centradas}
 
@@ -261,6 +281,8 @@ f''(x_0)=\frac{-f(x_0-2h)+16f(x_0-h)-30f(x_0)+16f(x_0+h)-f(x_0+2h)}{12h^2}
 \begin{note}
   Los valores optados para poder obtener la expresión de las derivadas (8 y 16) surgen para poder despejar las derivadas sin que se cancelen.
 \end{note}
+
+Así se puede continuar buscando aproximaciones con más puntos, sin embargo, los cálculos se vuelven tediosos para derivadas mayores y más puntos. 
 
 \subsection{Error en la diferenciación numérica}
 
