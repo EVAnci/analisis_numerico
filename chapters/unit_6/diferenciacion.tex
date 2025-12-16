@@ -286,6 +286,8 @@ Así se puede continuar buscando aproximaciones con más puntos, sin embargo, lo
 
 \subsection{Error en la diferenciación numérica}
 
+\subsubsection{Error para diferencias hacia adelante y atrás}
+
 En lugar de aproximar el valor de la función, podemos expresarla de forma exacta agregando un término de error:
 \begin{gather*}
   f(x) \approx P(x)\\ 
@@ -333,3 +335,45 @@ Simplificando los factoriales \(\frac{n!}{(n+1)!} = \frac{1}{n+1}\):
 \[
 \varepsilon'(x_0) = \frac{f^{(n+1)}(\alpha)}{n+1} (-1)^n h^n \qquad \text{con }\alpha\in[x_0,x_n]
 \]
+
+\subsubsection{Error para diferencias centradas}
+
+A diferencia de las diferencias hacia adelante o hacia atrás, el método de diferencias centradas utiliza un punto anterior y uno posterior al punto de interés $x_i$, es decir, utiliza el intervalo $[x_i-h, x_i+h]$.
+
+Para deducir su término de error, es más conveniente utilizar el desarrollo en Series de Taylor. Expandimos la función $f(x)$ alrededor de $x_i$ hacia adelante ($x_{i+1}$) y hacia atrás ($x_{i-1}$):
+
+\begin{align}
+  f(x_{i+1}) &= f(x_i+h) = f(x_i) + hf'(x_i) + \frac{h^2}{2!}f''(x_i) + \frac{h^3}{3!}f'''(\alpha_1) \label{eq_taylor_fwd}\\
+  f(x_{i-1}) &= f(x_i-h) = f(x_i) - hf'(x_i) + \frac{h^2}{2!}f''(x_i) - \frac{h^3}{3!}f'''(\alpha_2) \label{eq_taylor_bwd}
+\end{align}
+donde $\alpha_1 \in (x_i, x_{i+1})$ y $\alpha_2 \in (x_{i-1}, x_i)$.
+
+Restando la ecuación \eqref{eq_taylor_bwd} a la ecuación \eqref{eq_taylor_fwd}, notamos que los términos con potencias pares de $h$ (como $f(x_i)$ y $f''(x_i)$) se cancelan:
+
+\begin{align*}
+  f(x_{i+1}) - f(x_{i-1}) &= \left( hf'(x_i) - (-hf'(x_i)) \right) + \left( \frac{h^3}{6}f'''(\alpha_1) - \left(-\frac{h^3}{6}f'''(\alpha_2)\right) \right) \\
+  f(x_{i+1}) - f(x_{i-1}) &= 2hf'(x_i) + \frac{h^3}{6}\left( f'''(\alpha_1) + f'''(\alpha_2) \right)
+\end{align*}
+
+Suponiendo que $f'''(x)$ es continua en el intervalo, por el Teorema del Valor Medio podemos asumir que existe un $\xi \in (x_{i-1}, x_{i+1})$ tal que:
+$$
+\frac{f'''(\alpha_1) + f'''(\alpha_2)}{2} = f'''(\xi) \implies f'''(\alpha_1) + f'''(\alpha_2) = 2f'''(\xi)
+$$
+Sustituyendo esto en nuestra ecuación:
+$$
+f(x_{i+1}) - f(x_{i-1}) = 2hf'(x_i) + \frac{h^3}{6}(2f'''(\xi)) = 2hf'(x_i) + \frac{h^3}{3}f'''(\xi)
+$$
+Finalmente, despejamos $f'(x_i)$:
+\begin{align*}
+  2hf'(x_i) &= f(x_{i+1}) - f(x_{i-1}) - \frac{h^3}{3}f'''(\xi) \\
+  f'(x_i) &= \frac{f(x_{i+1}) - f(x_{i-1})}{2h} - \frac{h^2}{6}f'''(\xi)
+\end{align*}
+
+Por lo tanto, la fórmula de diferencias centradas con su término de error es:
+$$
+f'(x_i) \approx \frac{f(x_{i+1}) - f(x_{i-1})}{2h} \qquad \text{con error } \varepsilon = -\frac{h^2}{6}f'''(\xi)
+$$
+
+\begin{note}
+  Nótese que el error es de orden $O(h^2)$. Esto significa que si reducimos el paso $h$ a la mitad, el error se reduce a la cuarta parte, lo cual es una mejora significativa respecto a las diferencias hacia adelante o atrás donde el error es $O(h)$.
+\end{note}
