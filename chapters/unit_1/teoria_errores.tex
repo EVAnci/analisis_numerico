@@ -3,7 +3,7 @@
 Considere una magnitud, cuyo valor real es \(x\) y cuyo valor aproximado es \(X\).
 
 \begin{definition}[Error absoluto]
-  Se define el \textbf{error absoluto} \(\varepsilon_x\) como la diferencia entre el valor exacto y el aproximado:
+  Se define el \textit{error absoluto} \(\varepsilon_x\) como la diferencia entre el valor exacto y el aproximado:
   \[
   \varepsilon_x = x - X
   \]
@@ -20,7 +20,7 @@ Considere una magnitud, cuyo valor real es \(x\) y cuyo valor aproximado es \(X\
   \label{ej_error_absoluto}
 \end{example}
 
-Es muy raro que se conozcan los valores reales\footnote{Si se puede conocer el valor real de algo, entonces no se tiene error. Por tanto este capítulo no tendría sentido alguno.}, y por lo tanto, si tomamos el ejemplo anterior y suponemos que no conocemos el valor de \(x\), por la mínima escala de la regla, podríamos decir que el valor real está entre \(0.95 \texttt{cm}\) y \(1.05 \texttt{cm}\). Digamos, es un intervalo donde seguro se encontrará el valor real. A esto se lo llama \textbf{cota de error absoluto}.
+Es muy raro que se conozcan los valores reales\footnote{Si se puede conocer el valor real de algo, entonces no se tiene error. Por tanto este capítulo no tendría sentido alguno.}, y por lo tanto, si tomamos el ejemplo anterior y suponemos que no conocemos el valor de \(x\), por la mínima escala de la regla, podríamos decir que el valor real está entre \(0.95 \texttt{cm}\) y \(1.05 \texttt{cm}\). Digamos, es un intervalo donde seguro se encontrará el valor real. A esto se lo llama \textit{cota de error absoluto}.
 \begin{definition}(Cota de error absoluto)
   Representa el máximo valor que el error absoluto puede tomar;
   \[
@@ -48,7 +48,7 @@ En otras palabras, queremos asegurar que el valor real esté contenido o \textit
 \]
 ¿Y qué tan grande debo hacer \(\Delta\)? Es una buena pregunta. La respuesta es más enredada de lo que parece. Este valor depende del contexto por el cual se obtuvo el valor aproximado \(X\). En el ejemplo, como la regla tiene como mínima unidad de medida el milímetro, entonces medio milímetro es tomado como cota de error. En otros contextos, será otra cota de error.
 
-El error absoluto nos da un valor de error en la misma unidad en la que se está trabajando. En el ejemplo \ref{ej_error_absoluto} vimos que el error absoluto era de \(0.03\) \textbf{\texttt{cm}}. Esta forma de ver el error no nos permite saber si el error es grande o pequeño, solo nos muestra el valor crudo. Para poder saber qué tan grande o pequeño es un error usamos el \textbf{error relativo}.
+El error absoluto nos da un valor de error en la misma unidad en la que se está trabajando. En el ejemplo \ref{ej_error_absoluto} vimos que el error absoluto era de \(0.03\) \textit{\texttt{cm}}. Esta forma de ver el error no nos permite saber si el error es grande o pequeño, solo nos muestra el valor crudo. Para poder saber qué tan grande o pequeño es un error usamos el \textit{error relativo}.
 \begin{definition}[Error relativo]
   Se define el error relativo \(\rho_x\) como el error absoluto por unidad de valor exacto
   \[
@@ -67,7 +67,7 @@ El error absoluto nos da un valor de error en la misma unidad en la que se está
   \end{itemize}
   \label{ej_error_relativo}
 \end{example}
-Vea que el error relativo indica qué tanto error tiene la medida que realizamos. Una forma usual de representar el error relativo es como \textbf{error relativo porcentual}:
+Vea que el error relativo indica qué tanto error tiene la medida que realizamos. Una forma usual de representar el error relativo es como \textit{error relativo porcentual}:
 \[
   \rho_x \cdot 100\% = 2.9\%
 \]
@@ -81,7 +81,7 @@ Vea que el error relativo indica qué tanto error tiene la medida que realizamos
 
 Véase que el error relativo (o relativo porcentual) ya no presenta unidades, es una cantidad adimensional. En el caso del ejemplo \ref{ej_error_relativo} no podemos decir si el error es grande o pequeño, ya que no hemos dicho con qué precisión se quiere trabajar. Si se espera una precisión del \(10\%\) entonces el error en nuestra medida es pequeño. Si se quiere trabajar con un error no mayor al \(1\%\), entonces nuestro error es grande. La cantidad de error aceptable depende de cada problema en particular. 
 
-Debido a la imposibilidad de determinar los valores exactos, en la realidad se trabaja utilizando \textit{cotas de error}, números positivos mayores o iguales a los valores absolutos del error. Consecuentemente, así como se tiene la cota de error absoluto, también usamos la \textbf{cota de error relativo}.
+Debido a la imposibilidad de determinar los valores exactos, en la realidad se trabaja utilizando \textit{cotas de error}, números positivos mayores o iguales a los valores absolutos del error. Consecuentemente, así como se tiene la cota de error absoluto, también usamos la \textit{cota de error relativo}.
 
 \begin{definition}[Cota de error relativo]
   La cota de error relativo \(\rho_x^\circ\) representa, en la mayoría de los casos, el máximo valor que el error relativo puede tomar
@@ -103,7 +103,7 @@ Debido a la imposibilidad de determinar los valores exactos, en la realidad se t
 
 \section{Propagación del error}
 
-Al operar con variables con error se generan resultados con errores. La influencia del error de las variables de entrada en el error de un resultado se denomina \textbf{propagación del error}.
+Al operar con variables con error se generan resultados con errores. La influencia del error de las variables de entrada en el error de un resultado se denomina \textit{propagación del error}.
 
 \subsection{Suma}
 
@@ -126,7 +126,7 @@ Y para el error relativo
   \rho_s = \frac{\varepsilon_s}{s} \\ 
   \boxed{\rho_s = \frac{\varepsilon_x+\varepsilon_y}{x+y}}
 \end{gather*}
-En la suma se \textbf{suman} los errores absolutos. Luego, en la práctica sucede que no se conocen los errores absolutos, por lo tanto se suman las cotas de error absoluto:
+En la suma se \textit{suman} los errores absolutos. Luego, en la práctica sucede que no se conocen los errores absolutos, por lo tanto se suman las cotas de error absoluto:
 \begin{gather*}
   \Delta_s^\circ = \Delta_x^\circ + \Delta_y^\circ \qquad \text{y} \qquad
   \rho_s^\circ = \frac{\Delta_x^\circ + \Delta_y^\circ}{\lvert X+Y\rvert}
