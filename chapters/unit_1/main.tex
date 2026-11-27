@@ -1,20 +1,20 @@
 \chapter{Teoría de errores}
 
-Al operar con sistemas reales, existen muchas fuentes de error que reducen la precisión del resultado:
+Al resolver un problema numéricamente, existen varias fuentes de error que pueden afectar el resultado:
 \begin{itemize}
-  \item \textit{Errores de medición}: Errores que existen en los datos de entrada, causados por incertidumbre en las mediciones, por verdaderas equivocaciones o por la aproximación de valores irracionales mediante mediante un número finito de dígitos.
-  \item \textit{Errores de truncamiento}: Son debidos a la omisión de términos.
-  \item \textit{Errores por redondeo}: Surgen por no tomar en cuenta todos los valores decimales de un dato.
+  \item \textit{Errores de medición}: Se originan al medir los datos de entrada, por ejemplo, debido a la resolución o la calibración de un instrumento.
+  \item \textit{Errores de truncamiento}: Se producen al sustituir un procedimiento exacto por uno aproximado, por ejemplo, al conservar sólo un número finito de términos de una serie infinita.
+  \item \textit{Errores de redondeo}: Surgen al representar un dato o el resultado de una operación con un número finito de cifras. Por ejemplo, al usar \(3.14\) en lugar de \(\pi\).
 \end{itemize}
 
-Estas fuentes de error provocan que no se pueda esperar una respuesta exacta sino una aproximación. Como el error no se pueden evitar, es deseable que se lo cuantifique y se lo controle en rangos de precisión deseados.
+Cuando el resultado es aproximado, interesa cuantificar su error y comprobar que esté dentro de la tolerancia requerida.
 
 Antes de comenzar se define la notación que se utilizará.
 \begin{itemize}
-  \item Valores exactos o reales: simbolizados con minúsculas: \(x,y,\pi\).
-  \item Valores aproximados: Simbolizados con mayúsculas: \(X,Y,\Pi\)
+  \item Valores exactos, simbolizados con minúsculas: \(x,y,\pi\).
+  \item Valores aproximados, simbolizados con mayúsculas: \(X,Y,\Pi\).
 \end{itemize}
 
-Un importante detalle es que, en teoría de errores, siempre se asume que los errores son pequeños (comparados con la precisión deseada), dado que se trabaja siempre con aproximaciones de primer orden. Si un error fuera suficientemente grande, entonces los términos no lineales deberían ser tomados en cuenta. Con esto podemos definir los tipos de errores.
+Distinguiremos entre \textit{cotas garantizadas} y \textit{estimaciones de primer orden}. Estas últimas son útiles cuando las perturbaciones son suficientemente pequeñas para que los términos no lineales sean despreciables a la escala del problema.
 
 \input{chapters/unit_1/teoria_errores.tex}
