@@ -24,9 +24,9 @@ Considere una magnitud cuyo valor exacto es \(x\) y cuyo valor aproximado es \(X
 Volvamos al ejemplo de la regla: si no conocemos el diámetro exacto \(x\), ¿qué podemos decir del error? Las marcas están separadas por un milímetro. Al redondear a la más cercana, la lectura puede apartarse del diámetro como máximo medio milímetro, siempre que no haya otras fuentes de error. Así, si leemos \(1.0\,\mathrm{cm}\), el diámetro está entre \(0.95\,\mathrm{cm}\) y \(1.05\,\mathrm{cm}\). Ese margen de \(0.05\,\mathrm{cm}\) es una \textit{cota de error absoluto}.
 
 \begin{definition}[Cota de error absoluto]
-  Una \textit{cota de error absoluto} es cualquier número \(\Delta_x\geq 0\) tal que
+  Una \textit{cota de error absoluto} es cualquier número \(\Delta_x\geqslant 0\) tal que
   \begin{equation}
-    \lvert \varepsilon_x\rvert\leq \Delta_x
+    \lvert \varepsilon_x\rvert\leqslant \Delta_x
     \quad\Longleftrightarrow\quad
     x\in[X-\Delta_x,X+\Delta_x].
     \label{eq_cota_error_absoluto}
@@ -43,11 +43,11 @@ El subíndice \(x\) indica a qué magnitud corresponde la cota. Dados \(x\) y \(
    Esta notación indica la pertenencia de \(x\) al intervalo, y no necesariamente la igualdad con alguno de sus extremos.
 \end{note}
 
-¿Y qué tan grande debe ser \(\Delta_x\)? Depende de cómo obtuvimos \(X\). Con la regla, \(0.10\,\mathrm{cm}\) también sería una cota válida, pero \(0.05\,\mathrm{cm}\) sitúa el diámetro en un intervalo más estrecho. Lo útil de la cota es que podemos obtenerla sin conocer el diámetro real \(x\).
+¿Y qué tan grande puede ser \(\Delta_x\)? Depende de cómo obtuvimos \(X\). Con la regla, \(0.10\,\mathrm{cm}\) también sería una cota válida, pero \(0.05\,\mathrm{cm}\) sitúa el diámetro en un intervalo más estrecho. Lo útil de la cota es que podemos obtenerla sin conocer el diámetro real \(x\).
 
 \subsubsection*{Error relativo}
 
-El error absoluto se expresa en las mismas unidades que la magnitud. Ahora bien, ¿es mucho un error de \(0.03\,\mathrm{cm}\)? Esa diferencia importa más al medir una esfera de un centímetro que al medir una pieza de un metro. Para ponerla en relación con el tamaño de lo que medimos, usamos el \textit{error relativo}.
+El error absoluto se expresa en las mismas unidades que la magnitud. Ahora bien, ¿es mucho un error de \(0.03\,\mathrm{cm}\)? Para poder responder necesitamos poner las cantidades en relación con el tamaño de lo que medimos, y para ello usamos el \textit{error relativo}.
 \begin{definition}[Error relativo]\label{def_error_relativo}
   Si \(x\neq 0\), el error relativo con signo y su magnitud se definen como
   \[
@@ -58,31 +58,34 @@ El error absoluto se expresa en las mismas unidades que la magnitud. Ahora bien,
   El error relativo es adimensional. Si \(x=0\), no está definido.
 \end{definition}
 
-\begin{example}
+\begin{example}\label{ej_error_relativo}
   Suponga que usted debe asistir a una reunión cuya duración es de 10 minutos. Si llega con un retraso de 5 minutos, se habrá perdido la mitad de la reunión. En este contexto, un retraso de 5 minutos resulta considerable.
 
   Por otro lado, suponga que debe asistir a una conferencia cuya duración es de 3 horas. Si llega con el mismo retraso de 5 minutos, se habrá perdido una pequeña fracción de la conferencia. En este caso, el retraso resulta relativamente poco significativo.
 
-  En ambas situaciones, el error absoluto es el mismo; sin embargo, su importancia es diferente.
+  En ambas situaciones, el error absoluto es el mismo; sin embargo, su error relativo es diferente. En el primer caso resulta ser:
+  \[
+    \rho_x = \frac{5\,\mathrm{ min}}{10\,\mathrm{ min}} = 0.5
+  \]
+  mientras que en el segundo escenario es:
+  \[
+    \rho_x = \frac{5\,\mathrm{ min}}{180\,\mathrm{ min}} \approx 0.0278
+  \]
+  Es decir, el error relativo del primero es casi 18 veces mayor que el del segundo escenario.
 \end{example}
 
 \begin{definition}[Error relativo porcentual]
   El error relativo porcentual es el error relativo expresado como porcentaje: \(\delta_x=\rho_x\cdot 100\%\). Si sólo interesa el tamaño del error, se usa \(\lvert\delta_x\rvert\).
 \end{definition}
 
-\begin{example}
-  Siguiendo con el ejemplo \ref{ej_error_absoluto}, tenemos:
-  \begin{itemize}
-    \item Valor medido: \(X=1.0\,\mathrm{cm}\).
-    \item Valor exacto: \(x=1.03\,\mathrm{cm}\).
-    \item Error absoluto: \(\lvert\varepsilon_x\rvert=0.03\,\mathrm{cm}\).
-    \item Cota de error absoluto: \(\Delta_x=0.05\,\mathrm{cm}\).
-    \item Error relativo: \(\rho_x=0.03/1.03\approx 0.0291\), es decir, \(\delta_x\approx 2.91\%\).
-  \end{itemize}
-  \label{ej_error_relativo}
-\end{example}
+Para los valores del ejemplo \ref{ej_error_relativo} se tiene que:
+\begin{itemize}
+  \item Para el primer escenario: \(\rho_x=50\%\)
+  \item Para el segundo escenario: \(\rho_x=2.78\%\)
+\end{itemize}
+Si bien el error relativo me permite establecer que tan grande o pequeño es el error respecto de la magnitud del valor real, no permite saber si el error es aceptable o no.
 
-¿Es aceptable un error de \(2.91\%\)? Si se admite un error de hasta el \(10\%\), la medición cumple la tolerancia. Si se quiere trabajar con un error no mayor al \(1\%\), no la cumple. La cantidad de error aceptable depende de cada problema en particular.
+Analice la siguiente cuestión ¿Es aceptable un error de \(2.78\%\) para el segundo escenario? Si se admite un error de hasta el \(10\%\), si se cumple la tolerancia. Por el contrario, si se quiere un error no mayor al \(1\%\), no la cumple. La cantidad de error aceptable depende de cada problema en particular.
 
 \subsubsection*{Cota de error relativo}
 
@@ -136,7 +139,7 @@ Hemos obtenido así una cota inferior para la magnitud del valor exacto:
     \lvert x\rvert \geqslant \lvert X\rvert-\Delta_x
   }
 \]
-Para que esta cota inferior pueda utilizarse en el denominador, debe ser estrictamente positiva. Por lo tanto, exigimos que
+Para que esta cota inferior pueda utilizarse en el denominador, debe ser estrictamente positiva. Como la cota de error absoluto \(\Delta_x\) es pequeño comparado con \(\lvert X \rvert\), entonces se cumple:
 \[
   \Delta_x < \lvert X\rvert.
 \]
@@ -269,7 +272,7 @@ Por tanto, a primer orden, \(\rho_p\approx\rho_x+\rho_y\). Si se conocen cotas r
 
 \subsection{Radicación}
 
-Sean \(r=\sqrt{x}\) y \(R=\sqrt{X}\), con \(x,X\geq 0\). Si al menos uno de ellos es positivo, racionalizar la diferencia da la identidad
+Sean \(r=\sqrt{x}\) y \(R=\sqrt{X}\), con \(x,X\geqslant 0\). Si al menos uno de ellos es positivo, racionalizar la diferencia da la identidad
 \[
   \varepsilon_r=\sqrt{x}-\sqrt{X}
   =\frac{\varepsilon_x}{\sqrt{x}+\sqrt{X}}.
@@ -398,8 +401,8 @@ Geométricamente, al conservar sólo el término lineal estamos usando la recta 
 
 Para obtener una cota garantizada, supongamos que \(f\) es continua en \(I=[X-\Delta_x,X+\Delta_x]\) y diferenciable en su interior, donde \(\lvert f'\rvert\) está acotada por \(M\). El teorema del valor medio aplicado entre \(X\) y \(x\) asegura que
 \begin{equation}
-  \lvert f(x)-f(X)\rvert\leq M\lvert x-X\rvert
-  \leq M\Delta_x.
+  \lvert f(x)-f(X)\rvert\leqslant M\lvert x-X\rvert
+  \leqslant M\Delta_x.
   \label{eq_error_variable_unica_funcion}
 \end{equation}
 Por tanto, se puede tomar \(\Delta_f=M\Delta_x\).
@@ -431,7 +434,7 @@ Para acotar el error completo, supongamos que \(f\) es diferenciable en un abier
 \[
   B=\prod_{i=1}^n [X_i-\Delta_i,X_i+\Delta_i]
 \]
-y que \(\lvert\partial f/\partial x_i\rvert\leq M_i\) en \(B\). El segmento entre \(\vec{X}\) y \(\vec{x}\) está contenido en la caja. Al aplicar el teorema del valor medio a \(g(t)=f(\vec{X}+t\vec{\varepsilon})\) en \([0,1]\), la regla de la cadena da
+y que \(\lvert\partial f/\partial x_i\rvert\leqslant M_i\) en \(B\). El segmento entre \(\vec{X}\) y \(\vec{x}\) está contenido en la caja. Al aplicar el teorema del valor medio a \(g(t)=f(\vec{X}+t\vec{\varepsilon})\) en \([0,1]\), la regla de la cadena da
 \begin{equation}
   \lvert f(\vec{x})-f(\vec{X})\rvert
   =\lvert g'(t_*)\rvert
@@ -466,7 +469,7 @@ Así, \(\sum_i M_i\Delta_i\) es una cota garantizada, a diferencia de usar las d
   Con la aproximación redondeada a \(26.51\,\mathrm{cm}^3\), ambos extremos quedan a menos de \(1.14\,\mathrm{cm}^3\), por lo que se puede escribir \(v=(26.51\pm 1.14)\,\mathrm{cm}^3\). Para esa aproximación, \eqref{eq_cota_error_relativo} da la cota porcentual
   \[
     \lvert\delta_v\rvert
-    \leq \frac{1.14}{26.51-1.14}\cdot 100\%
+    \leqslant \frac{1.14}{26.51-1.14}\cdot 100\%
     <4.5\%.
   \]
 \end{example}
