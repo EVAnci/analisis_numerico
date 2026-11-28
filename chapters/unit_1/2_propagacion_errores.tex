@@ -68,16 +68,50 @@ Por lo tanto, podemos tomar como cota del error absoluto de la suma:
 
 \subsubsection*{Cota de error relativo}
 
-Una vez conocida esta cota, podemos obtener una cota del error relativo mediante \eqref{eq_cota_error_relativo}, siempre que \(\lvert S\rvert>\Delta_s\):
+Una vez conocida la cota del error absoluto de la suma, podemos obtener una cota de su error relativo mediante \eqref{eq_cota_error_relativo}, siempre que \(\lvert S\rvert>\Delta_s\):
 \[
-  \boxed{
-    \rho_s^\circ = \frac{\Delta_x + \Delta_y}{\lvert X+Y\rvert-(\Delta_x + \Delta_y)}
-  }
+  \boxed{\rho_s^\circ=\frac{\Delta_x+\Delta_y}{\lvert X+Y\rvert-(\Delta_x+\Delta_y)}}
 \]
 
-El caso de la resta queda comprendido en el desarrollo anterior, puesto que restar un número equivale a sumar su opuesto.
+Esta expresión permite calcular una cota a partir de las aproximaciones \(X\) e \(Y\) y de las cotas de error absoluto \(\Delta_x\) y \(\Delta_y\). Nos interesa ahora analizar cómo se relaciona la cota relativa de la suma con las cotas relativas de los sumandos.
 
-Es importante observar que, cuando los sumandos tienen signos opuestos y magnitudes similares, el resultado de la suma puede ser muy cercano a cero. En estas condiciones, un error absoluto pequeño puede dar lugar a un error relativo considerablemente grande.
+Supongamos que \(x\neq 0\), \(y\neq 0\) y \(x+y\neq 0\), y que conocemos cotas tales que \(\lvert\rho_x\rvert\leqslant\rho_x^\circ\) y \(\lvert\rho_y\rvert\leqslant\rho_y^\circ\). Partiendo de la expresión del error relativo de la suma y aplicando la desigualdad triangular, obtenemos:
+\begin{gather*}
+  \lvert\rho_s\rvert=\left\lvert\frac{x}{x+y}\rho_x+\frac{y}{x+y}\rho_y\right\rvert\\
+  \lvert\rho_s\rvert\leqslant\frac{\lvert x\rvert}{\lvert x+y\rvert}\lvert\rho_x\rvert+\frac{\lvert y\rvert}{\lvert x+y\rvert}\lvert\rho_y\rvert\\
+  \lvert\rho_s\rvert\leqslant\frac{\lvert x\rvert\rho_x^\circ+\lvert y\rvert\rho_y^\circ}{\lvert x+y\rvert}
+\end{gather*}
+
+Por lo tanto, otra cota del error relativo de la suma está dada por:
+\[
+  \boxed{\rho_s^\circ=\frac{\lvert x\rvert\rho_x^\circ+\lvert y\rvert\rho_y^\circ}{\lvert x+y\rvert}}
+\]
+
+Si los sumandos tienen el mismo signo, se cumple que \(\lvert x+y\rvert=\lvert x\rvert+\lvert y\rvert\). En este caso, la cota anterior se convierte en:
+\[
+  \boxed{\rho_s^\circ=\frac{\lvert x\rvert}{\lvert x\rvert+\lvert y\rvert}\rho_x^\circ+\frac{\lvert y\rvert}{\lvert x\rvert+\lvert y\rvert}\rho_y^\circ}
+\]
+
+Los coeficientes son positivos y suman uno. En consecuencia, esta cota es un \textit{promedio ponderado} de las cotas relativas de los sumandos y no supera la mayor de ellas:
+\[
+  \lvert\rho_s\rvert\leqslant\frac{\lvert x\rvert\rho_x^\circ+\lvert y\rvert\rho_y^\circ}{\lvert x\rvert+\lvert y\rvert}\leqslant\max\{\rho_x^\circ,\rho_y^\circ\}
+\]
+
+Esto permite elegir una cota más sencilla, que no requiere conocer los valores exactos de los sumandos, siempre que sepamos que tienen el mismo signo:
+\[
+  \boxed{\rho_s^\circ=\max\{\rho_x^\circ,\rho_y^\circ\}}
+\]
+
+En cambio, si los sumandos tienen signos opuestos, se cumple que \(\lvert x+y\rvert<\lvert x\rvert+\lvert y\rvert\). Por ello, los coeficientes de la cota general satisfacen:
+\[
+  \frac{\lvert x\rvert}{\lvert x+y\rvert}+\frac{\lvert y\rvert}{\lvert x+y\rvert}>1
+\]
+
+En este caso, la expresión ya no es un promedio ponderado. Si, además, las magnitudes de los sumandos son similares, el denominador puede ser muy pequeño y la cota relativa puede resultar considerablemente mayor que las cotas relativas de los sumandos.
+
+Las expresiones que contienen \(x\) e \(y\) permiten interpretar cómo interviene cada sumando, pero su cálculo directo requiere conocer esos valores exactos o disponer de información adicional para acotarlos. Cuando sólo conocemos las aproximaciones y las cotas absolutas, podemos utilizar la primera expresión de esta subsubsección, bajo la condición allí indicada.
+
+El caso de la resta queda comprendido en el desarrollo anterior, puesto que restar un número equivale a sumar su opuesto.
 
 \subsection{Multiplicación}
 
@@ -238,7 +272,7 @@ Si racionalizamos la expresión anterior, obtenemos otra forma de representar es
 \begin{gather*}
   \rho_r=\frac{(1-\sqrt{1-\rho_x})(1+\sqrt{1-\rho_x})}{1+\sqrt{1-\rho_x}}\\
   \rho_r=\frac{1-(1-\rho_x)}{1+\sqrt{1-\rho_x}}\\
-  \boxed{\rho_r=\frac{\rho_x}{1+\sqrt{1-\rho_x}}}
+  \rho_r=\frac{\rho_x}{1+\sqrt{1-\rho_x}}
 \end{gather*}
 
 Como el denominador es mayor o igual que la unidad, podemos afirmar que:
@@ -353,82 +387,264 @@ Por lo tanto, podemos tomar como cota del error relativo de la raíz cuadrada:
 
 De esta manera, podemos obtener una cota garantizada del error relativo de la raíz cuadrada a partir de una cota del error relativo del radicando.
 
+
+También podemos obtener una cota del error relativo de la raíz cuadrada directamente a partir de la aproximación \(X\) y de la cota de error absoluto \(\Delta_x\) del radicando. Para ello, supongamos que \(X>\Delta_x\), de modo que:
+\[
+  x\geqslant X-\Delta_x>0
+\]
+
+Partiendo de la expresión exacta \eqref{eq:error_signo_radicacion} y de la definición del error relativo, obtenemos:
+\begin{gather*}
+  \rho_r=\frac{\varepsilon_r}{\sqrt{x}}\\
+  \rho_r=\frac{\varepsilon_x}{\sqrt{x}\left(\sqrt{x}+\sqrt{X}\right)}\\
+  \lvert\rho_r\rvert=\frac{\lvert\varepsilon_x\rvert}{\sqrt{x}\left(\sqrt{x}+\sqrt{X}\right)}
+\end{gather*}
+
+Como \(\lvert\varepsilon_x\rvert\leqslant\Delta_x\) y \(\sqrt{x}\geqslant\sqrt{X-\Delta_x}>0\), podemos acotar el numerador por arriba y el denominador por abajo:
+\[
+  \lvert\rho_r\rvert\leqslant\frac{\Delta_x}{\sqrt{X-\Delta_x}\left(\sqrt{X-\Delta_x}+\sqrt{X}\right)}
+\]
+
+Por lo tanto, podemos tomar como cota del error relativo de la raíz cuadrada:
+\[
+  \boxed{\rho_r^\circ=\frac{\Delta_x}{\sqrt{X-\Delta_x}\left(\sqrt{X-\Delta_x}+\sqrt{X}\right)}}
+\]
+
+Esta expresión es una cota garantizada y depende únicamente de la aproximación del radicando y de su cota de error absoluto.
+
+También podemos escribir esta cota de una forma equivalente. Para ello, expresamos el numerador como una diferencia de cuadrados y aplicamos la identidad \(a^2-b^2=(a-b)(a+b)\):
+\begin{gather*}
+  \Delta_x=X-(X-\Delta_x)\\
+  \Delta_x=\left(\sqrt{X}\right)^2-\left(\sqrt{X-\Delta_x}\right)^2\\
+  \Delta_x=\left(\sqrt{X}-\sqrt{X-\Delta_x}\right)\left(\sqrt{X}+\sqrt{X-\Delta_x}\right)
+\end{gather*}
+
+Sustituyendo esta factorización en la expresión de la cota y simplificando el factor común, que es positivo porque \(X>\Delta_x\), obtenemos:
+\begin{gather*}
+  \rho_r^\circ=\frac{\left(\sqrt{X}-\sqrt{X-\Delta_x}\right)\left(\sqrt{X}+\sqrt{X-\Delta_x}\right)}{\sqrt{X-\Delta_x}\left(\sqrt{X-\Delta_x}+\sqrt{X}\right)}\\
+  \rho_r^\circ=\frac{\sqrt{X}-\sqrt{X-\Delta_x}}{\sqrt{X-\Delta_x}}\\
+  \rho_r^\circ=\frac{\sqrt{X}}{\sqrt{X-\Delta_x}}-1\\
+  \boxed{\rho_r^\circ=\frac{1}{\sqrt{1-\frac{\Delta_x}{X}}}-1}
+\end{gather*}
+
+Para obtener una aproximación de esta cota cuando \(\Delta_x/X\) es pequeño, utilizamos el desarrollo en serie binomial:
+\[
+  (1-t)^{-1/2}=1+\frac{t}{2}+\frac{3t^2}{8}+\frac{5t^3}{16}+\cdots,
+  \qquad \lvert t\rvert<1
+\]
+
+Como \(0\leqslant\Delta_x/X<1\), podemos sustituir \(t=\Delta_x/X\) en este desarrollo:
+\begin{gather*}
+  \rho_r^\circ=\left(1-\frac{\Delta_x}{X}\right)^{-1/2}-1\\
+  \rho_r^\circ=1+\frac{\Delta_x}{2X}+\frac{3}{8}\left(\frac{\Delta_x}{X}\right)^2+\frac{5}{16}\left(\frac{\Delta_x}{X}\right)^3+\cdots-1\\
+  \rho_r^\circ=\frac{\Delta_x}{2X}+\frac{3}{8}\left(\frac{\Delta_x}{X}\right)^2+\frac{5}{16}\left(\frac{\Delta_x}{X}\right)^3+\cdots
+\end{gather*}
+
+Si \(\Delta_x/X\) es suficientemente pequeño, podemos despreciar los términos de segundo orden y superiores, y conservar únicamente el término lineal:
+\[
+  \boxed{\rho_r^\circ\approx\frac{\Delta_x}{2X}}
+\]
+
+Este desarrollo también permite observar por qué la aproximación no proporciona, en general, una cota garantizada: cuando \(0<\Delta_x/X<1\), todos los términos omitidos son positivos. Por lo tanto, la aproximación de primer orden es menor que la expresión exacta de la cota.
+
+Así, para una incertidumbre pequeña en relación con \(X\), la cota relativa obtenida es aproximadamente la mitad del cociente \(\Delta_x/X\). Sin embargo, esta aproximación no debe utilizarse como cota garantizada: para \(0<\Delta_x<X\), resulta menor que la expresión exacta de la cota.
+
 \subsection{División}
 
-Sean \(q=x/y\) el cociente exacto y \(Q=X/Y\) su aproximación, con \(y\neq 0\) e \(Y\neq 0\). A partir de \(x=X+\varepsilon_x\) e \(y=Y+\varepsilon_y\) se obtiene
-\[
-  \varepsilon_q=q-Q
-  =\frac{Y\varepsilon_x-X\varepsilon_y}{Y(Y+\varepsilon_y)}.
-\]
-Si \(\lvert Y\rvert>\Delta_y\), se tiene \(\lvert Y+\varepsilon_y\rvert\geqslant\lvert Y\rvert-\Delta_y>0\) y se puede tomar la cota garantizada
-\[
-  \Delta_q=
-  \frac{\lvert Y\rvert\Delta_x+\lvert X\rvert\Delta_y}
-       {\lvert Y\rvert(\lvert Y\rvert-\Delta_y)}.
-\]
-Vea que si el divisor \(y\) se acerca a cero, el error del cociente puede crecer mucho. Si el intervalo de valores admisibles de \(y\) contiene el cero, los datos no garantizan, en general, una cota finita para ese error.
+Sean \(q=x/y\) el cociente de los valores exactos y \(Q=X/Y\) el cociente de sus respectivas aproximaciones, con \(y\neq 0\) e \(Y\neq 0\).
 
-\subsubsection*{Aproximación por desarrollo en serie}
+\subsubsection*{Error con signo y error absoluto}
 
-Al factorizar \(Y\), se obtiene
-\[
-  q=\frac{X+\varepsilon_x}{Y}\cdot\frac{1}{1+\varepsilon_y/Y}.
-\]
-Para \(\lvert u\rvert<1\), la serie geométrica da \(1/(1+u)=1-u+u^2-u^3+\cdots\). Sustituimos \(u=\varepsilon_y/Y\), multiplicamos y ordenamos por potencias de los errores:
-\begin{align*}
-  q &= \frac{X+\varepsilon_x}{Y}
-       \left(1-\frac{\varepsilon_y}{Y}+\frac{\varepsilon_y^2}{Y^2}-\cdots\right)\\
-    &= \frac{X}{Y}+\frac{\varepsilon_x}{Y}-\frac{X}{Y^2}\varepsilon_y
-       -\frac{\varepsilon_x\varepsilon_y}{Y^2}
-       +\frac{X}{Y^3}\varepsilon_y^2+\cdots.
-\end{align*}
-Al restar \(Q=X/Y\) y conservar sólo los términos lineales en \(\varepsilon_x\) y \(\varepsilon_y\), resulta
-\[
-  \varepsilon_q\approx
-  \frac{\varepsilon_x}{Y}-\frac{X}{Y^2}\,\varepsilon_y.
-\]
-Para \(\lvert\varepsilon_y/Y\rvert\) pequeño, la identidad exacta muestra por qué funciona esta aproximación: el error con signo exacto es la expresión lineal dividida por \(1+\varepsilon_y/Y\).
+Para determinar cómo se propagan los errores al calcular el cociente, partimos de la definición del error con signo:
+\begin{gather*}
+  \varepsilon_q=q-Q\\
+  \varepsilon_q=\frac{x}{y}-\frac{X}{Y}
+\end{gather*}
 
-\subsubsection*{Aproximación por diferenciales}
+Recordando que \(x=X+\varepsilon_x\) e \(y=Y+\varepsilon_y\), sustituimos estas expresiones y reducimos a común denominador:
+\begin{gather}
+  \varepsilon_q=\frac{X+\varepsilon_x}{Y+\varepsilon_y}-\frac{X}{Y} \notag\\
+  \varepsilon_q=\frac{Y(X+\varepsilon_x)-X(Y+\varepsilon_y)}{Y(Y+\varepsilon_y)} \notag\\
+  \varepsilon_q=\frac{XY+Y\varepsilon_x-XY-X\varepsilon_y}{Y(Y+\varepsilon_y)} \notag\\
+  \boxed{\varepsilon_q=\frac{Y\varepsilon_x-X\varepsilon_y}{Y(Y+\varepsilon_y)}}\label{eq:error_signo_division}
+\end{gather}
 
-Para \(f(A,B)=A/B\), la diferencial es
-\[
-  df=\frac{1}{B}\,dA-\frac{A}{B^2}\,dB.
-\]
-Al evaluarla en \((X,Y)\) para el incremento \((\varepsilon_x,\varepsilon_y)\), se obtiene la misma aproximación de primer orden para \(\varepsilon_q\).
+Observemos que el error del divisor interviene tanto en el numerador como en el denominador. Por ello, su efecto no se limita a reforzar o compensar la contribución del error del dividendo: también puede hacer que el denominador se acerque a cero. El error absoluto se obtiene aplicando el valor absoluto a la expresión \eqref{eq:error_signo_division}.
+
+Para obtener una aproximación de primer orden, factorizamos \(Y\) en el segundo factor del denominador:
+\begin{gather*}
+  \varepsilon_q=\frac{Y\varepsilon_x-X\varepsilon_y}{Y^2\left(1+\frac{\varepsilon_y}{Y}\right)}\\
+  \varepsilon_q=\frac{\frac{\varepsilon_x}{Y}-\frac{X}{Y^2}\varepsilon_y}{1+\frac{\varepsilon_y}{Y}}
+\end{gather*}
+
+Si \(\lvert\varepsilon_y/Y\rvert\) es suficientemente pequeño, podemos aproximar el denominador por la unidad. De esta manera, obtenemos:
+\begin{equation}
+  \boxed{\varepsilon_q\approx\frac{\varepsilon_x}{Y}-\frac{X}{Y^2}\varepsilon_y}
+  \label{eq:error_aproximado_division}
+\end{equation}
+
+Esta aproximación muestra las contribuciones lineales de los errores del dividendo y del divisor. Sus coeficientes dependen de las aproximaciones \(X\) e \(Y\), y pueden alcanzar magnitudes grandes cuando \(Y\) se acerca a cero.
+
+\begin{note}
+  También podemos obtener la aproximación anterior mediante un desarrollo en serie geométrica. Partiendo de la expresión del cociente, factorizamos \(Y\) en el denominador:
+  \[
+    q=\frac{X+\varepsilon_x}{Y}\frac{1}{1+\frac{\varepsilon_y}{Y}}
+  \]
+
+  Para \(\lvert u\rvert<1\), se cumple que:
+  \[
+    \frac{1}{1+u}=1-u+u^2-u^3+\cdots
+  \]
+
+  Si \(\lvert\varepsilon_y/Y\rvert<1\), podemos sustituir \(u=\varepsilon_y/Y\) y desarrollar el producto:
+  \begin{gather*}
+    q=\frac{X+\varepsilon_x}{Y}\left(1-\frac{\varepsilon_y}{Y}+\frac{\varepsilon_y^2}{Y^2}-\cdots\right)\\
+    q=\frac{X}{Y}+\frac{\varepsilon_x}{Y}-\frac{X}{Y^2}\varepsilon_y-\frac{\varepsilon_x\varepsilon_y}{Y^2}+\frac{X}{Y^3}\varepsilon_y^2+\cdots
+  \end{gather*}
+
+  Restando \(Q=X/Y\) y conservando únicamente los términos lineales en los errores, recuperamos la expresión \eqref{eq:error_aproximado_division}.
+
+  La misma aproximación puede obtenerse mediante diferenciales. Para \(f(A,B)=A/B\), tenemos:
+  \[
+    df=\frac{1}{B}\,dA-\frac{A}{B^2}\,dB
+  \]
+
+  Al evaluar esta diferencial en \((X,Y)\), para el incremento \((\varepsilon_x,\varepsilon_y)\), obtenemos nuevamente:
+  \[
+    \varepsilon_q\approx\frac{\varepsilon_x}{Y}-\frac{X}{Y^2}\varepsilon_y
+  \]
+\end{note}
 
 \subsubsection*{Error relativo}
 
-Si además \(x\neq 0\), se puede usar \(Q/q=(1-\rho_x)/(1-\rho_y)\) para obtener
+Para expresar el error relativo del cociente en función de los errores relativos de los operandos, supongamos además que \(x\neq 0\). Como ya hemos supuesto que \(y\neq 0\), los errores relativos \(\rho_x\), \(\rho_y\) y \(\rho_q\) están definidos. Estos errores pueden ser nulos.
+
+Partiendo de la definición del error relativo del cociente, obtenemos:
+\begin{gather*}
+  \rho_q=\frac{q-Q}{q}\\
+  \rho_q=1-\frac{Q}{q}\\
+  \rho_q=1-\frac{X/Y}{x/y}\\
+  \rho_q=1-\frac{X}{x}\frac{y}{Y}
+\end{gather*}
+
+Como \(X=x(1-\rho_x)\) e \(Y=y(1-\rho_y)\), podemos escribir:
+\begin{gather}
+  \rho_q=1-\frac{1-\rho_x}{1-\rho_y} \notag\\
+  \rho_q=\frac{(1-\rho_y)-(1-\rho_x)}{1-\rho_y} \notag\\
+  \boxed{\rho_q=\frac{\rho_x-\rho_y}{1-\rho_y}}\label{eq:error_relativo_exacto_division}
+\end{gather}
+
+El denominador es distinto de cero porque \(1-\rho_y=Y/y\), y hemos supuesto que \(y\neq 0\) e \(Y\neq 0\).
+
+Observemos que, si los errores relativos del dividendo y del divisor son iguales, el error relativo del cociente es nulo. En efecto, ambos operandos presentan el mismo factor relativo de aproximación, que se simplifica al formar el cociente.
+
+Si los errores relativos son pequeños, podemos aproximar \(1-\rho_y\) por la unidad y obtener:
+\begin{equation}
+  \boxed{\rho_q\approx\rho_x-\rho_y}
+  \label{eq:error_relativo_aproximado_division}
+\end{equation}
+
+Por lo tanto, a primer orden, el error relativo del cociente es la diferencia entre los errores relativos del dividendo y del divisor. Estos errores pueden compensarse o reforzarse según sus signos. Esta aproximación no constituye, por sí sola, una cota del error relativo.
+
+\subsubsection*{Cota de error absoluto}
+
+Supongamos que conocemos cotas \(\Delta_x\) y \(\Delta_y\) para los errores absolutos de los operandos:
 \[
-  \rho_q=\frac{\varepsilon_q}{q}
-  =\frac{\rho_x-\rho_y}{1-\rho_y}
-  \approx\rho_x-\rho_y.
-\]
-Si \(\rho_y^\circ<1\), una cota garantizada es
-\[
-  \rho_q^\circ=\frac{\rho_x^\circ+\rho_y^\circ}{1-\rho_y^\circ}.
+  \lvert\varepsilon_x\rvert\leqslant\Delta_x
+  \qquad\text{y}\qquad
+  \lvert\varepsilon_y\rvert\leqslant\Delta_y
 \]
 
-\subsubsection*{Caso probabilístico: propagación de la varianza}
+Para obtener una cota garantizada del error absoluto del cociente, necesitamos controlar tanto el numerador como el denominador de \eqref{eq:error_signo_division}. Aplicando la desigualdad triangular al numerador, obtenemos:
+\begin{gather*}
+  \lvert Y\varepsilon_x-X\varepsilon_y\rvert\leqslant\lvert Y\rvert\lvert\varepsilon_x\rvert+\lvert X\rvert\lvert\varepsilon_y\rvert\\
+  \lvert Y\varepsilon_x-X\varepsilon_y\rvert\leqslant\lvert Y\rvert\Delta_x+\lvert X\rvert\Delta_y
+\end{gather*}
 
-Si \(\varepsilon_x\) y \(\varepsilon_y\) son variables aleatorias independientes, de media nula y varianzas \(\sigma_x^2,\sigma_y^2\), la varianza del error \emph{linealizado} es
+Por otra parte, para el divisor exacto se cumple que:
 \[
-  \operatorname{Var}\!\left(\frac{\varepsilon_x}{Y}-\frac{X}{Y^2}\varepsilon_y\right)
-  =\frac{\sigma_x^2}{Y^2}+\frac{X^2}{Y^4}\,\sigma_y^2.
+  \lvert Y+\varepsilon_y\rvert\geqslant\lvert Y\rvert-\lvert\varepsilon_y\rvert\geqslant\lvert Y\rvert-\Delta_y
 \]
-Cuando las perturbaciones son suficientemente pequeñas para que la linealización describa bien la variabilidad del cociente y el denominador permanezca alejado de cero, esto da la estimación
+
+Si \(\lvert Y\rvert>\Delta_y\), esta última cantidad es positiva. En consecuencia, podemos acotar el numerador por arriba y el denominador por abajo:
+\begin{gather*}
+  \lvert\varepsilon_q\rvert=\frac{\lvert Y\varepsilon_x-X\varepsilon_y\rvert}{\lvert Y\rvert\lvert Y+\varepsilon_y\rvert}\\
+  \lvert\varepsilon_q\rvert\leqslant\frac{\lvert Y\rvert\Delta_x+\lvert X\rvert\Delta_y}{\lvert Y\rvert(\lvert Y\rvert-\Delta_y)}
+\end{gather*}
+
+Por lo tanto, podemos tomar como cota del error absoluto del cociente:
 \[
-  \sigma_q\approx
-  \sqrt{\frac{\sigma_x^2}{Y^2}+\frac{X^2}{Y^4}\,\sigma_y^2}.
+  \boxed{\Delta_q=\frac{\lvert Y\rvert\Delta_x+\lvert X\rvert\Delta_y}{\lvert Y\rvert(\lvert Y\rvert-\Delta_y)}}
 \]
-Al dividir por \(\lvert Q\rvert\), si \(X\neq 0\), se obtiene
+
+La condición \(\lvert Y\rvert>\Delta_y\) garantiza que el intervalo de valores admisibles del divisor no contiene el cero. Si esta condición no se cumple, los datos disponibles no garantizan, en general, una cota finita para el error del cociente, aunque el divisor exacto sea distinto de cero.
+
+\subsubsection*{Cota de error relativo}
+
+Una vez conocida \(\Delta_q\), podemos obtener una cota del error relativo mediante \eqref{eq_cota_error_relativo}, siempre que \(\lvert Q\rvert>\Delta_q\):
 \[
-  \frac{\sigma_q}{\lvert Q\rvert}\approx
-  \sqrt{\left(\frac{\sigma_x}{X}\right)^2+
-        \left(\frac{\sigma_y}{Y}\right)^2}.
+  \boxed{\rho_q^\circ=\frac{\Delta_q}{\lvert Q\rvert-\Delta_q}}
 \]
-La misma suma en cuadratura se obtiene para el producto linealizado con errores independientes y \(X,Y\neq 0\). La desviación estándar no es una cota del error: varianzas de entrada pequeñas no impiden por sí solas que el denominador se acerque a cero.
+
+También podemos obtener una cota directamente a partir de las cotas relativas de los operandos. Supongamos que \(x\neq 0\) y que conocemos cotas tales que:
+\[
+  \lvert\rho_x\rvert\leqslant\rho_x^\circ
+  \qquad\text{y}\qquad
+  \lvert\rho_y\rvert\leqslant\rho_y^\circ
+\]
+
+Partiendo de la identidad \eqref{eq:error_relativo_exacto_division}, tenemos:
+\[
+  \lvert\rho_q\rvert=\frac{\lvert\rho_x-\rho_y\rvert}{\lvert1-\rho_y\rvert}
+\]
+
+Aplicando la desigualdad triangular al numerador, obtenemos:
+\[
+  \lvert\rho_x-\rho_y\rvert\leqslant\lvert\rho_x\rvert+\lvert\rho_y\rvert\leqslant\rho_x^\circ+\rho_y^\circ
+\]
+
+Por otra parte, si \(\rho_y^\circ<1\), el denominador satisface:
+\[
+  \lvert1-\rho_y\rvert\geqslant1-\lvert\rho_y\rvert\geqslant1-\rho_y^\circ>0
+\]
+
+Por lo tanto:
+\[
+  \lvert\rho_q\rvert\leqslant\frac{\rho_x^\circ+\rho_y^\circ}{1-\rho_y^\circ}
+\]
+
+De esta manera, podemos tomar como cota garantizada:
+\[
+  \boxed{\rho_q^\circ=\frac{\rho_x^\circ+\rho_y^\circ}{1-\rho_y^\circ}}
+\]
+
+Observemos que las cotas relativas aparecen sumadas en el numerador, aunque en la identidad exacta intervenga la diferencia de los errores relativos. Esto se debe a que, al conocer únicamente sus cotas, debemos contemplar que los errores tengan signos opuestos y sus contribuciones se refuercen.
+
+Además, el factor \(1/(1-\rho_y^\circ)\) aumenta la cota para contemplar el efecto del denominador. Si las cotas relativas son pequeñas, la expresión anterior puede aproximarse a primer orden por:
+\[
+  \rho_q^\circ\approx\rho_x^\circ+\rho_y^\circ
+\]
+
+Sin embargo, cuando \(\rho_y^\circ>0\) y \(\rho_y^\circ<1\), esta suma es menor que la cota exacta obtenida. Por ello, no debe utilizarse, en general, como cota garantizada.
+
+\begin{note}
+  Si los errores \(\varepsilon_x\) y \(\varepsilon_y\) se modelan como variables aleatorias independientes, de media nula y varianzas \(\sigma_x^2\) y \(\sigma_y^2\), podemos estudiar la varianza del error linealizado. Considerando \(X\) e \(Y\) como valores fijos, obtenemos:
+  \[
+    \operatorname{Var}\!\left(\frac{\varepsilon_x}{Y}-\frac{X}{Y^2}\varepsilon_y\right)=\frac{\sigma_x^2}{Y^2}+\frac{X^2}{Y^4}\sigma_y^2
+  \]
+
+  Cuando las perturbaciones son suficientemente pequeñas para que la linealización describa adecuadamente la variabilidad del cociente y el denominador permanezca alejado de cero, esta expresión permite estimar su desviación estándar:
+  \[
+    \sigma_q\approx\sqrt{\frac{\sigma_x^2}{Y^2}+\frac{X^2}{Y^4}\sigma_y^2}
+  \]
+
+  Si además \(X\neq 0\), al dividir por \(\lvert Q\rvert\), obtenemos:
+  \[
+    \frac{\sigma_q}{\lvert Q\rvert}\approx\sqrt{\left(\frac{\sigma_x}{X}\right)^2+\left(\frac{\sigma_y}{Y}\right)^2}
+  \]
+
+  Esta suma en cuadratura describe la variabilidad del modelo linealizado bajo las hipótesis indicadas. La desviación estándar no es una cota garantizada del error, y las varianzas pequeñas de los operandos no aseguran, por sí solas, que el divisor permanezca alejado de cero.
+\end{note}
 
 \subsection{Propagación en evaluación de funciones}
 
