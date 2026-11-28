@@ -1,0 +1,230 @@
+\section{Tipos de error}
+
+\subsection{Error con signo y error absoluto}
+
+Considere una magnitud cuyo valor exacto es \(x\) y cuyo valor aproximado es \(X\).
+
+\begin{definition}[Error y error absoluto]
+  El \textit{error con signo} es \(\varepsilon_x=x-X\). El \textit{error absoluto} es su magnitud, \(\lvert\varepsilon_x\rvert=\lvert x-X\rvert\). Ambos tienen las mismas unidades que \(x\).
+\end{definition}
+
+\begin{example}
+  Supongamos que hemos medido el diámetro de una esfera con una regla graduada en centímetros y obtuvimos \(X=1.0\,\mathrm{cm}\).
+  \input{chapters/unit_1/media/rule_example.tex}
+  Digamos que conocemos el diámetro exacto, \(x=1.03\,\mathrm{cm}\). Entonces el error con signo es
+  \[
+    \varepsilon_x = 1.03\,\mathrm{cm}-1.0\,\mathrm{cm}=0.03\,\mathrm{cm}.
+  \]
+  Nótese que el error con signo también podría ser negativo. Por ejemplo, si el diámetro exacto fuese \(0.97\,\mathrm{cm}\), el error con signo sería \(-0.03\,\mathrm{cm}\). En ambos casos, el error absoluto sería \(0.03\,\mathrm{cm}\).
+  \label{ej_error_absoluto}
+\end{example}
+
+\subsection{Cota de error absoluto}
+
+Volvamos al ejemplo de la regla: si no conocemos el diámetro exacto \(x\), ¿qué podemos decir del error? Las marcas están separadas por un milímetro. Al redondear a la más cercana, la lectura puede apartarse del diámetro como máximo medio milímetro, siempre que no haya otras fuentes de error. Así, si leemos \(1.0\,\mathrm{cm}\), el diámetro está entre \(0.95\,\mathrm{cm}\) y \(1.05\,\mathrm{cm}\). Ese margen de \(0.05\,\mathrm{cm}\) es una \textit{cota de error absoluto}.
+
+\begin{definition}[Cota de error absoluto]
+  Una \textit{cota de error absoluto} es cualquier número \(\Delta_x\geqslant 0\) tal que
+  \begin{equation}
+    \lvert \varepsilon_x\rvert\leqslant \Delta_x
+    \quad\Longleftrightarrow\quad
+    x\in[X-\Delta_x,X+\Delta_x].
+    \label{eq_cota_error_absoluto}
+  \end{equation}
+\end{definition}
+
+El subíndice \(x\) indica a qué magnitud corresponde la cota. Dados \(x\) y \(X\), el error absoluto \(\lvert\varepsilon_x\rvert\) es único, sin embargo, cualquier número mayor o igual que él puede servir como cota.
+
+\begin{note}
+  En el contexto de la teoría de errores, es usual emplear la notación \(x=X\pm\Delta_x\) como una forma abreviada de expresar que
+  \[
+    x\in[X-\Delta_x,X+\Delta_x].
+  \]
+   Esta notación indica la pertenencia de \(x\) al intervalo, y no necesariamente la igualdad con alguno de sus extremos.
+\end{note}
+
+¿Y qué tan grande puede ser \(\Delta_x\)? Depende de cómo obtuvimos \(X\). Con la regla, \(0.10\,\mathrm{cm}\) también sería una cota válida, pero \(0.05\,\mathrm{cm}\) sitúa el diámetro en un intervalo más estrecho. Lo útil de la cota es que podemos obtenerla sin conocer el diámetro real \(x\).
+
+\subsection{Error relativo}
+
+El error absoluto se expresa en las mismas unidades que la magnitud. Ahora bien, ¿es mucho un error de \(0.03\,\mathrm{cm}\)? Para poder responder necesitamos poner las cantidades en relación con el tamaño de lo que medimos, y para ello usamos el \textit{error relativo}.
+\begin{definition}[Error relativo]\label{def_error_relativo}
+  Si \(x\neq 0\), el error relativo con signo y su magnitud se definen como
+  \[
+    \rho_x=\frac{\varepsilon_x}{x}=\frac{x-X}{x},
+    \qquad
+    \lvert\rho_x\rvert=\frac{\lvert \varepsilon_x\rvert}{\lvert x\rvert}.
+  \]
+  El error relativo es adimensional. Si \(x=0\), no está definido.
+\end{definition}
+
+\begin{example}\label{ej_error_relativo}
+  Suponga que usted debe asistir a una reunión cuya duración es de 10 minutos. Si llega con un retraso de 5 minutos, se habrá perdido la mitad de la reunión. En este contexto, un retraso de 5 minutos resulta considerable.
+
+  Por otro lado, suponga que debe asistir a una conferencia cuya duración es de 3 horas. Si llega con el mismo retraso de 5 minutos, se habrá perdido una pequeña fracción de la conferencia. En este caso, el retraso resulta relativamente poco significativo.
+
+  En ambas situaciones, el error absoluto es el mismo; sin embargo, su error relativo es diferente. En el primer caso resulta ser:
+  \[
+    \rho_x = \frac{5\,\mathrm{ min}}{10\,\mathrm{ min}} = 0.5
+  \]
+  mientras que en el segundo escenario es:
+  \[
+    \rho_x = \frac{5\,\mathrm{ min}}{180\,\mathrm{ min}} \approx 0.0278
+  \]
+  Es decir, el error relativo del primero es casi 18 veces mayor que el del segundo escenario.
+\end{example}
+
+\begin{definition}[Error relativo porcentual]
+  El error relativo porcentual es el error relativo expresado como porcentaje: \(\delta_x=\rho_x\cdot 100\%\). Si sólo interesa el tamaño del error, se usa \(\lvert\delta_x\rvert\).
+\end{definition}
+
+Para los valores del ejemplo \ref{ej_error_relativo} se tiene que:
+\begin{itemize}
+  \item Para el primer escenario: \(\rho_x=50\%\)
+  \item Para el segundo escenario: \(\rho_x=2.78\%\)
+\end{itemize}
+Si bien el error relativo me permite establecer que tan grande o pequeño es el error respecto de la magnitud del valor real, no permite saber si el error es aceptable o no.
+
+Analice la siguiente cuestión ¿Es aceptable un error de \(2.78\%\) para el segundo escenario? Si se admite un error de hasta el \(10\%\), si se cumple la tolerancia. Por el contrario, si se quiere un error no mayor al \(1\%\), no la cumple. La cantidad de error aceptable depende de cada problema en particular.
+
+\subsection{Cota de error relativo}
+
+En la práctica, el valor exacto \(x\) suele ser desconocido, lo que impide calcular directamente el error relativo. Por ello, al igual que en el caso del error absoluto, resulta conveniente establecer una cota.
+
+Para distinguir el error relativo de su cota, adoptaremos la siguiente notación:
+\begin{itemize}
+  \item \(\rho_x\): error relativo de \(x\);
+  \item \(\rho_x^\circ\): cota de error relativo de \(x\).
+\end{itemize}
+
+\begin{definition}[Cota de error relativo]
+  Una \textit{cota de error relativo} es cualquier número \(\rho_x^\circ \geqslant 0\) que satisface
+  \[
+    \lvert\rho_x\rvert \leqslant \rho_x^\circ.
+  \]
+\end{definition}
+
+Resulta de interés determinar una cota de error relativo a partir de cantidades conocidas, como el valor aproximado \(X\) y la cota de error absoluto \(\Delta_x\).
+
+Partiendo de la magnitud del error relativo (véase la Definición \ref{def_error_relativo}), tenemos
+\[
+  \lvert\rho_x\rvert = \frac{\lvert x-X\rvert}{\lvert x\rvert}, \qquad x\neq 0.
+\]
+
+Dado que \(\lvert x-X\rvert \leqslant \Delta_x\), podemos acotar superiormente el numerador y obtener
+\[
+  \lvert\rho_x\rvert = \frac{\lvert x-X\rvert}{\lvert x\rvert} \leqslant \frac{\Delta_x}{\lvert x\rvert}.
+\]
+
+Si bien hemos logrado acotar el numerador mediante una cantidad conocida, el denominador aún depende del valor exacto \(x\). Para obtener una cota que dependa únicamente de cantidades conocidas, necesitamos establecer una cota inferior estrictamente positiva para \(\lvert x\rvert\).
+
+Para ello, observemos que
+\[
+  \lvert X\rvert = \lvert X-x+x\rvert.
+\]
+Aplicando la desigualdad triangular, obtenemos
+\[
+  \lvert X\rvert
+  \leqslant \lvert X-x\rvert + \lvert x\rvert.
+\]
+Despejando \(\lvert x\rvert\) y utilizando la cota de error absoluto, resulta
+\[
+  \lvert x\rvert
+  \geqslant \lvert X\rvert-\lvert X-x\rvert
+  \geqslant \lvert X\rvert-\Delta_x.
+\]
+Hemos obtenido así una cota inferior para la magnitud del valor exacto:
+\[
+  \boxed{
+    \lvert x\rvert \geqslant \lvert X\rvert-\Delta_x
+  }
+\]
+Para que esta cota inferior pueda utilizarse en el denominador, debe ser estrictamente positiva. Como la cota de error absoluto \(\Delta_x\) es pequeño comparado con \(\lvert X \rvert\), entonces se cumple:
+\[
+  \Delta_x < \lvert X\rvert.
+\]
+Esta condición garantiza que el intervalo de valores posibles de \(x\) no contiene al cero y, en consecuencia, que el error relativo está bien definido.
+
+Bajo esta condición, tenemos
+\[
+  \lvert\rho_x\rvert
+  = \frac{\lvert x-X\rvert}{\lvert x\rvert}
+  \leqslant \frac{\Delta_x}{\lvert x\rvert}
+  \leqslant \frac{\Delta_x}{\lvert X\rvert-\Delta_x}.
+\]
+De este modo, hemos obtenido una expresión que permite establecer una cota de error relativo a partir del valor aproximado y de la cota de error absoluto.
+
+\begin{proposition}[Obtención de una cota de error relativo]
+  Sea \(X\) una aproximación del valor exacto \(x\) y sea \(\Delta_x\) una cota de error absoluto. Si   \(\Delta_x < \lvert X\rvert\), entonces
+  \begin{equation}
+    \boxed{
+      \rho_x^\circ =
+      \frac{\Delta_x}{\lvert X\rvert-\Delta_x}
+    }
+    \label{eq_cota_error_relativo}
+  \end{equation}
+  es una cota de error relativo.
+\end{proposition}
+
+Cuando \(\Delta_x\) es suficientemente pequeña en comparación con \(\lvert X\rvert\), se tiene que
+\[
+  \lvert X\rvert-\Delta_x \approx \lvert X\rvert.
+\]
+En consecuencia, podemos utilizar la expresión
+\[
+  \rho_x^\circ \approx \frac{\Delta_x}{\lvert X\rvert}
+\]
+como una estimación de la cota obtenida anteriormente. Debe tenerse presente que esta simplificación no constituye, en general, una cota garantizada del error relativo.
+
+\begin{example}
+  Retomemos el ejemplo de la medición del diámetro de
+  la esfera. Supongamos que disponemos de los siguientes
+  datos:
+  \[
+    X=1.0\,\mathrm{cm},
+    \qquad
+    \Delta_x=0.05\,\mathrm{cm}.
+  \]
+
+  Puesto que \(\Delta_x < \lvert X\rvert\), podemos
+  determinar una cota de error relativo mediante la
+  Ecuación \ref{eq_cota_error_relativo}:
+  \[
+    \rho_x^\circ =
+    \frac{0.05}{1.0-0.05}
+    = \frac{1}{19}
+    \approx 0.05263.
+  \]
+
+  Por otro lado, si utilizamos la expresión simplificada,
+  obtenemos
+  \[
+    \frac{\Delta_x}{\lvert X\rvert}
+    = \frac{0.05}{1.0}
+    = 0.05.
+  \]
+
+  Este último valor no constituye una cota garantizada.
+  En efecto, si el diámetro exacto fuese
+  \(x=0.95\,\mathrm{cm}\), su error relativo en magnitud
+  sería
+  \[
+    \lvert\rho_x\rvert =
+    \frac{\lvert 0.95-1.0\rvert}{0.95}
+    = \frac{1}{19} > 0.05.
+  \]
+
+  Esto pone de manifiesto la diferencia entre una cota
+  garantizada y una estimación de dicha cota.
+\end{example}
+
+\begin{definition}[Cota de error relativo porcentual]
+  Se denomina \textit{cota de error relativo porcentual}
+  a la cota de error relativo expresada en forma
+  de porcentaje:
+  \[
+    \boxed{\delta_x^\circ = \rho_x^\circ\cdot 100\%}
+  \]
+\end{definition}
+
+
