@@ -561,7 +561,7 @@ Para obtener una cota garantizada del error absoluto del cociente, necesitamos c
   \lvert Y\varepsilon_x-X\varepsilon_y\rvert\leqslant\lvert Y\rvert\Delta_x+\lvert X\rvert\Delta_y
 \end{gather*}
 
-Por otra parte, para el divisor exacto se cumple que:
+Por otra parte, para el divisor exacto \(y\) se cumple que:
 \[
   \lvert Y+\varepsilon_y\rvert\geqslant\lvert Y\rvert-\lvert\varepsilon_y\rvert\geqslant\lvert Y\rvert-\Delta_y
 \]
@@ -627,112 +627,400 @@ Además, el factor \(1/(1-\rho_y^\circ)\) aumenta la cota para contemplar el efe
 
 Sin embargo, cuando \(\rho_y^\circ>0\) y \(\rho_y^\circ<1\), esta suma es menor que la cota exacta obtenida. Por ello, no debe utilizarse, en general, como cota garantizada.
 
-\begin{note}
-  Si los errores \(\varepsilon_x\) y \(\varepsilon_y\) se modelan como variables aleatorias independientes, de media nula y varianzas \(\sigma_x^2\) y \(\sigma_y^2\), podemos estudiar la varianza del error linealizado. Considerando \(X\) e \(Y\) como valores fijos, obtenemos:
-  \[
-    \operatorname{Var}\!\left(\frac{\varepsilon_x}{Y}-\frac{X}{Y^2}\varepsilon_y\right)=\frac{\sigma_x^2}{Y^2}+\frac{X^2}{Y^4}\sigma_y^2
-  \]
-
-  Cuando las perturbaciones son suficientemente pequeñas para que la linealización describa adecuadamente la variabilidad del cociente y el denominador permanezca alejado de cero, esta expresión permite estimar su desviación estándar:
-  \[
-    \sigma_q\approx\sqrt{\frac{\sigma_x^2}{Y^2}+\frac{X^2}{Y^4}\sigma_y^2}
-  \]
-
-  Si además \(X\neq 0\), al dividir por \(\lvert Q\rvert\), obtenemos:
-  \[
-    \frac{\sigma_q}{\lvert Q\rvert}\approx\sqrt{\left(\frac{\sigma_x}{X}\right)^2+\left(\frac{\sigma_y}{Y}\right)^2}
-  \]
-
-  Esta suma en cuadratura describe la variabilidad del modelo linealizado bajo las hipótesis indicadas. La desviación estándar no es una cota garantizada del error, y las varianzas pequeñas de los operandos no aseguran, por sí solas, que el divisor permanezca alejado de cero.
-\end{note}
-
 \subsection{Propagación en evaluación de funciones}
 
-Hasta aquí vimos cómo se propagan los errores en operaciones concretas. ¿Cómo acotamos el error si usamos esos mismos datos para evaluar una función cualquiera?
+Hasta aquí estudiamos cómo se propagan los errores en operaciones aritméticas concretas. Nos interesa ahora ampliar esta idea: si utilizamos un dato aproximado para evaluar una función, ¿cómo se relaciona el error del resultado con el error del dato?
+
+Por ejemplo, si conocemos aproximadamente el radio de una esfera y lo utilizamos para calcular su volumen, el error en el radio dará lugar a un error en el volumen. La magnitud de ese error dependerá tanto de la incertidumbre del radio como de la forma en que el volumen cambia cuando varía el radio.
+
+Las derivadas permiten estudiar esta relación. Primero analizaremos las funciones de una variable y luego extenderemos el razonamiento a funciones de varias variables. En este desarrollo consideraremos que la evaluación de la función se realiza exactamente, de modo que estudiaremos únicamente el error que proviene de los datos de entrada.
 
 \subsubsection*{Una variable}
 
-Sea \(f\) una función y \(X\) una aproximación de \(x\). El error con signo y el error absoluto al evaluar \(f\) son \(\varepsilon_f=f(x)-f(X)\) y \(\lvert\varepsilon_f\rvert\), respectivamente. El problema es que, si no conocemos \(x\), tampoco podemos evaluar \(f(x)\) para hacer la resta. Podemos, en cambio, estudiar cómo varía \(f\) cerca de \(X\). Si \(f\) es diferenciable en \(X\), su aproximación de primer orden da
-\begin{equation}
-  \varepsilon_f=f'(X)\varepsilon_x+o(\lvert\varepsilon_x\rvert)
-  \qquad(\varepsilon_x\to 0).
-  \label{eq_error_variable_unica_funcion_aproximacion}
-\end{equation}
-La notación \(o(\lvert\varepsilon_x\rvert)\) indica que el resto, dividido por \(\lvert\varepsilon_x\rvert\), tiende a cero. Así, \(\lvert f'(X)\rvert\Delta_x\) acota la magnitud del término lineal, pero no necesariamente la del error completo. Por ejemplo, si \(f(u)=u^2\) y \(X=0\), el término lineal es cero aunque \(f(x)-f(0)=x^2\) pueda ser positivo.
+Sea \(f\) una función de una variable, y sean \(x\) un valor exacto y \(X\) una aproximación suya. Suponemos que ambos pertenecen al dominio de \(f\). Al evaluar la función, obtenemos el valor exacto \(f(x)\) y su aproximación \(f(X)\).
 
-Geométricamente, al conservar sólo el término lineal estamos usando la recta tangente para estimar cuánto cambia \(f\) al pasar de \(X\) a \(x\). En el ejemplo de \(f(u)=u^2\), la tangente en \(0\) es horizontal: hace falta el término cuadrático para ver ese cambio.
+El error con signo del resultado es:
+\[
+  \varepsilon_f=f(x)-f(X)
+\]
 
-Para obtener una cota garantizada, supongamos que \(f\) es continua en \(I=[X-\Delta_x,X+\Delta_x]\) y diferenciable en su interior, donde \(\lvert f'\rvert\) está acotada por \(M\). El teorema del valor medio aplicado entre \(X\) y \(x\) asegura que
-\begin{equation}
-  \lvert f(x)-f(X)\rvert\leqslant M\lvert x-X\rvert
-  \leqslant M\Delta_x.
-  \label{eq_error_variable_unica_funcion}
-\end{equation}
-Por tanto, se puede tomar \(\Delta_f=M\Delta_x\).
+Como \(x=X+\varepsilon_x\), también podemos escribir:
+\[
+  \varepsilon_f=f(X+\varepsilon_x)-f(X)
+\]
+
+Esta expresión muestra que el error del resultado es el cambio que experimenta la función cuando su argumento pasa de \(X\) a \(X+\varepsilon_x\). Sin embargo, como no conocemos \(\varepsilon_x\), no podemos calcular directamente ese cambio. Necesitamos estudiar cómo se comporta la función cerca de \(X\).
+
+\paragraph*{Aproximación de primer orden}
+
+Si \(f\) es diferenciable en \(X\), podemos aproximarla cerca de ese punto mediante su recta tangente:
+\[
+  f(X+\varepsilon_x)\approx f(X)+f'(X)\varepsilon_x
+\]
+
+Restando \(f(X)\), obtenemos:
+\begin{gather}
+  \varepsilon_f\approx f(X)+f'(X)\varepsilon_x-f(X) \notag\\
+  \boxed{\varepsilon_f\approx f'(X)\varepsilon_x}\label{eq_error_variable_unica_funcion_aproximacion}
+\end{gather}
+
+Esta es una aproximación de primer orden: conservamos el término lineal en el error del dato. La derivada \(f'(X)\) indica cómo se transmite ese error al resultado. Su magnitud determina el factor de cambio del término lineal, mientras que su signo indica si este término tiene el mismo signo que \(\varepsilon_x\) o el signo contrario.
+
+Geométricamente, estamos reemplazando el cambio de la función por el cambio de su recta tangente. Esta aproximación resulta útil cuando el error del dato es suficientemente pequeño para que la recta describa adecuadamente el comportamiento de la función en el intervalo considerado.
+
+\begin{note}
+  La diferenciabilidad permite expresar con precisión qué significa esta aproximación:
+  \[
+    f(X+\varepsilon_x)-f(X)=f'(X)\varepsilon_x+\mathcal{R}(\varepsilon_x),
+    \qquad
+    \lim_{\varepsilon_x\to 0}\frac{\mathcal{R}(\varepsilon_x)}{\lvert\varepsilon_x\rvert}=0
+  \]
+
+  El término \(\mathcal{R}(\varepsilon_x)\) es el resto que omitimos al utilizar la aproximación de primer orden. La condición del límite indica que su magnitud, comparada con la del error del dato, tiende a cero. También suele escribirse \(\mathcal{R}(\varepsilon_x)=o(\lvert\varepsilon_x\rvert)\).
+
+  Esta condición no asegura que el resto sea pequeño en comparación con el término lineal cuando este último se anula. Por ejemplo, si \(f(u)=u^2\) y \(X=0\), tenemos:
+  \begin{gather*}
+    f'(0)=0\\
+    f'(0)\varepsilon_x=0\\
+    \varepsilon_f=f(x)-f(0)=x^2=\varepsilon_x^2
+  \end{gather*}
+
+  La aproximación lineal es nula, pero el error real puede ser positivo. En este caso, el cambio de la función queda determinado por el término cuadrático.
+\end{note}
+
+\paragraph*{Cota de error absoluto}
+
+Supongamos ahora que conocemos una cota \(\Delta_x\) para el error absoluto del dato:
+\[
+  \lvert\varepsilon_x\rvert\leqslant\Delta_x
+\]
+
+Aplicando la desigualdad anterior al término lineal, obtenemos:
+\[
+  \lvert f'(X)\varepsilon_x\rvert\leqslant\lvert f'(X)\rvert\Delta_x
+\]
+
+Es importante distinguir qué estamos acotando: esta desigualdad proporciona una cota del término lineal, pero no necesariamente del error completo \(\varepsilon_f\), porque todavía no hemos considerado el resto.
+
+Para obtener una cota garantizada, debemos controlar cuánto puede variar la función en todo el intervalo de valores admisibles del dato:
+\[
+  I=[X-\Delta_x,X+\Delta_x]
+\]
+
+Supongamos que \(f\) es continua en \(I\), diferenciable en su interior y que existe una constante \(M\geqslant 0\) tal que:
+\[
+  \lvert f'(u)\rvert\leqslant M
+  \qquad\text{para todo }u\text{ en el interior de }I
+\]
+
+Si \(x\neq X\), el teorema del valor medio asegura que existe un punto \(\xi\), situado entre \(X\) y \(x\), para el cual:
+\[
+  f(x)-f(X)=f'(\xi)(x-X)
+\]
+
+No conocemos la ubicación exacta de \(\xi\), pero sabemos que pertenece al intervalo donde la magnitud de la derivada está acotada por \(M\). Por lo tanto:
+\begin{gather}
+  \lvert\varepsilon_f\rvert=\lvert f'(\xi)\rvert\lvert\varepsilon_x\rvert \notag\\
+  \lvert\varepsilon_f\rvert\leqslant M\lvert\varepsilon_x\rvert \notag\\
+  \boxed{\lvert\varepsilon_f\rvert\leqslant M\Delta_x}\label{eq_error_variable_unica_funcion}
+\end{gather}
+
+Si \(x=X\), el error es nulo y la desigualdad también se cumple. En consecuencia, podemos tomar como cota del error absoluto:
+\[
+  \boxed{\Delta_f=M\Delta_x}
+\]
+
+La diferencia respecto de la aproximación de primer orden es fundamental: allí utilizamos la derivada únicamente en \(X\); aquí usamos una cota de su magnitud válida en todo el intervalo admisible.
+
+\begin{example}
+  Consideremos nuevamente la función \(f(u)=u^2\). Utilizamos \(u\) para representar un argumento cualquiera de la función, mientras que \(x\) representa el valor exacto del dato, que desconocemos. Supongamos que su aproximación es \(X=0\) y que conocemos una cota \(\Delta_x\) tal que \(\lvert\varepsilon_x\rvert\leqslant\Delta_x\).
+
+  Como \(\varepsilon_x=x-X\) y \(X=0\), en este caso se cumple que:
+  \[
+    \varepsilon_x=x
+  \]
+
+  Por lo tanto, \(\lvert x\rvert\leqslant\Delta_x\), y sabemos que el valor exacto pertenece al intervalo:
+  \[
+    I=[-\Delta_x,\Delta_x]
+  \]
+
+  Queremos obtener una cota del error que cometemos al aproximar \(f(x)=x^2\) mediante \(f(X)=f(0)=0\). Para aplicar el resultado anterior, debemos encontrar un número \(M\) que acote la magnitud de la derivada en todo el intervalo admisible:
+  \[
+    \lvert f'(u)\rvert\leqslant M
+    \qquad\text{para todo }u\in I
+  \]
+
+  La derivada de la función es \(f'(u)=2u\), de modo que:
+  \[
+    \lvert f'(u)\rvert=2\lvert u\rvert
+  \]
+
+  Como cualquier punto \(u\) del intervalo satisface \(\lvert u\rvert\leqslant\Delta_x\), obtenemos:
+  \[
+    \lvert f'(u)\rvert=2\lvert u\rvert\leqslant 2\Delta_x
+  \]
+
+  La mayor magnitud de la derivada se alcanza en ambos extremos del intervalo:
+  \[
+    \lvert f'(-\Delta_x)\rvert=\lvert f'(\Delta_x)\rvert=2\Delta_x
+  \]
+
+  Por lo tanto, podemos elegir:
+  \[
+    M=2\Delta_x
+  \]
+
+  Recordemos ahora que la cota del error absoluto del resultado se obtiene mediante \(\Delta_f=M\Delta_x\). Sustituyendo el valor de \(M\), resulta:
+  \begin{gather*}
+    \Delta_f=M\Delta_x\\
+    \Delta_f=(2\Delta_x)\Delta_x\\
+    \boxed{\Delta_f=2\Delta_x^2}
+  \end{gather*}
+
+  El cuadrado aparece porque, en este ejemplo, el propio valor de \(M\) depende de \(\Delta_x\). En consecuencia, hemos demostrado que:
+  \[
+    \lvert\varepsilon_f\rvert\leqslant 2\Delta_x^2
+  \]
+
+  Podemos comprobar esta cota calculando directamente la expresión del error:
+  \begin{gather*}
+    \varepsilon_f=f(x)-f(0)\\
+    \varepsilon_f=x^2\\
+    \lvert\varepsilon_f\rvert=x^2=\lvert x\rvert^2\leqslant\Delta_x^2
+  \end{gather*}
+
+  Así, el cálculo directo permite elegir una cota menor, \(\Delta_f=\Delta_x^2\). Esto no invalida la cota obtenida mediante la derivada: ambas son garantizadas, pero la segunda es más ajustada. Una cota no tiene que ser necesariamente la menor posible; debe asegurar que el error absoluto no la supere.
+\end{example}
 
 \subsubsection*{Varias variables}
 
-Sean \(\vec{x}=(x_1,\dots,x_n)\), \(\vec{X}=(X_1,\dots,X_n)\) y \(\vec{\varepsilon}=\vec{x}-\vec{X}\), con \(\varepsilon_i=x_i-X_i\) y \(\lvert\varepsilon_i\rvert\leqslant\Delta_i\). Si \(f\) es diferenciable en \(\vec{X}\), la expansión de primer orden es
+Consideremos ahora una función \(f\) que depende de \(n\) variables. Sean \(x_1,\dots,x_n\) los valores exactos de los datos y \(X_1,\dots,X_n\) sus respectivas aproximaciones. Para cada dato, definimos:
+\[
+  \varepsilon_i=x_i-X_i,
+  \qquad i=1,\dots,n
+\]
+
+El valor exacto del resultado es \(f(x_1,\dots,x_n)\), mientras que el valor calculado a partir de las aproximaciones es \(f(X_1,\dots,X_n)\). Por lo tanto, el error con signo es:
+\[
+  \varepsilon_f=f(x_1,\dots,x_n)-f(X_1,\dots,X_n)
+\]
+
+\paragraph*{Aproximación de primer orden}
+
+En una función de una variable, la derivada describe cómo cambia el resultado cuando cambia el dato. En una función de varias variables, las derivadas parciales cumplen un papel similar: cada una describe cómo cambia la función al variar una de sus variables y mantener fijas las demás.
+
+Si \(f\) es diferenciable en \((X_1,\dots,X_n)\), su aproximación de primer orden permite escribir:
+\begin{gather*}
+  f(x_1,\dots,x_n)\approx f(X_1,\dots,X_n)+\sum_{i=1}^{n}\frac{\partial f}{\partial x_i}(X_1,\dots,X_n)\varepsilon_i
+\end{gather*}
+
+Restando el valor calculado \(f(X_1,\dots,X_n)\), obtenemos:
 \begin{equation}
-  f(\vec{x})-f(\vec{X})
-  =\nabla f(\vec{X})\cdot\vec{\varepsilon}+o(\lVert\vec{\varepsilon}\rVert)
-  \qquad(\vec{\varepsilon}\to\vec{0}).
+  \boxed{\varepsilon_f\approx\sum_{i=1}^{n}\frac{\partial f}{\partial x_i}(X_1,\dots,X_n)\varepsilon_i}
   \label{eq_error_multivariable_taylor}
 \end{equation}
-Aquí, \(\nabla\) es el operador gradiente. Al aplicarlo a \(f\) y evaluarlo en \(\vec{X}\), obtenemos el vector
+
+Cada término representa la contribución lineal del error de uno de los datos. Estas contribuciones se suman con sus signos, de modo que pueden reforzarse o compensarse.
+
+Por ejemplo, para una función de dos variables:
 \[
-  \nabla f(\vec{X})=\left(
-    \frac{\partial f}{\partial x_1}(\vec{X}),\dots,
-    \frac{\partial f}{\partial x_n}(\vec{X})
-  \right).
-\]
-En el producto escalar, cada derivada parcial multiplica el error de la variable correspondiente. Al sumar esos términos, algunos pueden cancelarse. Para acotar su magnitud usamos la desigualdad triangular:
-\[
-  \left\lvert \sum_{i=1}^{n}\frac{\partial f}{\partial x_i}(\vec{X})\varepsilon_i\right\rvert
-  \leqslant\sum_{i=1}^{n}
-  \left\lvert\frac{\partial f}{\partial x_i}(\vec{X})\right\rvert\Delta_i.
+  \varepsilon_f\approx\frac{\partial f}{\partial x_1}(X_1,X_2)\varepsilon_1+\frac{\partial f}{\partial x_2}(X_1,X_2)\varepsilon_2
 \]
 
-Para acotar el error completo, supongamos que \(f\) es diferenciable en un abierto que contiene la caja de valores admisibles
+Esta expresión generaliza las aproximaciones que obtuvimos para la multiplicación y la división.
+
+\begin{note}
+  Podemos escribir la misma aproximación de una manera más compacta utilizando vectores. Si definimos:
+  \[
+    \vec{X}=(X_1,\dots,X_n),
+    \qquad
+    \vec{\varepsilon}=(\varepsilon_1,\dots,\varepsilon_n),
+  \]
+  el gradiente de \(f\) en \(\vec{X}\) es el vector formado por sus derivadas parciales:
+  \[
+    \nabla f(\vec{X})=\left(\frac{\partial f}{\partial x_1}(\vec{X}),\dots,\frac{\partial f}{\partial x_n}(\vec{X})\right)
+  \]
+
+  El producto escalar de este vector con el vector de errores reproduce la suma de las contribuciones lineales:
+  \[
+    \varepsilon_f\approx\nabla f(\vec{X})\cdot\vec{\varepsilon}
+  \]
+
+  La notación vectorial expresa el mismo resultado; cada componente del gradiente multiplica el error de la variable correspondiente.
+\end{note}
+
+\paragraph*{Cota de error absoluto}
+
+Supongamos que conocemos cotas para los errores absolutos de todos los datos:
 \[
-  B=\prod_{i=1}^n [X_i-\Delta_i,X_i+\Delta_i]
+  \lvert\varepsilon_i\rvert\leqslant\Delta_i,
+  \qquad i=1,\dots,n
 \]
-y que \(\lvert\partial f/\partial x_i\rvert\leqslant M_i\) en \(B\). El segmento entre \(\vec{X}\) y \(\vec{x}\) está contenido en la caja. Al aplicar el teorema del valor medio a \(g(t)=f(\vec{X}+t\vec{\varepsilon})\) en \([0,1]\), la regla de la cadena da
-\begin{equation}
-  \lvert f(\vec{x})-f(\vec{X})\rvert
-  =\lvert g'(t_*)\rvert
-  \leqslant\sum_{i=1}^{n}M_i\lvert\varepsilon_i\rvert
-  \leqslant\sum_{i=1}^{n}M_i\Delta_i
-  \quad \text{para algún }t_*\in(0,1).
-  \label{eq_error_multivariable}
-\end{equation}
-Así, \(\sum_i M_i\Delta_i\) es una cota garantizada, a diferencia de usar las derivadas sólo en \(\vec{X}\).
+
+Aplicando la desigualdad triangular a la expresión lineal, obtenemos:
+\begin{gather*}
+  \left\lvert\sum_{i=1}^{n}\frac{\partial f}{\partial x_i}(\vec{X})\varepsilon_i\right\rvert
+  \leqslant\sum_{i=1}^{n}\left\lvert\frac{\partial f}{\partial x_i}(\vec{X})\right\rvert\lvert\varepsilon_i\rvert\\
+  \left\lvert\sum_{i=1}^{n}\frac{\partial f}{\partial x_i}(\vec{X})\varepsilon_i\right\rvert
+  \leqslant\sum_{i=1}^{n}\left\lvert\frac{\partial f}{\partial x_i}(\vec{X})\right\rvert\Delta_i
+\end{gather*}
+
+Al igual que en el caso de una variable, esta es una cota del término lineal. Para obtener una cota garantizada del error completo, necesitamos controlar las derivadas parciales en toda la región de valores admisibles.
+
+Cada dato pertenece a su correspondiente intervalo:
+\[
+  X_i-\Delta_i\leqslant x_i\leqslant X_i+\Delta_i
+\]
+
+El conjunto de todas las combinaciones de valores permitidos forma una caja:
+\[
+  B=[X_1-\Delta_1,X_1+\Delta_1]\times\cdots\times[X_n-\Delta_n,X_n+\Delta_n]
+\]
+
+Para dos variables, esta caja es un rectángulo; para tres, es un prisma rectangular.
+
+Supongamos que \(f\) es diferenciable en un abierto que contiene a \(B\) y que disponemos de constantes \(M_i\geqslant 0\) tales que:
+\[
+  \left\lvert\frac{\partial f}{\partial x_i}(\vec{u})\right\rvert\leqslant M_i
+  \qquad\text{para todo }\vec{u}\in B,
+  \qquad i=1,\dots,n
+\]
+
+Para relacionar estas cotas con el error del resultado, consideramos el segmento que une el vector de aproximaciones \(\vec{X}\) con el vector de valores exactos \(\vec{x}\). Podemos recorrerlo mediante:
+\[
+  \vec{X}+t\vec{\varepsilon},
+  \qquad 0\leqslant t\leqslant 1
+\]
+
+Cuando \(t=0\), estamos en \(\vec{X}\); cuando \(t=1\), llegamos a \(\vec{x}\). Todo el segmento permanece dentro de \(B\), porque cada coordenada se mantiene en su intervalo admisible.
+
+Definimos ahora una función de una sola variable:
+\[
+  g(t)=f(\vec{X}+t\vec{\varepsilon})
+\]
+
+Esta función describe cómo cambia \(f\) mientras recorremos el segmento. En particular:
+\begin{gather*}
+  g(0)=f(\vec{X})\\
+  g(1)=f(\vec{x})\\
+  \varepsilon_f=g(1)-g(0)
+\end{gather*}
+
+El teorema del valor medio asegura que existe \(t_*\in(0,1)\) tal que:
+\[
+  g(1)-g(0)=g'(t_*)
+\]
+
+Por la regla de la cadena:
+\[
+  g'(t)=\sum_{i=1}^{n}\frac{\partial f}{\partial x_i}(\vec{X}+t\vec{\varepsilon})\varepsilon_i
+\]
+
+Aplicando las cotas de las derivadas parciales y de los errores de los datos, obtenemos:
+\begin{gather}
+  \lvert\varepsilon_f\rvert=\left\lvert\sum_{i=1}^{n}\frac{\partial f}{\partial x_i}(\vec{X}+t_*\vec{\varepsilon})\varepsilon_i\right\rvert \notag\\
+  \lvert\varepsilon_f\rvert\leqslant\sum_{i=1}^{n}M_i\lvert\varepsilon_i\rvert \notag\\
+  \boxed{\lvert\varepsilon_f\rvert\leqslant\sum_{i=1}^{n}M_i\Delta_i}\label{eq_error_multivariable}
+\end{gather}
+
+Por lo tanto, podemos tomar como cota garantizada del error absoluto:
+\[
+  \boxed{\Delta_f=\sum_{i=1}^{n}M_i\Delta_i}
+\]
+
+Cada sumando acota la contribución asociada a uno de los datos. La suma contempla que estas contribuciones puedan reforzarse, sin suponer que se compensan.
+
+\subsubsection*{Cota de error relativo}
+
+Tanto para una variable como para varias, una vez obtenida una cota garantizada \(\Delta_f\), podemos utilizar el procedimiento general para obtener una cota relativa.
+
+Denotemos por \(F\) el valor de la función evaluada en los datos aproximados. Si \(\lvert F\rvert>\Delta_f\), la expresión \eqref{eq_cota_error_relativo} permite tomar:
+\[
+  \boxed{\rho_f^\circ=\frac{\Delta_f}{\lvert F\rvert-\Delta_f}}
+\]
+
+La condición \(\lvert F\rvert>\Delta_f\) garantiza que el intervalo de valores admisibles del resultado no contiene el cero. Si esta condición no se cumple, el procedimiento anterior no proporciona una cota relativa finita.
 
 \begin{example}
-  Sea \(d=(3.7\pm 0.05)\,\mathrm{cm}\) el diámetro de una esfera. ¿Qué cotas podemos dar para el error absoluto y el error relativo al calcular su volumen usando \(\Pi=3.14\)?
+  Sea \(D=3.7\,\mathrm{cm}\) una aproximación del diámetro exacto \(d\) de una esfera, con cota de error absoluto \(\Delta_d=0.05\,\mathrm{cm}\). ¿Qué cotas podemos dar para el error absoluto y el error relativo al calcular su volumen usando \(\Pi=3.14\) como aproximación de \(\pi\)?
 
-  Sabemos que \(v=\pi d^3/6\). Esta será la función a analizar: \(f(a,b)=ab^3/6\), con \(v=f(\pi,d)\). Como \(\Pi\) es el redondeo de \(\pi\) a la centésima, se puede tomar \(\Delta_\pi=0.005\). Con \(D=3.7\,\mathrm{cm}\), el volumen calculado es \(V=f(\Pi,D)=26.5084033\ldots\,\mathrm{cm}^3\).
-
-  Para el cálculo lineal, las derivadas parciales evaluadas en \((\Pi,D)\) son
-  \begin{align*}
-    \frac{\partial f}{\partial a}(\Pi,D)&=\frac{D^3}{6}\approx 8.4422\,\mathrm{cm}^3,\\
-    \frac{\partial f}{\partial b}(\Pi,D)&=\frac{\Pi D^2}{2}=21.4933\,\mathrm{cm}^2.
-  \end{align*}
-  La cota del término lineal es aproximadamente
+  El volumen exacto es:
   \[
-    (8.4422\,\mathrm{cm}^3)(0.005)+(21.4933\,\mathrm{cm}^2)(0.05\,\mathrm{cm})
-    \approx 1.12\,\mathrm{cm}^3.
+    v=\frac{\pi d^3}{6}
   \]
 
-  Para obtener una cota garantizada, se puede aprovechar que \(f\) es creciente en ambas variables en el rango de interés. A partir de \(\pi\in[3.135,3.145]\) y \(d\in[3.65,3.75]\,\mathrm{cm}\), se obtiene \(v\in[v_{\min},v_{\max}]\), donde
-  \begin{align*}
-    v_{\min}&=\frac{3.135(3.65)^3}{6}\,\mathrm{cm}^3=25.4076728125\,\mathrm{cm}^3,\\
-    v_{\max}&=\frac{3.145(3.75)^3}{6}\,\mathrm{cm}^3=27.6416015625\,\mathrm{cm}^3.
-  \end{align*}
-  Con la aproximación redondeada a \(26.51\,\mathrm{cm}^3\), ambos extremos quedan a menos de \(1.14\,\mathrm{cm}^3\), por lo que se puede escribir \(v=(26.51\pm 1.14)\,\mathrm{cm}^3\). Para esa aproximación, \eqref{eq_cota_error_relativo} da la cota porcentual
+  Podemos considerar la función de dos variables:
   \[
-    \lvert\delta_v\rvert
-    \leqslant \frac{1.14}{26.51-1.14}\cdot 100\%
-    <4.5\%.
+    f(a,b)=\frac{ab^3}{6}
   \]
+
+  En este caso, los valores exactos de entrada son \((\pi,d)\) y sus aproximaciones son \((\Pi,D)\). Como \(\Pi\) es el redondeo de \(\pi\) a la centésima, podemos tomar \(\Delta_\pi=0.005\). El volumen calculado es:
+  \[
+    V=f(\Pi,D)=\frac{3.14(3.7)^3}{6}\,\mathrm{cm}^3=26.5084033\ldots\,\mathrm{cm}^3
+  \]
+
+  Las derivadas parciales son:
+  \[
+    \frac{\partial f}{\partial a}(a,b)=\frac{b^3}{6},
+    \qquad
+    \frac{\partial f}{\partial b}(a,b)=\frac{ab^2}{2}
+  \]
+
+  Evaluándolas en los datos aproximados, obtenemos:
+  \begin{gather*}
+    \frac{\partial f}{\partial a}(\Pi,D)=\frac{D^3}{6}\approx 8.4422\,\mathrm{cm}^3\\
+    \frac{\partial f}{\partial b}(\Pi,D)=\frac{\Pi D^2}{2}=21.4933\,\mathrm{cm}^2
+  \end{gather*}
+
+  Por lo tanto, la aproximación de primer orden del error es:
+  \[
+    \varepsilon_v\approx\frac{D^3}{6}\varepsilon_\pi+\frac{\Pi D^2}{2}\varepsilon_d
+  \]
+
+  Utilizando las cotas de los errores de entrada, la magnitud de este término lineal queda acotada por:
+  \[
+    \frac{D^3}{6}\Delta_\pi+\frac{\Pi D^2}{2}\Delta_d
+    =1.1168758\ldots\,\mathrm{cm}^3
+  \]
+
+  Este cálculo acota el término lineal, pero todavía no proporciona una cota garantizada del error completo.
+
+  Para obtenerla, podemos acotar las derivadas parciales en toda la caja admisible. Sin embargo, en este ejemplo también podemos aprovechar directamente la monotonía de la función: como ambas variables son positivas, el volumen aumenta cuando aumenta cualquiera de ellas.
+
+  Los intervalos de entrada son:
+  \[
+    \pi\in[3.135,3.145],
+    \qquad
+    d\in[3.65,3.75]\,\mathrm{cm}
+  \]
+
+  En consecuencia, el volumen pertenece al intervalo \([v_{\min},v_{\max}]\), cuyos extremos son:
+  \begin{gather*}
+    v_{\min}=\frac{3.135(3.65)^3}{6}\,\mathrm{cm}^3=25.4076728125\,\mathrm{cm}^3\\
+    v_{\max}=\frac{3.145(3.75)^3}{6}\,\mathrm{cm}^3=27.6416015625\,\mathrm{cm}^3
+  \end{gather*}
+
+  Si presentamos el volumen mediante la aproximación redondeada \(\widetilde{V}=26.51\,\mathrm{cm}^3\), debemos medir las distancias desde este valor hasta los extremos:
+  \begin{gather*}
+    \widetilde{V}-v_{\min}=1.1023271875\,\mathrm{cm}^3\\
+    v_{\max}-\widetilde{V}=1.1316015625\,\mathrm{cm}^3
+  \end{gather*}
+
+  Ambas distancias son menores que \(1.14\,\mathrm{cm}^3\). Por lo tanto, podemos tomar:
+  \[
+    \boxed{\Delta_v=1.14\,\mathrm{cm}^3}
+  \]
+
+  Esta cota contempla también el redondeo del volumen calculado a dos decimales. Podemos expresar el resultado como:
+  \[
+    v=(26.51\pm 1.14)\,\mathrm{cm}^3
+  \]
+
+  Finalmente, como \(26.51>1.14\), obtenemos la siguiente cota del error relativo de la aproximación presentada:
+  \[
+    \lvert\rho_v\rvert\leqslant\frac{1.14}{26.51-1.14}=0.0449349\ldots<0.045
+  \]
+
+  Por lo tanto, el error relativo absoluto es menor que el \(4.5\%\).
 \end{example}
