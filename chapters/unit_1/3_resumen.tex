@@ -1,0 +1,116 @@
+\begin{summary}[title=Notación y tipos de error]
+\(x\): valor exacto; \(X\): aproximación. El error con signo y su magnitud son:
+\[
+  \varepsilon_x=x-X,
+  \qquad \lvert\varepsilon_x\rvert=\lvert x-X\rvert.
+\]
+Si \(x\neq 0\), el error relativo con signo es \(\rho_x=\varepsilon_x/x\); su magnitud es \(\lvert\rho_x\rvert\) y su expresión porcentual es \(\delta_x=\rho_x\cdot100\%\).
+
+Los errores pueden provenir de la \textit{medición}, del \textit{truncamiento} de un procedimiento o del \textit{redondeo} de los números.
+\end{summary}
+
+\begin{summary}[title=Cotas de error]
+Una cota garantiza que el error no la supera; no tiene que ser la menor posible:
+\[
+  \lvert\varepsilon_x\rvert\leqslant\Delta_x
+  \quad\Longleftrightarrow\quad x\in[X-\Delta_x,X+\Delta_x].
+\]
+Si \(\lvert X\rvert>\Delta_x\), podemos tomar:
+\[
+  \rho_x^\circ=\frac{\Delta_x}{\lvert X\rvert-\Delta_x},
+  \qquad \delta_x^\circ=\rho_x^\circ\cdot100\%.
+\]
+Las cotas siguientes son garantizadas bajo sus condiciones. Las expresiones con \(\approx\) son de primer orden y no constituyen, en general, cotas garantizadas. Los errores relativos requieren valores exactos no nulos.
+\end{summary}
+
+\begin{summary}[title=Propagación: suma y resta]
+Para \(s=x+y\) y \(S=X+Y\):
+\[
+  \varepsilon_s=\varepsilon_x+\varepsilon_y,
+  \qquad \Delta_s=\Delta_x+\Delta_y.
+\]
+Si \(x,y,s\neq 0\):
+\[
+  \rho_s=\frac{x}{x+y}\rho_x+\frac{y}{x+y}\rho_y.
+\]
+Con sumandos del mismo signo, es un promedio ponderado y podemos tomar \(\rho_s^\circ=\max\{\rho_x^\circ,\rho_y^\circ\}\). Con signos opuestos, la cancelación puede amplificar el error relativo.
+
+Si \(\lvert S\rvert>\Delta_s\), otra cota es \(\rho_s^\circ=\Delta_s/(\lvert S\rvert-\Delta_s)\). Para la resta, \(\varepsilon_{x-y}=\varepsilon_x-\varepsilon_y\) y \(\Delta_{x-y}=\Delta_x+\Delta_y\).
+\end{summary}
+
+\begin{summary}[title=Propagación: multiplicación]
+Para \(p=xy\) y \(P=XY\):
+\begin{gather*}
+  \varepsilon_p=X\varepsilon_y+Y\varepsilon_x+\varepsilon_x\varepsilon_y,\\
+  \Delta_p=\lvert X\rvert\Delta_y+\lvert Y\rvert\Delta_x+\Delta_x\Delta_y.
+\end{gather*}
+Si \(x,y\neq 0\):
+\begin{gather*}
+  \rho_p=\rho_x+\rho_y-\rho_x\rho_y
+  \approx\rho_x+\rho_y,\\
+  \rho_p^\circ=\rho_x^\circ+\rho_y^\circ+\rho_x^\circ\rho_y^\circ.
+\end{gather*}
+El término cruzado puede omitirse en la aproximación de primer orden, pero debe conservarse en estas cotas garantizadas.
+\end{summary}
+
+\begin{summary}[title=Propagación: raíz cuadrada]
+Para \(r=\sqrt{x}\), \(R=\sqrt{X}\), con \(x,X\geqslant0\) y \(x+X>0\):
+\[
+  \varepsilon_r=\frac{\varepsilon_x}{\sqrt{x}+\sqrt{X}}.
+\]
+Definiendo \(L=\max\{0,X-\Delta_x\}\) y \(U=X+\Delta_x\), podemos tomar:
+\[
+  \Delta_r=\max\{\sqrt{X}-\sqrt{L},\sqrt{U}-\sqrt{X}\}.
+\]
+Si \(x>0\), \(\rho_r=1-\sqrt{1-\rho_x}\approx\rho_x/2\) y \(\lvert\rho_r\rvert\leqslant\lvert\rho_x\rvert\). Dos cotas relativas alternativas son:
+\begin{gather*}
+  \rho_r^\circ=\frac{1}{\sqrt{1-\Delta_x/X}}-1
+  \quad\text{si }X>\Delta_x,\\
+  \rho_r^\circ=1-\sqrt{1-\rho_x^\circ}
+  \quad\text{si }0\leqslant\rho_x^\circ\leqslant1.
+\end{gather*}
+Si \(x=X=0\), el error absoluto es nulo y el relativo no está definido.
+\end{summary}
+
+\begin{summary}[title=Propagación: división]
+Para \(q=x/y\) y \(Q=X/Y\), con \(y,Y\neq 0\):
+\[
+  \varepsilon_q=\frac{Y\varepsilon_x-X\varepsilon_y}{Y(Y+\varepsilon_y)}.
+\]
+Si \(\lvert Y\rvert>\Delta_y\), podemos tomar:
+\[
+  \Delta_q=\frac{\lvert Y\rvert\Delta_x+\lvert X\rvert\Delta_y}{\lvert Y\rvert(\lvert Y\rvert-\Delta_y)}.
+\]
+Si además \(x\neq 0\):
+\[
+  \rho_q=\frac{\rho_x-\rho_y}{1-\rho_y}\approx\rho_x-\rho_y,
+  \qquad
+  \rho_q^\circ=\frac{\rho_x^\circ+\rho_y^\circ}{1-\rho_y^\circ}
+  \quad(\rho_y^\circ<1).
+\]
+Para garantizar estas cotas, los denominadores deben permanecer alejados de cero.
+\end{summary}
+
+\begin{summary}[title=Propagación: funciones de una variable]
+Para el valor exacto \(f(x)\) y su aproximación \(F=f(X)\), si \(f\) es diferenciable en \(X\):
+\[
+  \varepsilon_f=f(x)-f(X)\approx f'(X)\varepsilon_x.
+\]
+Si \(f\) es continua en \(I=[X-\Delta_x,X+\Delta_x]\), diferenciable en su interior y \(\lvert f'(u)\rvert\leqslant M\) en ese interior, una cota garantizada es:
+\[
+  \Delta_f=M\Delta_x.
+\]
+\(M\) es una constante que acota la magnitud de la derivada en todo el intervalo, no sólo en \(X\). Si \(\lvert F\rvert>\Delta_f\), podemos tomar \(\rho_f^\circ=\Delta_f/(\lvert F\rvert-\Delta_f)\).
+\end{summary}
+
+\begin{summary}[title=Propagación: generalización a varias variables]
+Sean \(\vec{x}=(x_1,\dots,x_n)\), \(\vec{X}=(X_1,\dots,X_n)\), \(\varepsilon_i=x_i-X_i\) y \(\lvert\varepsilon_i\rvert\leqslant\Delta_i\). Si \(f\) es diferenciable en \(\vec{X}\):
+\[
+  \varepsilon_f=f(\vec{x})-f(\vec{X})\approx\sum_{i=1}^{n}\frac{\partial f}{\partial x_i}(\vec{X})\varepsilon_i.
+\]
+La caja admisible es \(B=\prod_{i=1}^{n}[X_i-\Delta_i,X_i+\Delta_i]\). Si \(f\) es diferenciable en un abierto que contiene a \(B\) y \(\lvert\partial f/\partial x_i\rvert\leqslant M_i\) en toda la caja, podemos tomar:
+\[
+  \Delta_f=\sum_{i=1}^{n}M_i\Delta_i.
+\]
+Cada \(M_i\) es una constante; la suma da una cota numérica del error absoluto. Para \(F=f(\vec{X})\), si \(\lvert F\rvert>\Delta_f\), podemos tomar \(\rho_f^\circ=\Delta_f/(\lvert F\rvert-\Delta_f)\).
+\end{summary}

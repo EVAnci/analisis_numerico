@@ -660,6 +660,7 @@ Si \(f\) es diferenciable en \(X\), podemos aproximarla cerca de ese punto media
 
 Restando \(f(X)\), obtenemos:
 \begin{gather}
+  f(X+\varepsilon_x) - f(X) \approx f(X)+f'(X)\varepsilon_x \\ 
   \varepsilon_f\approx f(X)+f'(X)\varepsilon_x-f(X) \notag\\
   \boxed{\varepsilon_f\approx f'(X)\varepsilon_x}\label{eq_error_variable_unica_funcion_aproximacion}
 \end{gather}
@@ -930,6 +931,10 @@ Por lo tanto, podemos tomar como cota garantizada del error absoluto:
 \]
 
 Cada sumando acota la contribución asociada a uno de los datos. La suma contempla que estas contribuciones puedan reforzarse, sin suponer que se compensan.
+
+\begin{note}
+  Recordatorio: cada \(M_i\) es una constante que acota la magnitud de la derivada parcial respecto de \(x_i\) en toda la caja admisible. Una vez elegidas estas constantes y conocidas las cotas \(\Delta_i\), cada producto \(M_i\Delta_i\) es un número no negativo. Al sumarlos, obtenemos un único número \(\Delta_f\), que constituye una cota garantizada del error absoluto del resultado.
+\end{note}
 
 \subsubsection*{Cota de error relativo}
 

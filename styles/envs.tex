@@ -85,3 +85,20 @@
     after skip=10pt,
     #1 % --- extra args ---
 }
+
+\newtcolorbox{summary}[1][]{
+    enhanced,
+    breakable,
+    frame hidden,
+    sharp corners,
+    colback=black!5,
+    coltext=black,
+    colbacktitle=teal!20,
+    coltitle=black,
+    borderline west={3pt}{0pt}{teal}, 
+    boxsep=5pt,
+    left=10pt,
+    before skip=10pt,
+    after skip=10pt,
+    #1 
+}
