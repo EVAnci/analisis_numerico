@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\begin{document}
+
+\section*{Ejercicio 2: Propagación de errores}
+
+\subsection*{Consigna}
+¿Con cuántos decimales significativos hay que tomar a $\pi$ y $e$ en las siguientes expresiones para que el resultado tenga tres decimales significativos?
+\[
+    \text{a) }1{,}3134\,\pi\qquad
+    \text{b) }0{,}3761\,e\qquad
+    \text{c) }\pi e
+\]
+
+\subsection*{Solución}
+Denotamos por $p$ el valor exacto del producto y por $P$ su aproximación. Sea $\varepsilon_p=p-P$ el error con signo y sea $\Delta_p$ una cota de su valor absoluto. Interpretamos la precisión de tres decimales según el criterio de error absoluto:
+\[
+    |\varepsilon_p|\leq\Delta_p\leq 5\cdot10^{-4}.
+\]
+Al redondear un número a $n$ decimales, podemos tomar como cota de error absoluto $\Delta=\frac12 10^{-n}$. Buscamos la menor cantidad de decimales que garantice la precisión a partir de estas cotas de redondeo. Consideramos exactos los coeficientes dados en la consigna.
+
+\subsubsection*{a) $1{,}3134\,\pi$}
+Sea $\Pi$ la aproximación de $\pi$. Tenemos
+\begin{align*}
+    p&=1{,}3134\,\pi, & P&=1{,}3134\,\Pi,\\
+    \varepsilon_p&=1{,}3134(\pi-\Pi)=1{,}3134\,\varepsilon_\pi.
+\end{align*}
+Por lo tanto, podemos tomar $\Delta_p=1{,}3134\,\Delta_\pi$. Para garantizar la precisión exigida, necesitamos
+\[
+    \Delta_\pi\leq\frac{5\cdot10^{-4}}{1{,}3134}
+    \approx 3{,}8069\cdot10^{-4}.
+\]
+Tres decimales dan una cota de $5\cdot10^{-4}$, que supera el límite anterior, mientras que cuatro decimales dan una cota de $5\cdot10^{-5}$, que sí lo satisface. Así,
+\[
+    \boxed{n_\pi=4,\qquad \Pi=3{,}1416}.
+\]
+
+\subsubsection*{b) $0{,}3761\,e$}
+Sea $E$ la aproximación de $e$. Siguiendo el mismo procedimiento que en el inciso anterior,
+\[
+    \varepsilon_p=0{,}3761(e-E)=0{,}3761\,\varepsilon_e,
+    \qquad \Delta_p=0{,}3761\,\Delta_e.
+\]
+La condición requerida es
+\[
+    \Delta_e\leq\frac{5\cdot10^{-4}}{0{,}3761}
+    \approx1{,}3294\cdot10^{-3}.
+\]
+Dos decimales dan una cota de $5\cdot10^{-3}$, que supera ese límite, mientras que tres decimales dan una cota de $5\cdot10^{-4}$, que sí lo satisface. Por lo tanto,
+\[
+    \boxed{n_e=3,\qquad E=2{,}718}.
+\]
+
+\newpage
+\subsubsection*{c) $\pi e$}
+Sean $p=\pi e$ y $P=\Pi E$. Como $\pi=\Pi+\varepsilon_\pi$ y $e=E+\varepsilon_e$, se obtiene
+\begin{align*}
+    \varepsilon_p&=p-P\\
+    &=(\Pi+\varepsilon_\pi)(E+\varepsilon_e)-\Pi E\\
+    &=E\varepsilon_\pi+\Pi\varepsilon_e+\varepsilon_\pi\varepsilon_e.
+\end{align*}
+Aplicando la desigualdad triangular,
+\[
+    |\varepsilon_p|\leq |E|\Delta_\pi+|\Pi|\Delta_e+\Delta_\pi\Delta_e.
+\]
+Como $E$ y $\Pi$ son positivos, podemos tomar como cota garantizada
+\[
+    \boxed{\Delta_p=E\Delta_\pi+\Pi\Delta_e+\Delta_\pi\Delta_e}.
+\]
+
+\paragraph{Cantidad mínima de decimales.}
+Todos los términos de la cota son no negativos, por lo que
+\[
+    \Delta_p\geq E\Delta_\pi,\qquad
+    \Delta_p\geq\Pi\Delta_e.
+\]
+Si se toma $\pi$ con tres decimales o menos, la cota de redondeo cumple $\Delta_\pi\geq5\cdot10^{-4}$. Como $E>1$ para cualquier redondeo de $e$ a una cantidad no negativa de decimales,
+\[
+    \Delta_p\geq E\Delta_\pi\geq E\cdot5\cdot10^{-4}>5\cdot10^{-4}.
+\]
+Análogamente, si se toma $e$ con tres decimales o menos, dado que $\Pi>1$,
+\[
+    \Delta_p\geq\Pi\Delta_e\geq\Pi\cdot5\cdot10^{-4}>5\cdot10^{-4}.
+\]
+Por lo tanto, ninguna de las dos constantes puede tomarse con menos de cuatro decimales si se desea satisfacer la condición mediante estas cotas.
+
+\paragraph{Verificación de suficiencia.}
+Tomamos cuatro decimales en ambas constantes:
+\[
+    \Pi=3{,}1416,\qquad E=2{,}7183,\qquad
+    \Delta_\pi=\Delta_e=5\cdot10^{-5}.
+\]
+Reemplazando en la expresión de la cota,
+\begin{align*}
+    \Delta_p&=2{,}7183\,(5\cdot10^{-5})+3{,}1416\,(5\cdot10^{-5})
+    +(5\cdot10^{-5})^2\\
+    &=2{,}929975\cdot10^{-4}<5\cdot10^{-4}.
+\end{align*}
+Cuatro decimales en ambas constantes son suficientes y constituyen el mínimo que garantiza la precisión mediante las cotas individuales:
+\[
+    \boxed{n_\pi=n_e=4}.
+\]
+
+\subsection*{Resultados finales}
+\[
+    \boxed{\text{a) }n_\pi=4\qquad \text{b) }n_e=3\qquad
+    \text{c) }n_\pi=n_e=4}
+\]
+\textit{Observación:} la minimalidad se refiere a la garantía obtenida con las cotas de redondeo, no necesariamente al error real, que puede ser menor por compensación de errores. En el inciso c), por ejemplo, $|\pi e-3{,}142\cdot2{,}718|\approx2{,}22\cdot10^{-4}$, pese a que la cota con tres decimales no garantiza esa precisión.
+
+\end{document}
