@@ -1,0 +1,67 @@
+\subsection*{Ejercicio 8: Propagación del error en una función}
+Se desea evaluar la función \(y=ke^{-\mu x}/x^2\) para \(x=100\) sujeto a un error de una unidad. Si los valores de las constantes son \(\mu=3.0\cdot10^{-3}\), \(k=1.3\cdot10^7\), con todas las cifras significativas correctas, calcule el error absoluto y significativo de \(y\).
+
+\subsubsection*{Solución}
+\paragraph*{1. Datos y evaluación de la función.}
+Interpretamos el error de una unidad como una cota absoluta y consideramos las constantes exactas a efectos del ejercicio. Entonces
+\[
+X=100,\qquad \Delta_x=1,\qquad x\in[99;101]=I.
+\]
+El valor aproximado de la función es
+\[
+Y=f(X)=\frac{1.3\cdot10^7 e^{-0.003\cdot100}}{100^2}
+=1300e^{-0.3}\approx963.0636868862.
+\]
+\paragraph*{2. Cota de la derivada.}
+Derivando la función y simplificando,
+\begin{align*}
+f'(x)&=k\frac{-\mu x^2e^{-\mu x}-2xe^{-\mu x}}{x^4}\\
+&=-ke^{-\mu x}\left(\frac{\mu}{x^2}+\frac{2}{x^3}\right).
+\end{align*}
+Como \(k,\mu,x>0\) en \(I\), resulta
+\[
+|f'(x)|=ke^{-\mu x}\left(\frac{\mu}{x^2}+\frac{2}{x^3}\right).
+\]
+Las funciones \(e^{-\mu x}\), \(\mu/x^2\) y \(2/x^3\) son positivas y decrecientes en \(I\). La suma y el producto de funciones positivas decrecientes son decrecientes. Por lo tanto, \(|f'(x)|\) alcanza su máximo en \(x=99\):
+\[
+\max_{x\in I}|f'(x)|=|f'(99)|\approx22.8672164489.
+\]
+Redondeando por exceso, elegimos \(M=22.868\).
+\paragraph*{3. Cota de error absoluto.}
+Por el teorema del valor medio, para \(x\ne X\) existe \(\xi\) entre \(x\) y \(X\) tal que \(\varepsilon_y=f(x)-f(X)=f'(\xi)(x-X)\). Para \(x=X\) el error es nulo. En ambos casos,
+\[
+|\varepsilon_y|\leqslant M|\varepsilon_x|\leqslant M\Delta_x=22.868.
+\]
+Al expresar el resultado con \(Y_r=963.06\), debemos considerar también el error de redondeo del valor central. Utilizando el máximo de la derivada sin redondear,
+\begin{align*}
+|y-Y_r|&\leqslant |y-Y|+|Y-Y_r|\\
+&\leqslant |f'(99)|\Delta_x+|Y-Y_r|\\
+&\approx22.8709033351.
+\end{align*}
+Por ello, para este centro redondeado elegimos una cota por exceso de \(22.88\):
+\[
+\boxed{y=963.06\pm22.88}.
+\]
+Para el centro sin redondear, \(\Delta_y=22.87\) es una cota válida.
+\paragraph*{4. Cota de error relativo.}
+Usando el centro redondeado \(Y_r\) y su cota \(\Delta_{y,r}=22.88\), tenemos
+\[
+|y|\geqslant |Y_r|-|y-Y_r|\geqslant |Y_r|-\Delta_{y,r}>0.
+\]
+Por lo tanto, para el error relativo asociado al centro redondeado,
+\[
+|\rho_{y,r}|=\frac{|y-Y_r|}{|y|}
+\leqslant\frac{\Delta_{y,r}}{|Y_r|-\Delta_{y,r}}
+=\frac{22.88}{963.06-22.88}.
+\]
+Redondeando por exceso,
+\[
+\boxed{\rho_{y,r}^{\circ}=0.02434},\qquad
+\boxed{\delta_{y,r}^{\circ}=2.434\text{\%}}.
+\]
+\paragraph*{5. Cifras significativas.}
+Como el significado de ``error significativo'' no está explicitado en la consigna, además del error relativo analizamos las cifras del resultado. De la cota absoluta se deduce
+\[
+940.18\leqslant y\leqslant985.94.
+\]
+Todos los valores admisibles tienen un \(9\) en la posición de las centenas, pero la cifra de las decenas puede variar. Por lo tanto, se garantiza una cifra significativa común en el desarrollo decimal sin redondear. Esto no implica que todos los valores admisibles tengan el mismo redondeo a una cifra significativa, pues el intervalo contiene valores a ambos lados de \(950\). El criterio formal de cifras significativas correctas depende de la definición adoptada por la cátedra.

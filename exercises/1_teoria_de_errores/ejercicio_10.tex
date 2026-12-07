@@ -1,0 +1,84 @@
+\subsection*{Ejercicio 10: Velocidad angular de la Tierra}
+¿Cuál es la velocidad angular de la Tierra?
+
+Datos: El tiempo que tarda en dar una revolución es \(T=1440\pm1\ \mathrm{min}\).
+
+La velocidad angular es \(\omega=d\varphi/dt=2\pi/T\), tomando \(\pi=3.14\).
+
+\subsubsection*{Solución}
+\paragraph*{1. Datos y notación.}
+Denotamos por \(\omega\), \(t\) y \(\pi\) los valores exactos de la velocidad angular, el período y el número pi, respectivamente; y por \(\Omega\), \(T\) y \(\Pi\) sus correspondientes valores aproximados.
+
+Expresando el período en segundos, tenemos
+\[
+T=86400\ \mathrm{s},\qquad \Delta_t=60\ \mathrm{s},
+\qquad t=T+\varepsilon_t,\quad |\varepsilon_t|\leqslant\Delta_t.
+\]
+Interpretamos \(\Pi=3.14\) como el redondeo de \(\pi\) a dos decimales. Por lo tanto, podemos tomar
+\[
+\Delta_\pi=0.005,\qquad
+\pi=\Pi+\varepsilon_\pi,\quad |\varepsilon_\pi|\leqslant\Delta_\pi.
+\]
+El valor aproximado de la velocidad angular es
+\[
+\Omega=\frac{2\Pi}{T}=\frac{2\cdot3.14}{86400}
+=7.2685185185\ldots\times10^{-5}\ \mathrm{rad/s}.
+\]
+\paragraph*{2. Propagación exacta del error.}
+A partir de la definición de error absoluto, obtenemos
+\begin{align*}
+|\varepsilon_\omega|&=|\omega-\Omega|\\
+&=2\left|\frac{\Pi+\varepsilon_\pi}{T+\varepsilon_t}-\frac{\Pi}{T}\right|\\
+&=2\left|\frac{T(\Pi+\varepsilon_\pi)-\Pi(T+\varepsilon_t)}{T(T+\varepsilon_t)}\right|\\
+&=2\left|\frac{T\varepsilon_\pi-\Pi\varepsilon_t}{T(T+\varepsilon_t)}\right|.
+\end{align*}
+Aplicando la desigualdad triangular y teniendo en cuenta que \(T>0\) y \(\Pi>0\),
+\[
+|\varepsilon_\omega|\leqslant 2\frac{T|\varepsilon_\pi|+\Pi|\varepsilon_t|}{|T(T+\varepsilon_t)|}.
+\]
+\paragraph*{3. Acotación del error absoluto.}
+Acotamos superiormente el numerador:
+\[
+T|\varepsilon_\pi|+\Pi|\varepsilon_t|\leqslant T\Delta_\pi+\Pi\Delta_t.
+\]
+Para acotar inferiormente el denominador, observamos que
+\[
+0<T-\Delta_t\leqslant T+\varepsilon_t\leqslant T+\Delta_t,
+\]
+pues \(T-\Delta_t=86340\ \mathrm{s}>0\). En consecuencia,
+\[
+|T(T+\varepsilon_t)|\geqslant T(T-\Delta_t)>0.
+\]
+Al tomar recíprocos de cantidades positivas, se invierte la desigualdad:
+\[
+\frac{1}{|T(T+\varepsilon_t)|}\leqslant\frac{1}{T(T-\Delta_t)}.
+\]
+Combinando ambas cotas, resulta
+\[
+|\varepsilon_\omega|\leqslant 2\frac{T\Delta_\pi+\Pi\Delta_t}{T(T-\Delta_t)}.
+\]
+Podemos definir como cota absoluta
+\begin{align*}
+\Delta_\omega&=2\frac{T\Delta_\pi+\Pi\Delta_t}{T(T-\Delta_t)}\\
+&=2\frac{86400\cdot0.005+3.14\cdot60}{86400(86400-60)}\\
+&\approx1.6633207217\times10^{-7}\ \mathrm{rad/s}.
+\end{align*}
+\paragraph*{4. Resultado y redondeo final.}
+Tenemos \(\omega=\Omega\pm\Delta_\omega\). Si redondeamos el valor central a \(\Omega_r=7.269\times10^{-5}\ \mathrm{rad/s}\), debemos incluir el desplazamiento del centro en la nueva cota:
+\begin{align*}
+|\omega-\Omega_r|&\leqslant\Delta_\omega+|\Omega-\Omega_r|\\
+&\approx1.71146887\times10^{-7}\ \mathrm{rad/s}.
+\end{align*}
+Redondeando por exceso esta nueva cota a \(1.8\times10^{-7}\ \mathrm{rad/s}\), obtenemos
+\[
+\boxed{\omega=(7.269\pm0.018)\times10^{-5}\ \mathrm{rad/s}.}
+\]
+También podemos expresar el resultado en radianes por minuto. Multiplicamos los valores sin redondear por el factor exacto \(60\):
+\begin{align*}
+\Omega_{\mathrm{min}}&=60\Omega=4.361111111\ldots\times10^{-3}\ \mathrm{rad/min},\\
+\Delta_{\omega,\mathrm{min}}&=60\Delta_\omega\approx9.9799243302\times10^{-6}\ \mathrm{rad/min}.
+\end{align*}
+Al redondear el centro a \(4.3611\times10^{-3}\ \mathrm{rad/min}\), la cota debe ser al menos \(\Delta_{\omega,\mathrm{min}}+|\Omega_{\mathrm{min}}-4.3611\times10^{-3}|\approx9.99103544\times10^{-6}\ \mathrm{rad/min}\). Por exceso, tomamos \(1.00\times10^{-5}\ \mathrm{rad/min}\).
+\[
+\boxed{\omega=(4.3611\pm0.0100)\times10^{-3}\ \mathrm{rad/min}.}
+\]

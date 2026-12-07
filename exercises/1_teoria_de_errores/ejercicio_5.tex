@@ -1,89 +1,76 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[spanish,es-nodecimaldot]{babel}
-\usepackage{amsmath,amssymb}
-\usepackage{geometry}
-\geometry{margin=2.5cm}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0.5em}
-\begin{document}
-\section*{Ejercicio 5: Propagación del error en la ley de Newton}
-\subsection*{Consigna}
-De acuerdo con la ley de Newton $F=m\,a$, siendo $F$ la fuerza aplicada, $m$ la masa del cuerpo y $a$ la aceleración adquirida. Conociendo los valores de la fuerza y la aceleración y que el error porcentual de la masa es 5, calcular:
+\subsection*{Ejercicio 5: Propagación del error en la ley de Newton}
+De acuerdo con la ley de Newton \(F=m\,a\), siendo \(F\) la fuerza aplicada, \(m\) la masa del cuerpo y \(a\) la aceleración adquirida. Conociendo los valores de la fuerza y la aceleración y que el error porcentual de la masa es 5, calcular:
 \begin{enumerate}
 \renewcommand{\labelenumi}{\alph{enumi})}
 \item El error relativo de la masa.
-\item Los errores relativo y porcentual de $F$ y $a$, sabiendo que ambas magnitudes contribuyen de igual manera.
+\item Los errores relativo y porcentual de \(F\) y \(a\), sabiendo que ambas magnitudes contribuyen de igual manera.
 \end{enumerate}
-\subsection*{Solución}
-\subsubsection*{a) Error relativo de la masa}
+\subsubsection*{Solución}
+\paragraph*{a) Error relativo de la masa.}
 Como no se especifica el signo, interpretamos el dato como la magnitud del error porcentual de la masa. Por lo tanto,
 \[
- |\rho_m|=\frac{5}{100}=0{,}05
- \qquad\Longrightarrow\qquad \boxed{\rho_m=\pm0{,}05}.
+ |\rho_m|=\frac{5}{100}=0.05
+ \qquad\Longrightarrow\qquad \boxed{\rho_m=\pm0.05}.
 \]
-\subsubsection*{b) Errores relativos y porcentuales de la fuerza y la aceleración}
-Sean $m,F,a$ los valores reales de la masa, fuerza y aceleración, y $M,\overline F,A$ sus valores aproximados, respectivamente. Entonces,
+\paragraph*{b) Errores relativos y porcentuales de la fuerza y la aceleración.}
+Sean \(m,f,a\) los valores reales de la masa, fuerza y aceleración, y \(M,F,A\) sus valores aproximados, respectivamente. Entonces,
 \[
- m=\frac{F}{a},\qquad M=\frac{\overline F}{A}.
+ m=\frac{f}{a},\qquad M=\frac{F}{A}.
 \]
 Por definición de error relativo con signo,
 \[
- \rho_F=\frac{F-\overline F}{F},\qquad
+ \rho_f=\frac{f-F}{f},\qquad
  \rho_a=\frac{a-A}{a}.
 \]
-Despejando, obtenemos $\overline F=F(1-\rho_F)$ y $A=a(1-\rho_a)$.
+Despejando, obtenemos \(F=f(1-\rho_f)\) y \(A=a(1-\rho_a)\).
 Trabajamos primero con el error relativo con signo de la masa, suponiendo que los denominadores son no nulos:
 \begin{align*}
  \rho_m&=\frac{m-M}{m}=1-\frac{M}{m}\\
- &=1-\frac{\overline F/A}{F/a}
- =1-\frac{a\overline F}{FA}\\
- &=1-\frac{1-\rho_F}{1-\rho_a}
- =\frac{\rho_F-\rho_a}{1-\rho_a}.
+ &=1-\frac{F/A}{f/a}
+ =1-\frac{aF}{fA}\\
+ &=1-\frac{1-\rho_f}{1-\rho_a}
+ =\frac{\rho_f-\rho_a}{1-\rho_a}.
 \end{align*}
 Por lo tanto, la expresión exacta del error propagado y su magnitud son
 \[
- \boxed{\rho_m=\frac{\rho_F-\rho_a}{1-\rho_a}},\qquad
- |\rho_m|=\left|\frac{\rho_F-\rho_a}{1-\rho_a}\right|.
+ \boxed{\rho_m=\frac{\rho_f-\rho_a}{1-\rho_a}},\qquad
+ |\rho_m|=\left|\frac{\rho_f-\rho_a}{1-\rho_a}\right|.
 \]
-\newpage
-\subsubsection*{Interpretación de la contribución de ambas magnitudes}
-Interpretamos que ambas magnitudes contribuyen de igual manera como la igualdad de las magnitudes de sus errores relativos: $|\rho_F|=|\rho_a|$. Esto implica que $\rho_F=\rho_a$ o $\rho_F=-\rho_a$.
-Si $\rho_F=\rho_a$, los errores se compensan exactamente y $\rho_m=0$, en contradicción con el dato. Por lo tanto,
+\paragraph*{Interpretación de la contribución de ambas magnitudes.}
+Interpretamos que ambas magnitudes contribuyen de igual manera como la igualdad de las magnitudes de sus errores relativos: \(|\rho_f|=|\rho_a|\). Esto implica que \(\rho_f=\rho_a\) o \(\rho_f=-\rho_a\).
+Si \(\rho_f=\rho_a\), los errores se compensan exactamente y \(\rho_m=0\), en contradicción con el dato. Por lo tanto,
 \[
- \boxed{\rho_a=-\rho_F},\qquad
- \rho_m=\frac{2\rho_F}{1+\rho_F}.
+ \boxed{\rho_a=-\rho_f},\qquad
+ \rho_m=\frac{2\rho_f}{1+\rho_f}.
 \]
-\textbf{Caso 1:} $\rho_m=0{,}05$.
+\textbf{Caso 1:} \(\rho_m=0.05\).
 \begin{align*}
- 0{,}95&=\frac{1-\rho_F}{1+\rho_F},\\
- 0{,}95+0{,}95\rho_F&=1-\rho_F,\\
- 1{,}95\rho_F&=0{,}05.
+ 0.95&=\frac{1-\rho_f}{1+\rho_f},\\
+ 0.95+0.95\rho_f&=1-\rho_f,\\
+ 1.95\rho_f&=0.05.
 \end{align*}
 \[
- \boxed{\rho_F=\frac{1}{39}\approx0{,}025641,\qquad
- \rho_a=-\frac{1}{39}\approx-0{,}025641}.
+ \boxed{\rho_f=\frac{1}{39}\approx0.025641,\qquad
+ \rho_a=-\frac{1}{39}\approx-0.025641}.
 \]
-Los errores porcentuales son $\delta_F\approx2{,}5641\%$ y $\delta_a\approx-2{,}5641\%$.
+Los errores porcentuales son \(\delta_f\approx2.5641\%\) y \(\delta_a\approx-2.5641\%\).
 
-\textbf{Caso 2:} $\rho_m=-0{,}05$.
+\textbf{Caso 2:} \(\rho_m=-0.05\).
 \begin{align*}
- 1{,}05&=\frac{1-\rho_F}{1+\rho_F},\\
- 1{,}05+1{,}05\rho_F&=1-\rho_F,\\
- 2{,}05\rho_F&=-0{,}05.
+ 1.05&=\frac{1-\rho_f}{1+\rho_f},\\
+ 1.05+1.05\rho_f&=1-\rho_f,\\
+ 2.05\rho_f&=-0.05.
 \end{align*}
 \[
- \boxed{\rho_F=-\frac{1}{41}\approx-0{,}024390,\qquad
- \rho_a=\frac{1}{41}\approx0{,}024390}.
+ \boxed{\rho_f=-\frac{1}{41}\approx-0.024390,\qquad
+ \rho_a=\frac{1}{41}\approx0.024390}.
 \]
-Los errores porcentuales son $\delta_F\approx-2{,}4390\%$ y $\delta_a\approx2{,}4390\%$.
-\subsubsection*{Observación: propagación de primer orden}
-Para errores relativos pequeños, $1-\rho_a\approx1$ y, por tanto,
+Los errores porcentuales son \(\delta_f\approx-2.4390\%\) y \(\delta_a\approx2.4390\%\).
+\paragraph*{Observación: propagación de primer orden.}
+Para errores relativos pequeños, \(1-\rho_a\approx1\) y, por tanto,
 \[
- \rho_m\approx\rho_F-\rho_a,
- \qquad 0{,}05\approx2|\rho_F|.
+ \rho_m\approx\rho_f-\rho_a,
+ \qquad 0.05\approx2|\rho_f|.
 \]
-Así, $|\rho_F|\approx|\rho_a|\approx0{,}025$ y $|\delta_F|\approx|\delta_a|\approx2{,}5\%$.
-Este resultado es una aproximación de primer orden, no el resultado exacto. Bajo la interpretación adoptada, existen dos conjuntos de errores posibles debido a que no se conoce el signo de $\rho_m$.
-\end{document}
+Así, \(|\rho_f|\approx|\rho_a|\approx0.025\) y \(|\delta_f|\approx|\delta_a|\approx2.5\%\).
+Este resultado es una aproximación de primer orden, no el resultado exacto. Bajo la interpretación adoptada, existen dos conjuntos de errores posibles debido a que no se conoce el signo de \(\rho_m\).

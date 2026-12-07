@@ -1,0 +1,81 @@
+\subsection*{Ejercicio 7: Propagación del error en el volumen}
+Calcule el volumen de un paralelepípedo rectangular cuyas aristas miden
+\(X=0.35\,\mathrm{m}\), \(Y=0.40\,\mathrm{m}\) y \(Z=0.45\,\mathrm{m}\),
+con un error absoluto menor de \(50\,\mathrm{cm}^3\).
+¿Con qué aproximación deberán medirse las aristas?
+
+\subsubsection*{Solución}
+\paragraph*{1. Hipótesis y datos.} Como la consigna no especifica si las dimensiones son exactas o aproximadas, consideramos los valores dados como aproximaciones \(X\), \(Y\) y \(Z\) de las aristas reales \(x\), \(y\) y \(z\), respectivamente. Suponemos que se utiliza un instrumento que garantiza una misma cota absoluta de medición \(\Delta_m\):
+\[
+|\varepsilon_x|\leqslant\Delta_m,\qquad
+|\varepsilon_y|\leqslant\Delta_m,\qquad
+|\varepsilon_z|\leqslant\Delta_m.
+\]
+Denotamos por \(a=xyz\) el volumen real y por \(A=XYZ\) el volumen aproximado. Se requiere que
+\[
+|\varepsilon_a|=|a-A|<50\,\mathrm{cm}^3
+=50\cdot10^{-6}\,\mathrm{m}^3.
+\]
+
+\paragraph*{2. Propagación algebraica exacta.} Dado que \(x=X+\varepsilon_x\), \(y=Y+\varepsilon_y\) y \(z=Z+\varepsilon_z\), resulta
+\begin{align*}
+|\varepsilon_a|
+&=|(X+\varepsilon_x)(Y+\varepsilon_y)(Z+\varepsilon_z)-XYZ|\\
+&=\big|YZ\varepsilon_x+XZ\varepsilon_y+XY\varepsilon_z
++Z\varepsilon_x\varepsilon_y\\
+&\qquad+Y\varepsilon_x\varepsilon_z+X\varepsilon_y\varepsilon_z
++\varepsilon_x\varepsilon_y\varepsilon_z\big|.
+\end{align*}
+Aplicando la desigualdad triangular, obtenemos
+\begin{align*}
+|\varepsilon_a|&\leqslant YZ|\varepsilon_x|+XZ|\varepsilon_y|+XY|\varepsilon_z|\\
+&\quad+Z|\varepsilon_x||\varepsilon_y|+Y|\varepsilon_x||\varepsilon_z|\\
+&\quad+X|\varepsilon_y||\varepsilon_z|+|\varepsilon_x||\varepsilon_y||\varepsilon_z|.
+\end{align*}
+Como \(|\varepsilon_i|\leqslant\Delta_m\) para \(i=x,y,z\), podemos establecer la cota
+\[
+\boxed{\Delta_a=(YZ+XZ+XY)\Delta_m+(X+Y+Z)\Delta_m^2+\Delta_m^3.}
+\]
+
+\paragraph*{3. Determinación de la cota de medición.} Elegimos inicialmente una cota del volumen \(\Delta_a=49\cdot10^{-6}\,\mathrm{m}^3\), inferior a la tolerancia exigida. Trabajando en unidades del SI y reemplazando los datos,
+\begin{align*}
+YZ+XZ+XY&=0.18+0.1575+0.14=0.4775,\\
+X+Y+Z&=1.2.
+\end{align*}
+Entonces, para determinar el límite de la cota de medición correspondiente a la tolerancia elegida, planteamos
+\[
+\Delta_m^3+1.2\Delta_m^2+0.4775\Delta_m-49\cdot10^{-6}=0.
+\]
+Resolviendo numéricamente, se obtiene una única raíz real positiva,
+\[
+\Delta_m^*\approx1.02591349\cdot10^{-4}\,\mathrm{m}.
+\]
+Las otras dos raíces son complejas y no son admisibles, pues una cota absoluta debe ser real y no negativa. La expresión de \(\Delta_a\) es estrictamente creciente para \(\Delta_m\geqslant0\), por lo que podemos elegir una cota de medición menor que dicho límite:
+\[
+\boxed{\Delta_m=10^{-4}\,\mathrm{m}=100\,\mu\mathrm{m}.}
+\]
+Esta elección es suficiente, aunque no corresponde al máximo error de medición admisible. Por lo tanto, las aristas deberán medirse con una cota absoluta no mayor que \(100\,\mu\mathrm{m}\):
+\begin{align*}
+x&=(0.3500\pm0.0001)\,\mathrm{m},\\
+y&=(0.4000\pm0.0001)\,\mathrm{m},\\
+z&=(0.4500\pm0.0001)\,\mathrm{m}.
+\end{align*}
+
+\paragraph*{4. Cálculo del volumen y verificación de la cota.} El volumen aproximado es
+\[
+A=XYZ=0.35\cdot0.40\cdot0.45=0.063\,\mathrm{m}^3.
+\]
+Recalculamos la cota del volumen para la cota de medición finalmente adoptada:
+\begin{align*}
+\Delta_a&=0.4775(10^{-4})+1.2(10^{-4})^2+(10^{-4})^3\\
+&=47.762001\cdot10^{-6}\,\mathrm{m}^3.
+\end{align*}
+Redondeando por exceso, podemos adoptar \(\Delta_a=47.8\cdot10^{-6}\,\mathrm{m}^3\), de modo que
+\[
+|\varepsilon_a|\leqslant47.8\,\mathrm{cm}^3<50\,\mathrm{cm}^3.
+\]
+Finalmente,
+\[
+\boxed{a=(0.0630000\pm0.0000478)\,\mathrm{m}^3.}
+\]
+Así se satisface la tolerancia solicitada para el volumen.

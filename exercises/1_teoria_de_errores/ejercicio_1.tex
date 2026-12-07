@@ -1,24 +1,24 @@
-\subsection*{Ejercicio 1}
+\subsection*{Ejercicio 1: Error en una función de varias variables}
 Calcule la siguiente expresión, incluyendo su cota de error absoluto:
 \[
   w=\frac{xy^2}{z},
 \]
-donde \(x=2{,}0\pm0{,}1\), \(y=3{,}0\pm0{,}2\) y \(z=1{,}0\pm0{,}1\).
+donde \(x=2.0\pm0.1\), \(y=3.0\pm0.2\) y \(z=1.0\pm0.1\).
 Indicar qué variable tiene mayor incidencia en el error en \(w\).
 
 \subsubsection*{Solución}
 
-\subsubsection*{1. Valor nominal}
-Sea \(w(x,y,z)=xy^2/z\). Los valores nominales son \(x_0=2\), \(y_0=3\) y \(z_0=1\), con errores absolutos acotados por
+\paragraph*{1. Valor nominal.}
+Sea \(w(x,y,z)=xy^2/z\). Los valores nominales son \(X=2\), \(Y=3\) y \(Z=1\), con errores absolutos acotados por
 \[
-  \Delta x=0{,}1,\qquad \Delta y=0{,}2,\qquad \Delta z=0{,}1.
+  \Delta_x=0.1,\qquad \Delta_y=0.2,\qquad \Delta_z=0.1.
 \]
 Evaluando la función en los valores nominales, obtenemos
 \[
-  w_0=w(2,3,1)=\frac{2\cdot3^2}{1}=18.
+  W=w(2,3,1)=\frac{2\cdot3^2}{1}=18.
 \]
 
-\subsubsection*{2. Aproximación del error absoluto de primer orden}
+\paragraph*{2. Aproximación del error absoluto de primer orden.}
 Calculamos las derivadas parciales:
 \[
   \frac{\partial w}{\partial x}=\frac{y^2}{z},\qquad
@@ -27,20 +27,20 @@ Calculamos las derivadas parciales:
 \]
 Mediante la aproximación lineal, el máximo error absoluto de primer orden se estima como
 \begin{align*}
-  \Delta w_{\mathrm{lin}}
-  &=\left|\frac{\partial w}{\partial x}(2,3,1)\right|\Delta x
-  +\left|\frac{\partial w}{\partial y}(2,3,1)\right|\Delta y
-  +\left|\frac{\partial w}{\partial z}(2,3,1)\right|\Delta z\\
-  &=9\cdot0{,}1+12\cdot0{,}2+18\cdot0{,}1\\
-  &=0{,}9+2{,}4+1{,}8\\
-  &=\boxed{5{,}1}
+  \Delta_w^{\mathrm{lin}}
+  &=\left|\frac{\partial w}{\partial x}(2,3,1)\right|\Delta_x
+  +\left|\frac{\partial w}{\partial y}(2,3,1)\right|\Delta_y
+  +\left|\frac{\partial w}{\partial z}(2,3,1)\right|\Delta_z\\
+  &=9\cdot0.1+12\cdot0.2+18\cdot0.1\\
+  &=0.9+2.4+1.8\\
+  &=\boxed{5.1}
 \end{align*}
 Este resultado es una estimación de primer orden y no constituye necesariamente una cota garantizada del error de la función original.
 
-\subsubsection*{3. Cota de error absoluto garantizada}
+\paragraph*{3. Cota de error absoluto garantizada.}
 Los valores posibles de las variables pertenecen al dominio
 \[
-  B=[1{,}9;2{,}1]\times[2{,}8;3{,}2]\times[0{,}9;1{,}1].
+  B=[1.9;2.1]\times[2.8;3.2]\times[0.9;1.1].
 \]
 En todo \(B\), las derivadas parciales satisfacen
 \[
@@ -50,48 +50,48 @@ En todo \(B\), las derivadas parciales satisfacen
 \]
 Por lo tanto, \(w\) es creciente respecto de \(x\) e \(y\), y decreciente respecto de \(z\). Sus valores mínimo y máximo se alcanzan en los siguientes extremos del dominio:
 \begin{align*}
-  w_{\min}&=w(1{,}9;2{,}8;1{,}1)
-  =\frac{1{,}9\cdot(2{,}8)^2}{1{,}1}
-  =13{,}541818\ldots,\\
-  w_{\max}&=w(2{,}1;3{,}2;0{,}9)
-  =\frac{2{,}1\cdot(3{,}2)^2}{0{,}9}
-  =23{,}893333\ldots.
+  w_{\min}&=w(1.9;2.8;1.1)
+  =\frac{1.9\cdot(2.8)^2}{1.1}
+  =13.541818\ldots,\\
+  w_{\max}&=w(2.1;3.2;0.9)
+  =\frac{2.1\cdot(3.2)^2}{0.9}
+  =23.893333\ldots.
 \end{align*}
 Las desviaciones respecto del valor nominal son
 \begin{align*}
-  w_0-w_{\min}&=4{,}458181\ldots,\\
-  w_{\max}-w_0&=5{,}893333\ldots
+  W-w_{\min}&=4.458181\ldots,\\
+  w_{\max}-W&=5.893333\ldots
 \end{align*}
 El máximo error absoluto posible es entonces
 \[
-  \max\{w_0-w_{\min},\,w_{\max}-w_0\}=5{,}893333\ldots.
+  \max\{W-w_{\min},\,w_{\max}-W\}=5.893333\ldots.
 \]
 Redondeando hacia arriba, podemos tomar como cota garantizada
 \[
-  \boxed{\Delta w=5{,}9}
+  \boxed{\Delta_w=5.9}
 \]
 
-\subsubsection*{4. Cota de error relativo (opcional)}
-Aunque no lo solicita la consigna, podemos obtener una cota para el error relativo respecto del valor verdadero \(w_*\) utilizando la cota absoluta anterior. Como \(|w_*|\geq |w_0|-\Delta w>0\), resulta
+\paragraph*{4. Cota de error relativo (opcional).}
+Aunque no lo solicita la consigna, podemos obtener una cota para el error relativo respecto del valor verdadero \(w\) utilizando la cota absoluta anterior. Como \(|w|\geqslant |W|-\Delta_w>0\), resulta
 \[
-  \rho_w=\frac{|w_*-w_0|}{|w_*|}
-  \leq\frac{\Delta w}{|w_0|-\Delta w}
-  =\frac{5{,}9}{18-5{,}9}
-  =0{,}487603\ldots
+  |\rho_w|=\frac{|w-W|}{|w|}
+  \leqslant\frac{\Delta_w}{|W|-\Delta_w}
+  =\frac{5.9}{18-5.9}
+  =0.487603\ldots
 \]
-Redondeando hacia arriba, se obtiene la cota \(\rho_w\leq48{,}77\%\).
+Redondeando por exceso, podemos tomar las cotas \(\rho_w^\circ=0.4877\) y \(\delta_w^\circ=48.77\%\).
 
-\subsubsection*{5. Variable de mayor incidencia en el error}
+\paragraph*{5. Variable de mayor incidencia en el error.}
 Comparamos los aportes individuales a la estimación del error de primer orden:
 \begin{align*}
-  A_x&=\left|\frac{\partial w}{\partial x}(2,3,1)\right|\Delta x=0{,}9\\
-  A_y&=\left|\frac{\partial w}{\partial y}(2,3,1)\right|\Delta y=2{,}4\\
-  A_z&=\left|\frac{\partial w}{\partial z}(2,3,1)\right|\Delta z=1{,}8
+  A_x&=\left|\frac{\partial w}{\partial x}(2,3,1)\right|\Delta_x=0.9\\
+  A_y&=\left|\frac{\partial w}{\partial y}(2,3,1)\right|\Delta_y=2.4\\
+  A_z&=\left|\frac{\partial w}{\partial z}(2,3,1)\right|\Delta_z=1.8
 \end{align*}
-Como \(2{,}4>1{,}8>0{,}9\), la variable \(y\) tiene la mayor incidencia en el error según la aproximación de primer orden.
+Como \(2.4>1.8>0.9\), la variable \(y\) tiene la mayor incidencia en el error según la aproximación de primer orden.
 
-\subsubsection*{Resultado}
+\paragraph*{Resultado.}
 \[
-  \boxed{w=18\pm5{,}9}
+  \boxed{w=18\pm5.9}
 \]
-La cota de error absoluto garantizada es \(5{,}9\) y la variable de mayor incidencia en el error es \(y\).
+La cota de error absoluto garantizada es \(5.9\) y la variable de mayor incidencia en el error es \(y\).

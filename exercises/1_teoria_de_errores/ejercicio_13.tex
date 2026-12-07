@@ -1,0 +1,78 @@
+\subsection*{Ejercicio 13: Velocidad de un satélite}
+Se realizan observaciones de un satélite para determinar su velocidad. En la primera observación la distancia al satélite es \(L=30000\pm10\) km. Luego de 5 segundos (medido con 4 dígitos de precisión) la distancia radial ha aumentado en \(D=125\pm0.5\) km y el cambio en la orientación ha sido \(\varphi=0.00750\pm0.00002\) radianes. Calcule la velocidad del satélite, incluyendo su error, suponiendo que el mismo se mueve en línea recta y a velocidad constante durante este intervalo de tiempo.
+\subsubsection*{Solución}
+\paragraph*{1. Esquema y modelo geométrico.}
+Se considera un mismo punto de referencia \(O\) para las dos observaciones. Sean \(A\) y \(B\) las posiciones inicial y final del satélite. El aumento radial es \(d\), de modo que \(OA=\ell \) y \(OB=\ell+d\). El desplazamiento es el segmento \(AB\).
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+\coordinate (O) at (0,0); \coordinate (A) at (5,0); \coordinate (C) at (32:5); \coordinate (B) at (32:6.2);
+\draw[fill=blue!9,draw=blue!55] (O) circle (.55);
+\node[below=7mm] at (O) {Referencia \(O\)};
+\draw[thick,orange!85!black] (O)--(A) node[midway,below] {\(\ell \)};
+\draw[thick,orange!85!black] (O)--(C) node[midway,above left] {\(\ell \)};
+\draw[thick,red!75!black] (C)--(B) node[midway,above left] {\(d\)};
+\draw[dashed,gray] (A) arc (0:32:5);
+\draw[very thick,magenta!70!black,->] (A)--(B) node[midway,right] {\(\Delta r\)};
+\draw[blue!70!black] (1,0) arc (0:32:1); \node[blue!70!black] at (16:1.4) {\(\varphi\)};
+\foreach \p in {O,A,B,C} \fill (\p) circle (1.5pt);
+\node[below right] at (A) {\(A\) (inicio)};
+\node[above right] at (B) {\(B\) (final)};
+\node[below left] at (C) {\(C\)};
+\end{tikzpicture}
+
+\small Esquema geométrico; ángulo e incremento radial exagerados, no a escala. El arco discontinuo no es la trayectoria del satélite.
+\end{center}
+Como la velocidad es constante y el movimiento rectilíneo, su magnitud es \(v=\Delta r/t\). El teorema del coseno permite calcular el desplazamiento exacto:
+\begin{align*}
+(\Delta r)^2&=\ell^2+(\ell+d)^2-2\ell (\ell+d)\cos\varphi\\
+&=d^2+2\ell (\ell+d)(1-\cos\varphi)\\
+&=d^2+4\ell (\ell+d)\sin^2(\varphi/2).
+\end{align*}
+Por lo tanto,
+\[\boxed{v=\frac{\sqrt{d^2+4\ell (\ell+d)\sin^2(\varphi/2)}}{t}.}\]
+Esta forma evita restar cantidades grandes y próximas. La expresión aproximada \(\sqrt{\ell^2\tan^2\varphi+d^2}/t\) supone una perpendicularidad que no corresponde exactamente al aumento radial.
+\paragraph*{2. Datos y notación.}
+Las magnitudes reales del dibujo son \(\ell,d\). Sus aproximaciones son \(L,D\). Análogamente, \(\Phi,T\) son las aproximaciones del ángulo y del tiempo. Para cada magnitud, el valor real es el aproximado más el error con signo.
+\begin{center}
+\begin{tabular}{c c c c}
+Real & Aproximado & Valor aproximado & Cota absoluta \\ \hline
+\(\ell \) & \(L\) & \(30000\,\mathrm{km}\) & \(\Delta_\ell =10\,\mathrm{km}\)\\
+\(d\) & \(D\) & \(125\,\mathrm{km}\) & \(\Delta_d=0.5\,\mathrm{km}\)\\
+\(\varphi\) & \(\Phi\) & \(0.00750\,\mathrm{rad}\) & \(\Delta_\varphi=0.00002\,\mathrm{rad}\)\\
+\(t\) & \(T\) & \(5\,\mathrm{s}\) & \(\Delta_t=0.0005\,\mathrm{s}\)
+\end{tabular}
+\end{center}
+Se interpreta la precisión temporal como redondeo a cuatro cifras significativas (\(5.000\) s), con media unidad de la última cifra como cota.
+\[V=\frac{\sqrt{D^2+4L(L+D)\sin^2(\Phi/2)}}{T}.\]
+\paragraph*{3. Propagación exacta y acotación bilateral.}
+Escribiendo \(\ell =L+\varepsilon_\ell \), \(d=D+\varepsilon_d\), \(\varphi=\Phi+\varepsilon_\varphi\), \(t=T+\varepsilon_t\), resulta
+\[
+\varepsilon_v=\frac{\sqrt{(D+\varepsilon_d)^2+4(L+\varepsilon_\ell)(L+\varepsilon_\ell+D+\varepsilon_d)\sin^2((\Phi+\varepsilon_\varphi)/2)}}{T+\varepsilon_t}-V.
+\]
+En lugar de desarrollar algebraicamente esta expresión, analizamos el comportamiento de cada factor, para acotar el error.
+
+\textbf{Denominador.} Como \(T-\Delta_t=4.9995>0\), el cociente disminuye al aumentar \(t\).
+
+\textbf{Numerador.} La raíz cuadrada es creciente. En toda la caja de incertidumbre, \(\ell,d>0\) y \(0<\varphi/2<\pi/2\). Así, \(d^2\) crece con \(d\), \(\ell (\ell+d)\) crece con \(\ell \) y con \(d\), y \(\sin^2(\varphi/2)\) crece con \(\varphi\). Todos los factores son positivos. En consecuencia, el numerador crece respecto de las tres magnitudes.
+
+Definimos \(L_\pm=L\pm\Delta_\ell \), \(D_\pm=D\pm\Delta_d\), \(\Phi_\pm=\Phi\pm\Delta_\varphi\) y \(T_\pm=T\pm\Delta_t\). Los extremos son
+\begin{align*}
+v_{\min}&=\frac{\sqrt{D_-^2+4L_-(L_-+D_-)\sin^2(\Phi_-/2)}}{T_+},\\
+v_{\max}&=\frac{\sqrt{D_+^2+4L_+(L_++D_+)\sin^2(\Phi_+/2)}}{T_-}.
+\end{align*}
+Por lo tanto, \(v_{\min}-V\leqslant\varepsilon_v\leqslant v_{\max}-V\).
+\paragraph*{4. Cálculos y resultado.}
+Sustituyendo los datos, sin redondear en los pasos intermedios, se obtiene (en km/s):
+\begin{align*}
+V&\approx51.559945386701,\\
+v_{\min}&\approx51.387745884732,\\
+v_{\max}&\approx51.732260177653.
+\end{align*}
+Redondeando los extremos del error hacia afuera,
+\[-0.172200\leqslant\varepsilon_v\leqslant0.172315.\]
+La menor cota simétrica respecto del valor central sin redondear es
+\[\Delta_v=\max\{V-v_{\min},v_{\max}-V\}\approx0.172314790952\,\mathrm{km/s}.\]
+Al informar \(V'=51.5599\), se incorpora el desplazamiento del centro \(|V'-V|\approx0.000045386701\). Por desigualdad triangular, una cota suficiente para el nuevo centro es \(0.1724\,\mathrm{km/s}\), pues supera la suma de ambos márgenes.
+\[\boxed{v=(51.5599\pm0.1724)\,\mathrm{km/s}.}\]
+\paragraph*{5. Comparación con el modelo aproximado.}
+La expresión inicial con tangente daba aproximadamente \(51.4789\,\mathrm{km/s}\) y una cota de \(0.1718\,\mathrm{km/s}\) para ese modelo. La diferencia de aproximadamente \(0.0811\,\mathrm{km/s}\) entre los centros corresponde a la aproximación geométrica, no a la incertidumbre de las mediciones. La corrección consiste en cambiar el modelo, conservando la estrategia de monotonía y acotación bilateral.

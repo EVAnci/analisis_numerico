@@ -1,90 +1,73 @@
-\documentclass[11pt,a4paper]{article}
+\subsection*{Ejercicio 4: Propagación del error en una fuerza}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[spanish,es-nodecimaldot]{babel}
-\usepackage{amsmath,amssymb}
-\usepackage{geometry}
-\geometry{margin=2.5cm}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0.5em}
+Una fuerza cumple con la siguiente ley \(F=8t+16t^2-2t^3\). Si el tiempo medido en un punto dado es \(t=2\) segundos y el error del tiempo es \(0.2\) segundos, hallar los errores absoluto, relativo y porcentual de \(F\) (los números tienen dimensiones, tal que la ecuación es homogénea). Trabajar en el sistema MKS.
 
-\begin{document}
-
-\section*{Ejercicio 4: Propagación del error en una fuerza}
-
-\subsection*{Consigna}
-Una fuerza cumple con la siguiente ley $F=8t+16t^2-2t^3$. Si el tiempo medido en un punto dado es $t=2$ segundos y el error del tiempo es $0{,}2$ segundos, hallar los errores absoluto, relativo y porcentual de $F$ (los números tienen dimensiones, tal que la ecuación es homogénea). Trabajar en el sistema MKS.
-
-\subsection*{Solución}
-\subsubsection*{1. Interpretación del error del tiempo}
-Como el enunciado no especifica el signo del error del tiempo ni indica que se trate de una cota, interpretamos el dato como un error absoluto. Sean $t=2\,\text{s}$ el tiempo medido, $\overline{t}$ el tiempo real y $\varepsilon_t=\overline{t}-t$ el error con signo. Entonces,
+\subsubsection*{Solución}
+\paragraph*{1. Interpretación del error del tiempo.}
+Como el enunciado no especifica el signo del error del tiempo ni indica que se trate de una cota, interpretamos el dato como un error absoluto. Sean \(T=2\,\mathrm{s}\) el tiempo medido, \(t\) el tiempo real y \(\varepsilon_t=t-T\) el error con signo. Entonces,
 \[
-    |\varepsilon_t|=|\overline{t}-t|=0{,}2\,\text{s}.
+    |\varepsilon_t|=|t-T|=0.2\,\mathrm{s}.
 \]
-Por lo tanto, $\varepsilon_t=\pm0{,}2\,\text{s}$ y los valores posibles del tiempo real son
+Por lo tanto, \(\varepsilon_t=\pm0.2\,\mathrm{s}\) y los valores posibles del tiempo real son
 \[
-    \boxed{\overline{t}\in\{1{,}8;\,2{,}2\}\,\text{s}}.
+    \boxed{t\in\{1.8;\,2.2\}\,\mathrm{s}}.
 \]
 
-\subsubsection*{2. Valores aproximado y real de la fuerza}
-Denotamos por $F$ el valor aproximado de la fuerza y por $f$ su valor real. Al evaluar la expresión en el tiempo medido, obtenemos
+\paragraph*{2. Valores aproximado y real de la fuerza.}
+Denotamos por \(F\) el valor aproximado de la fuerza y por \(f\) su valor real. Al evaluar la expresión en el tiempo medido, obtenemos
 \[
-    F=8(2)+16(2)^2-2(2)^3=64\,\text{N}.
+    F=8(2)+16(2)^2-2(2)^3=64\,\mathrm{N}.
 \]
 Según el valor del tiempo real, se tienen dos resultados posibles:
 \begin{align*}
-    f_1&=8(2{,}2)+16(2{,}2)^2-2(2{,}2)^3=73{,}744\,\text{N},\\
-    f_2&=8(1{,}8)+16(1{,}8)^2-2(1{,}8)^3=54{,}576\,\text{N}.
+    f_1&=8(2.2)+16(2.2)^2-2(2.2)^3=73.744\,\mathrm{N},\\
+    f_2&=8(1.8)+16(1.8)^2-2(1.8)^3=54.576\,\mathrm{N}.
 \end{align*}
 
-\subsubsection*{3. Propagación del error y error absoluto}
-Como $\overline{t}=t+\varepsilon_t$, el error con signo de la fuerza es
+\paragraph*{3. Propagación del error y error absoluto.}
+Como \(t=T+\varepsilon_t\), el error con signo de la fuerza es
 \begin{align*}
     \varepsilon_f&=f-F\\
-    &=8(t+\varepsilon_t)+16(t+\varepsilon_t)^2-2(t+\varepsilon_t)^3
-      -(8t+16t^2-2t^3)\\
-    &=8\varepsilon_t+32t\varepsilon_t+16\varepsilon_t^2
-      -6t^2\varepsilon_t-6t\varepsilon_t^2-2\varepsilon_t^3\\
-    &=\varepsilon_t(8+32t-6t^2)+\varepsilon_t^2(16-6t)-2\varepsilon_t^3.
+    &=8(T+\varepsilon_t)+16(T+\varepsilon_t)^2-2(T+\varepsilon_t)^3
+      -(8T+16T^2-2T^3)\\
+    &=8\varepsilon_t+32T\varepsilon_t+16\varepsilon_t^2
+      -6T^2\varepsilon_t-6T\varepsilon_t^2-2\varepsilon_t^3\\
+    &=\varepsilon_t(8+32T-6T^2)+\varepsilon_t^2(16-6T)-2\varepsilon_t^3.
 \end{align*}
-Reemplazando $t=2$, obtenemos la expresión exacta del error propagado:
+Reemplazando \(T=2\), obtenemos la expresión exacta del error propagado:
 \[
     \varepsilon_f=48\varepsilon_t+4\varepsilon_t^2-2\varepsilon_t^3.
 \]
 
-\newpage
 Como desconocemos el signo del error del tiempo, evaluamos ambos casos:
 \begin{align*}
-    \varepsilon_{f_1}&=48(0{,}2)+4(0{,}2)^2-2(0{,}2)^3=9{,}744\,\text{N},\\
-    \varepsilon_{f_2}&=48(-0{,}2)+4(-0{,}2)^2-2(-0{,}2)^3=-9{,}424\,\text{N}.
+    \varepsilon_{f_1}&=48(0.2)+4(0.2)^2-2(0.2)^3=9.744\,\mathrm{N},\\
+    \varepsilon_{f_2}&=48(-0.2)+4(-0.2)^2-2(-0.2)^3=-9.424\,\mathrm{N}.
 \end{align*}
 Aplicando el valor absoluto, obtenemos
 \[
-    \boxed{|\varepsilon_{f_1}|=9{,}744\,\text{N}},\qquad
-    \boxed{|\varepsilon_{f_2}|=9{,}424\,\text{N}}.
+    \boxed{|\varepsilon_{f_1}|=9.744\,\mathrm{N}},\qquad
+    \boxed{|\varepsilon_{f_2}|=9.424\,\mathrm{N}}.
 \]
 
-\subsubsection*{4. Error relativo y porcentual}
-El error relativo con signo se define como $\rho_f=\varepsilon_f/f$. Para cada caso,
+\paragraph*{4. Error relativo y porcentual.}
+El error relativo con signo se define como \(\rho_f=\varepsilon_f/f\). Para cada caso,
 \begin{align*}
-    \rho_{f_1}&=\frac{9{,}744}{73{,}744}\approx0{,}132133,\\
-    \rho_{f_2}&=\frac{-9{,}424}{54{,}576}\approx-0{,}172677.
+    \rho_{f_1}&=\frac{9.744}{73.744}\approx0.132133,\\
+    \rho_{f_2}&=\frac{-9.424}{54.576}\approx-0.172677.
 \end{align*}
-El error relativo porcentual se obtiene multiplicando por $100$ y expresando el resultado en porcentaje:
+El error relativo porcentual se obtiene multiplicando por \(100\) y expresando el resultado en porcentaje:
 \[
-    \boxed{\rho_{f_1}^{\%}\approx13{,}2133\%},\qquad
-    \boxed{\rho_{f_2}^{\%}\approx-17{,}2677\%}.
+    \boxed{\delta_{f_1}\approx13.2133\%},\qquad
+    \boxed{\delta_{f_2}\approx-17.2677\%}.
 \]
-Asimismo, la magnitud del error relativo es $|\rho_f|=|\varepsilon_f|/|f|$. Por lo tanto,
+Asimismo, la magnitud del error relativo es \(|\rho_f|=|\varepsilon_f|/|f|\). Por lo tanto,
 \begin{align*}
-    \boxed{|\rho_{f_1}|\approx0{,}132133},&\qquad
-    \boxed{|\rho_{f_1}^{\%}|\approx13{,}2133\%},\\
-    \boxed{|\rho_{f_2}|\approx0{,}172677},&\qquad
-    \boxed{|\rho_{f_2}^{\%}|\approx17{,}2677\%}.
+    \boxed{|\rho_{f_1}|\approx0.132133},&\qquad
+    \boxed{|\delta_{f_1}|\approx13.2133\%},\\
+    \boxed{|\rho_{f_2}|\approx0.172677},&\qquad
+    \boxed{|\delta_{f_2}|\approx17.2677\%}.
 \end{align*}
-Los errores relativos son adimensionales y los errores absolutos de la fuerza se expresan en newtons, de acuerdo con el sistema MKS. Los coeficientes $8$, $16$ y $-2$ tienen unidades $\text{N}/\text{s}$, $\text{N}/\text{s}^2$ y $\text{N}/\text{s}^3$, respectivamente.
+Los errores relativos son adimensionales y los errores absolutos de la fuerza se expresan en newtons, de acuerdo con el sistema MKS. Los coeficientes \(8\), \(16\) y \(-2\) tienen unidades \(\mathrm{N}/\mathrm{s}\), \(\mathrm{N}/\mathrm{s}^2\) y \(\mathrm{N}/\mathrm{s}^3\), respectivamente.
 
 Dado que el enunciado proporciona la magnitud del error del tiempo pero no su signo, bajo la interpretación adoptada no es posible determinar un único conjunto de errores de la fuerza. Los dos casos anteriores constituyen los resultados posibles.
-
-\end{document}

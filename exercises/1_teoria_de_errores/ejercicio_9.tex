@@ -1,0 +1,86 @@
+\subsection*{Ejercicio 9: Propagación de errores relativos}
+Sea \(t=2\pi\sqrt{\dfrac{I}{m\cdot g\cdot L}}\), donde \(I\) es dado con un 1\% de error, \(g\) y \(L\) con una precisión de 99.5\%. Determine las cotas de error relativo y porcentual.
+
+\subsubsection*{Solución}
+\paragraph*{1. Interpretación y notación.}
+Se interpreta que se solicitan las cotas del error de \(t\), que \(m\) es una constante exacta y que la precisión indicada equivale a una cota porcentual del 0.5\%. Se considera \(\pi\) exacto y todas las magnitudes físicas positivas. Se empleará la siguiente notación:
+\begin{align*}
+&\text{Valores exactos: } t,i,g,\ell.\\
+&\text{Valores aproximados: } T,I,G,L.\\
+&|\rho_i|\leqslant\rho_i^\circ=0.01,\qquad
+|\rho_g|\leqslant\rho_g^\circ=0.005,\qquad
+|\rho_\ell|\leqslant\rho_\ell^\circ=0.005.
+\end{align*}
+La ausencia de información sobre el error de \(m\) no implica que sea nulo; su exactitud es una hipótesis de trabajo.
+
+\paragraph*{2. Expresión exacta del error relativo.}
+\begin{align*}
+t&=\frac{2\pi}{\sqrt m}\sqrt{\frac{i}{g\ell}},&
+T&=\frac{2\pi}{\sqrt m}\sqrt{\frac{I}{GL}}.\\
+\rho_t&=\frac{t-T}{t}=1-\frac{T}{t}
+=1-\sqrt{\frac{Ig\ell}{GiL}}.
+\end{align*}
+Como \(X=x(1-\rho_x)\), resulta que \(I=i(1-\rho_i)\), \(G=g(1-\rho_g)\) y \(L=\ell(1-\rho_\ell)\). Sustituyendo,
+\[
+\boxed{|\rho_t|=\left|1-\sqrt{\frac{1-\rho_i}{(1-\rho_g)(1-\rho_\ell)}}\right|.}
+\]
+
+\paragraph*{3. Acotación del radicando.}
+Sea \(u=\dfrac{1-\rho_i}{(1-\rho_g)(1-\rho_\ell)}\). Todos los factores son positivos, de modo que podemos acotar el numerador y el denominador por separado:
+\begin{align*}
+1-\rho_i^\circ&\leqslant 1-\rho_i\leqslant 1+\rho_i^\circ,\\
+(1-\rho_g^\circ)(1-\rho_\ell^\circ)&\leqslant(1-\rho_g)(1-\rho_\ell)
+\leqslant(1+\rho_g^\circ)(1+\rho_\ell^\circ).
+\end{align*}
+Al acotar el cociente por abajo se toma el menor numerador y el mayor denominador; por arriba, el mayor numerador y el menor denominador. Así,
+\[
+0<u_{\min}=\frac{0.99}{(1.005)^2}\leqslant u\leqslant
+\frac{1.01}{(0.995)^2}=u_{\max}.
+\]
+
+\paragraph*{4. Cotas de error relativo y porcentual.}
+La raíz cuadrada es positiva y creciente para \(u>0\). Sin embargo, \(1-\sqrt u\) cambia de signo en \(u=1\). Por tanto, \(|1-\sqrt u|\) es decreciente hasta \(u=1\) y creciente a partir de allí. Debemos evaluar ambos extremos:
+\begin{align*}
+|1-\sqrt{u_{\min}}|&=1-\frac{\sqrt{0.99}}{1.005}
+\approx 0.0099627491476,\\
+|1-\sqrt{u_{\max}}|&=\frac{\sqrt{1.01}}{0.995}-1
+\approx 0.0100377508664.
+\end{align*}
+Así, \(|\rho_t|\leqslant\max\{|1-\sqrt{u_{\min}}|,|1-\sqrt{u_{\max}}|\}\). Los extremos son admisibles si no hay restricciones adicionales entre los errores. Redondeando por exceso, se obtienen las cotas solicitadas:
+\[
+\boxed{\rho_t^\circ=0.010038}\qquad
+\boxed{\delta_t^\circ=1.0038\%.}
+\]
+Estas cotas corresponden al error relativo definido respecto del valor exacto, sin aproximación de primer orden.
+
+\subsubsection*{Material adicional de repaso}
+\paragraph*{5. ¿Es posible determinar el error de \(m\)?}
+Si se desea considerar \(m\) como una magnitud de error desconocido, se puede despejar elevando al cuadrado:
+\begin{align*}
+m&=\frac{4\pi^2 i}{t^2g\ell},& M&=\frac{4\pi^2 I}{T^2GL}.\\
+\rho_m&=1-\frac{M}{m}=1-\frac{It^2g\ell}{iT^2GL}.
+\end{align*}
+Aplicando nuevamente \(X=x(1-\rho_x)\), se obtiene
+\[
+\boxed{\rho_m=1-\frac{1-\rho_i}{(1-\rho_t)^2(1-\rho_g)(1-\rho_\ell)}.}
+\]
+No se dispone de una cota independiente para \(\rho_t\). No es válido reutilizar la cota del apartado 4 para determinar un error desconocido de \(m\), porque fue obtenida bajo la hipótesis de que \(m\) era exacta.
+
+Si se conociera independientemente \(|\rho_t|\leqslant p<1\), podría acotarse el cociente anterior mediante
+\[
+v_{\min}=\frac{0.99}{(1+p)^2(1.005)^2},\qquad
+v_{\max}=\frac{1.01}{(1-p)^2(0.995)^2}.
+\]
+Entonces podría tomarse \(\rho_m^\circ=\max\{|1-v_{\min}|,|1-v_{\max}|\}\) y \(\delta_m^\circ=100\%\,\rho_m^\circ\). Con los datos originales no se puede garantizar una cota finita para \(|\rho_m|\) si se abandona la hipótesis de exactitud de \(m\).
+
+\paragraph*{6. Aproximación de primer orden.}
+La expresión exacta del apartado 2 permite desarrollar la aproximación lineal alrededor de errores nulos:
+\[
+\rho_t\approx\frac12(\rho_i-\rho_g-\rho_\ell).
+\]
+Por la desigualdad triangular, el valor absoluto del término lineal está acotado por
+\[
+\frac12(\rho_i^\circ+\rho_g^\circ+\rho_\ell^\circ)
+=\frac12(0.01+0.005+0.005)=0.01.
+\]
+Esto proporciona una estimación porcentual del 1\%, útil para comprobar el orden de magnitud, pero no garantiza una cota para el error exacto. La solución principal es la del apartado 4.

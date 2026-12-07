@@ -1,0 +1,74 @@
+\subsection*{Ejercicio 15: Tolerancias en el volumen de un cilindro}
+Se desea medir el volumen de un cilindro de 5 m de altura y 3 m de radio con un error máximo del 2\%. Calcular los errores del radio y la altura para que contribuyan por igual al error del volumen. Considerar \(\Pi=3.14\).
+\subsubsection*{Solución}
+\paragraph*{1. Propagación exacta del error relativo.}
+Sean \(r,h\) los valores reales y \(R=3\,\mathrm{m}\), \(H=5\,\mathrm{m}\) sus aproximaciones. Denotamos por \(v\) y \(V\) los volúmenes real y aproximado:
+\[
+ v=\pi r^2h,\qquad V=\Pi R^2H=141.3\,\mathrm{m^3}.
+\]
+Suponiendo que \(\Pi\) se obtiene por redondeo a dos decimales, tomamos \(\Delta_\pi=0.005\) y la cota relativa conservadora
+\[
+\frac{\Delta_\pi}{\Pi-\Delta_\pi}=\frac{0.005}{3.135}<0.0016,
+\qquad \rho_\pi^\circ=0.0016.
+\]
+Por definición, \(\rho_x=1-X/x\), de modo que \(X=x(1-\rho_x)\). Así,
+\begin{align*}
+\rho_v&=1-\frac{V}{v}=1-\frac{\Pi R^2H}{\pi r^2h}\\
+&=1-(1-\rho_\pi)(1-\rho_r)^2(1-\rho_h).
+\end{align*}
+Buscamos cotas relativas \(\rho_r^\circ,\rho_h^\circ\) menores que uno. Como todos los factores son positivos, la condición \(|\rho_v|\leqslant0.02\) queda garantizada si
+\begin{align}
+(1+\rho_\pi^\circ)(1+\rho_r^\circ)^2(1+\rho_h^\circ)&\leqslant1.02,\label{eq:ej15_sup}\\
+(1-\rho_\pi^\circ)(1-\rho_r^\circ)^2(1-\rho_h^\circ)&\geqslant0.98.\label{eq:ej15_inf}
+\end{align}
+La condición \eqref{eq:ej15_sup} es la más restrictiva. En efecto, al desarrollar los dos productos, su suma es al menos 2: los términos de grado impar se cancelan y los de grado par son no negativos. Por ello, si el producto superior no supera \(1.02\), el inferior es al menos \(2-1.02=0.98\).
+\paragraph*{2. Igual contribución del radio y la altura.}
+Interpretamos la igualdad de contribuciones como la igualdad de los factores asociados al radio y a la altura en el extremo más restrictivo:
+\[
+(1+\rho_r^\circ)^2=1+\rho_h^\circ.
+\]
+No exigimos simultáneamente la igualdad de los factores en el extremo inferior, pues las contribuciones exactas del radio no son simétricas.
+Sustituyendo en \eqref{eq:ej15_sup} e imponiendo la igualdad para hallar las tolerancias límite,
+\begin{align*}
+(1+\rho_\pi^\circ)(1+\rho_h^\circ)^2&=1.02,\\
+\rho_h^\circ&=\sqrt{\frac{1.02}{1+\rho_\pi^\circ}}-1
+\approx9.143502\times10^{-3},\\
+\rho_r^\circ&=\sqrt{1+\rho_h^\circ}-1
+\approx4.561348\times10^{-3}.
+\end{align*}
+Con los valores sin redondear, el producto inferior es \(0.980266891>0.98\), lo que verifica \eqref{eq:ej15_inf}.
+\paragraph*{3. Conversión a cotas absolutas.}
+Para \(X>\Delta_x\geqslant0\), la cota relativa garantizada es \(\rho_x^\circ=\Delta_x/(X-\Delta_x)\). Despejando,
+\begin{align*}
+\rho_x^\circ(X-\Delta_x)&=\Delta_x,\\
+\Delta_x&=\frac{X\rho_x^\circ}{1+\rho_x^\circ}.
+\end{align*}
+En particular,
+\begin{align*}
+\Delta_h&=\frac{H\rho_h^\circ}{1+\rho_h^\circ}\approx0.04530328\,\mathrm{m},\\
+\Delta_r&=\frac{R\rho_r^\circ}{1+\rho_r^\circ}\approx0.01362191\,\mathrm{m}.
+\end{align*}
+Redondeando hacia abajo a milímetros, adoptamos las cotas conservadoras
+\[
+\boxed{\Delta_h=0.045\,\mathrm{m},\qquad\Delta_r=0.013\,\mathrm{m}.}
+\]
+La igualdad de contribuciones corresponde a las tolerancias límite sin redondear; el redondeo conservador puede romper ligeramente esa igualdad.
+\paragraph*{4. Verificación.}
+Dado que el denominador del error relativo es el volumen real,
+\begin{align*}
+\left|1-\frac{V}{v}\right|\leqslant0.02
+&\iff 0.98\leqslant\frac{V}{v}\leqslant1.02\\
+&\iff \frac{141.3}{1.02}\leqslant v\leqslant\frac{141.3}{0.98}.
+\end{align*}
+Los límites admisibles son aproximadamente \(138.529412\) y \(144.183673\,\mathrm{m^3}\). Como el volumen es creciente respecto de sus tres factores positivos, con las cotas absolutas redondeadas obtenemos
+\begin{align*}
+v_{\min}&=(\Pi-\Delta_\pi)(R-\Delta_r)^2(H-\Delta_h)\\
+&=138.596304083325\,\mathrm{m^3},\\
+v_{\max}&=(\Pi+\Delta_\pi)(R+\Delta_r)^2(H+\Delta_h)\\
+&=144.038995392725\,\mathrm{m^3}.
+\end{align*}
+Se cumple
+\[
+\frac{141.3}{1.02}<v_{\min}\leqslant v\leqslant v_{\max}<\frac{141.3}{0.98}.
+\]
+Por lo tanto, las tolerancias adoptadas de 13 mm para el radio y 45 mm para la altura garantizan un error relativo del volumen no superior al 2\%.

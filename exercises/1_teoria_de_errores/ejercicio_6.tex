@@ -1,62 +1,49 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[spanish,es-nodecimaldot]{babel}
-\usepackage{amsmath,amssymb}
-\usepackage{geometry}
-\geometry{margin=2.5cm}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0.5em}
-\newcommand{\acc}{\mathrm{m/s^2}}
-\begin{document}
-\section*{Ejercicio 6: Determinación de la gravedad}
-\subsection*{Consigna}
-Calcule el valor de la aceleración de la gravedad y la precisión con que se determina al dejar caer un cuerpo en un pozo de profundidad $495{,}210\pm0{,}005$ m. La duración de la caída es de $10{,}05\pm0{,}001$ s. La relación entre la altura $h$ y el tiempo de caída $t$ es $h=gt^2/2$.
+\subsection*{Ejercicio 6: Determinación de la gravedad}
+Calcule el valor de la aceleración de la gravedad y la precisión con que se determina al dejar caer un cuerpo en un pozo de profundidad \(495.210\pm0.005\) m. La duración de la caída es de \(10.05\pm0.001\) s. La relación entre la altura \(h\) y el tiempo de caída \(t\) es \(h=gt^2/2\).
 
-\subsection*{Solución: datos y valor aproximado}
-Sean $h,t,g$ los valores reales y $H,T,G$ sus respectivas aproximaciones. Los datos son
+\subsubsection*{Solución: datos y valor aproximado}
+Sean \(h,t,g\) los valores reales y \(H,T,G\) sus respectivas aproximaciones. Los datos son
 \[
- H=495{,}210\,\mathrm m,\quad \Delta_h=0{,}005\,\mathrm m,\qquad
- T=10{,}05\,\mathrm s,\quad \Delta_t=0{,}001\,\mathrm s.
+ H=495.210\,\mathrm m,\quad \Delta_h=0.005\,\mathrm m,\qquad
+ T=10.05\,\mathrm s,\quad \Delta_t=0.001\,\mathrm s.
 \]
-Como $h=H+\varepsilon_h$ y $t=T+\varepsilon_t$, se cumple $|\varepsilon_h|\leq\Delta_h$ y $|\varepsilon_t|\leq\Delta_t$. Despejando la gravedad,
+Como \(h=H+\varepsilon_h\) y \(t=T+\varepsilon_t\), se cumple \(|\varepsilon_h|\leqslant\Delta_h\) y \(|\varepsilon_t|\leqslant\Delta_t\). Despejando la gravedad,
 \[
  g(h,t)=\frac{2h}{t^2},\qquad
- G=\frac{2H}{T^2}=\frac{2(495{,}210)}{(10{,}05)^2}
- \approx9{,}805895894\,\acc.
+ G=\frac{2H}{T^2}=\frac{2(495.210)}{(10.05)^2}
+ \approx9.805895894\,\mathrm{m/s^2}.
 \]
-Buscamos una cota garantizada $\Delta_g\geq|\varepsilon_g|=|g-G|$.
+Buscamos una cota garantizada \(\Delta_g\geqslant|\varepsilon_g|=|g-G|\).
 
-\subsection*{Método 1: Propagación mediante derivadas parciales}
+\subsubsection*{Método 1: Propagación mediante derivadas parciales}
 La caja de valores admisibles es
 \[
- B=[495{,}205;495{,}215]\times[10{,}049;10{,}051].
+ B=[495.205;495.215]\times[10.049;10.051].
 \]
 Calculamos las derivadas parciales:
 \[
  \frac{\partial g}{\partial h}=\frac{2}{t^2},\qquad
  \frac{\partial g}{\partial t}=-\frac{4h}{t^3}.
 \]
-Como $h,t>0$ en $B$, la primera magnitud es máxima para el menor tiempo; la segunda, para la mayor altura y el menor tiempo. Por lo tanto,
+Como \(h,t>0\) en \(B\), la primera magnitud es máxima para el menor tiempo; la segunda, para la mayor altura y el menor tiempo. Por lo tanto,
 \begin{align*}
  M_h&=\max_B\left|\frac{\partial g}{\partial h}\right|
- =\frac{2}{(10{,}049)^2}\approx0{,}01980543125\,\mathrm{s^{-2}},\\
+ =\frac{2}{(10.049)^2}\approx0.01980543125\,\mathrm{s^{-2}},\\
  M_t&=\max_B\left|\frac{\partial g}{\partial t}\right|
- =\frac{4(495{,}215)}{(10{,}049)^3}\approx1{,}952024407\,\mathrm{m/s^3}.
+ =\frac{4(495.215)}{(10.049)^3}\approx1.952024407\,\mathrm{m/s^3}.
 \end{align*}
 Aplicamos el teorema de propagación de errores en una caja:
 \[
- |\varepsilon_g|\leq M_h\Delta_h+M_t\Delta_t.
+ |\varepsilon_g|\leqslant M_h\Delta_h+M_t\Delta_t.
 \]
-Usando los valores de $M_h$ y $M_t$ sin redondear, podemos tomar
+Usando los valores de \(M_h\) y \(M_t\) sin redondear, podemos tomar
 \[
  \boxed{\Delta_g^{(1)}=M_h\Delta_h+M_t\Delta_t
- \approx0{,}002051051563\,\acc.}
+ \approx0.002051051563\,\mathrm{m/s^2}.}
 \]
-Esta es una cota del error completo, no una aproximación de primer orden, pues las derivadas se acotan en toda la caja $B$.
+Esta es una cota del error completo, no una aproximación de primer orden, pues las derivadas se acotan en toda la caja \(B\).
 
-\newpage
-\subsection*{Método 2: Propagación algebraica exacta}
+\subsubsection*{Método 2: Propagación algebraica exacta}
 Partimos de la definición del error con signo y sustituimos los valores reales:
 \begin{align*}
  \varepsilon_g&=g-G\\
@@ -71,85 +58,83 @@ Así obtenemos la expresión exacta:
  \boxed{\varepsilon_g=\frac{2(T^2\varepsilon_h-2HT\varepsilon_t-H\varepsilon_t^2)}
  {T^2(T+\varepsilon_t)^2}.}
 \]
-\subsubsection*{a) Cota superior del numerador}
-Por la desigualdad triangular, dado que $H,T>0$,
+\paragraph*{a) Cota superior del numerador.}
+Por la desigualdad triangular, dado que \(H,T>0\),
 \begin{align*}
- |\varepsilon_g|&\leq\frac{2(T^2|\varepsilon_h|+2HT|\varepsilon_t|+H|\varepsilon_t|^2)}{T^2(T+\varepsilon_t)^2}\\
- &\leq\frac{2(T^2\Delta_h+2HT\Delta_t+H\Delta_t^2)}{T^2(T+\varepsilon_t)^2}.
+ |\varepsilon_g|&\leqslant\frac{2(T^2|\varepsilon_h|+2HT|\varepsilon_t|+H|\varepsilon_t|^2)}{T^2(T+\varepsilon_t)^2}\\
+ &\leqslant\frac{2(T^2\Delta_h+2HT\Delta_t+H\Delta_t^2)}{T^2(T+\varepsilon_t)^2}.
 \end{align*}
-\subsubsection*{b) Cota inferior del denominador}
-No podemos sustituir indiscriminadamente $\varepsilon_t$ por $\Delta_t$ en el denominador. Como $|\varepsilon_t|\leq\Delta_t$,
+\paragraph*{b) Cota inferior del denominador.}
+No podemos sustituir indiscriminadamente \(\varepsilon_t\) por \(\Delta_t\) en el denominador. Como \(|\varepsilon_t|\leqslant\Delta_t\),
 \begin{align*}
- -\Delta_t\leq\varepsilon_t&\leq\Delta_t,\\
- 0<T-\Delta_t\leq T+\varepsilon_t&\leq T+\Delta_t,\\
- (T-\Delta_t)^2\leq(T+\varepsilon_t)^2&\leq(T+\Delta_t)^2.
+ -\Delta_t\leqslant\varepsilon_t&\leqslant\Delta_t,\\
+ 0<T-\Delta_t\leqslant T+\varepsilon_t&\leqslant T+\Delta_t,\\
+ (T-\Delta_t)^2\leqslant(T+\varepsilon_t)^2&\leqslant(T+\Delta_t)^2.
 \end{align*}
-La positividad se cumple porque $T-\Delta_t=10{,}049>0$. Al tomar recíprocos se invierte el sentido de las desigualdades:
+La positividad se cumple porque \(T-\Delta_t=10.049>0\). Al tomar recíprocos se invierte el sentido de las desigualdades:
 \[
- \frac{1}{(T+\Delta_t)^2}\leq\frac{1}{(T+\varepsilon_t)^2}
- \leq\frac{1}{(T-\Delta_t)^2}.
+ \frac{1}{(T+\Delta_t)^2}\leqslant\frac{1}{(T+\varepsilon_t)^2}
+ \leqslant\frac{1}{(T-\Delta_t)^2}.
 \]
-\subsubsection*{c) Combinación de las cotas}
+\paragraph*{c) Combinación de las cotas.}
 Por lo tanto, podemos tomar como cota garantizada
 \[
  \boxed{\Delta_g^{(2)}=\frac{2(T^2\Delta_h+2HT\Delta_t+H\Delta_t^2)}{T^2(T-\Delta_t)^2}.}
 \]
 Sustituyendo los datos sin redondear, resulta
 \[
- \Delta_g^{(2)}\approx0{,}002050934730\,\acc.
+ \Delta_g^{(2)}\approx0.002050934730\,\mathrm{m/s^2}.
 \]
-\textbf{Recordatorio:} si $|N|\leq N_{\max}$ y $|D|\geq D_{\min}>0$, entonces $|N/D|\leq N_{\max}/D_{\min}$. No es necesario que ambos extremos se alcancen simultáneamente para que la cota sea válida.
+\textbf{Recordatorio:} si \(|N|\leqslant N_{\max}\) y \(|D|\geqslant D_{\min}>0\), entonces \(|N/D|\leqslant N_{\max}/D_{\min}\). No es necesario que ambos extremos se alcancen simultáneamente para que la cota sea válida.
 
-\newpage
-\subsection*{Método 3: Monotonía y valores extremos}
-En toda la caja $B$ se cumple
+\subsubsection*{Método 3: Monotonía y valores extremos}
+En toda la caja \(B\) se cumple
 \[
  \frac{\partial g}{\partial h}>0,\qquad \frac{\partial g}{\partial t}<0.
 \]
-Por lo tanto, $g$ es creciente respecto de $h$ y decreciente respecto de $t$. Sus extremos se alcanzan en los vértices correspondientes de la caja:
+Por lo tanto, \(g\) es creciente respecto de \(h\) y decreciente respecto de \(t\). Sus extremos se alcanzan en los vértices correspondientes de la caja:
 \begin{align*}
  g_{\min}&=\frac{2(H-\Delta_h)}{(T+\Delta_t)^2}
- =\frac{2(495{,}205)}{(10{,}051)^2}\approx9{,}803845775\,\acc,\\
+ =\frac{2(495.205)}{(10.051)^2}\approx9.803845775\,\mathrm{m/s^2},\\
  g_{\max}&=\frac{2(H+\Delta_h)}{(T-\Delta_t)^2}
- =\frac{2(495{,}215)}{(10{,}049)^2}\approx9{,}807946634\,\acc.
+ =\frac{2(495.215)}{(10.049)^2}\approx9.807946634\,\mathrm{m/s^2}.
 \end{align*}
-De modo que $g\in[g_{\min},g_{\max}]$. Como $G$ pertenece a este intervalo,
+De modo que \(g\in[g_{\min},g_{\max}]\). Como \(G\) pertenece a este intervalo,
 \begin{align*}
- G-g_{\min}&\approx0{,}002050118600\,\acc,\\
- g_{\max}-G&\approx0{,}002050740520\,\acc.
+ G-g_{\min}&\approx0.002050118600\,\mathrm{m/s^2},\\
+ g_{\max}-G&\approx0.002050740520\,\mathrm{m/s^2}.
 \end{align*}
-La menor cota simétrica respecto del valor aproximado $G$ es
+La menor cota simétrica respecto del valor aproximado \(G\) es
 \[
  \boxed{\Delta_g^{(3)}=\max\{G-g_{\min},g_{\max}-G\}
- \approx0{,}002050740520\,\acc.}
+ \approx0.002050740520\,\mathrm{m/s^2}.}
 \]
 Es óptima porque el extremo que produce el mayor error es un valor admisible de la función. Ninguna cota menor garantiza el error para todos los datos posibles.
 
-\subsection*{Comparación y respuesta}
+\subsubsection*{Comparación y respuesta}
 \begin{center}
 \begin{tabular}{lc}
  \hline
- Método & Cota de error absoluto ($\acc$)\\ \hline
- Derivadas parciales & $0{,}002051051563\ldots$\\
- Propagación algebraica & $0{,}002050934730\ldots$\\
- Monotonía (óptima) & $0{,}002050740520\ldots$\\ \hline
+ Método & Cota de error absoluto (\(\mathrm{m/s^2}\))\\ \hline
+ Derivadas parciales & \(0.002051051563\ldots\)\\
+ Propagación algebraica & \(0.002050934730\ldots\)\\
+ Monotonía (óptima) & \(0.002050740520\ldots\)\\ \hline
 \end{tabular}
 \end{center}
-Los valores decimales de la tabla son aproximaciones; las cotas garantizadas son las expresiones exactas de cada método. Si se expresa el resultado con tres decimales, hay que considerar también el error de redondeo de $G$:
+Los valores decimales de la tabla son aproximaciones; las cotas garantizadas son las expresiones exactas de cada método. Si se expresa el resultado con tres decimales, hay que considerar también el error de redondeo de \(G\):
 \[
- |g-9{,}806|\leq |g-G|+|G-9{,}806|
- <0{,}002052+0{,}000105<0{,}003\,\acc.
+ |g-9.806|\leqslant |g-G|+|G-9.806|
+ <0.002052+0.000105<0.003\,\mathrm{m/s^2}.
 \]
 Por lo tanto, los tres procedimientos permiten informar
 \[
- \boxed{g=(9{,}806\pm0{,}003)\,\acc.}
+ \boxed{g=(9.806\pm0.003)\,\mathrm{m/s^2}.}
 \]
 Si se desea expresar además una cota de precisión relativa, con respecto al valor real,
 \[
- \rho_g^\circ=\frac{0{,}003}{9{,}806-0{,}003},\qquad
- 100\rho_g^\circ\approx0{,}030603\%,
+ \rho_g^\circ=\frac{0.003}{9.806-0.003},\qquad
+ 100\%\,\rho_g^\circ\approx0.030603\%,
 \]
-que puede redondearse por exceso a $0{,}03061\%$.
+por lo que podemos tomar \(\delta_g^\circ=0.03061\%\).
 
-\textbf{Para repasar:} las derivadas parciales permiten tratar funciones generales; la propagación algebraica exige controlar el denominador lejos de cero; la monotonía permite hallar una cota óptima cuando se conocen los extremos. Una cota no necesita ser estrictamente mayor que el error: basta que $\Delta_g\geq|\varepsilon_g|$.
-\end{document}
+\textbf{Para repasar:} las derivadas parciales permiten tratar funciones generales; la propagación algebraica exige controlar el denominador lejos de cero; la monotonía permite hallar una cota óptima cuando se conocen los extremos. Una cota no necesita ser estrictamente mayor que el error: basta que \(\Delta_g\geqslant|\varepsilon_g|\).

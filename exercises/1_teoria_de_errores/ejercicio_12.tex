@@ -1,0 +1,159 @@
+\subsection*{Ejercicio 12: Equivalencia algebraica y propagación de errores}
+Se tienen las siguientes expresiones algebraicamente equivalentes:
+\begin{align*}
+\text{i)}\quad f&=(\sqrt{2}-1)^6, &
+\text{ii)}\quad f&=\frac{1}{(\sqrt{2}+1)^6},\\
+\text{iii)}\quad f&=(3-2\sqrt{2})^3, &
+\text{iv)}\quad f&=\frac{1}{(3+2\sqrt{2})^3},\\
+\text{v)}\quad f&=99-70\sqrt{2}, &
+\text{vi)}\quad f&=\frac{1}{99+70\sqrt{2}}.
+\end{align*}
+a) Demuestre que, efectivamente, son algebraicamente equivalentes.
+
+b) Utilizando el valor aproximado \(1.4\) para la raíz cuadrada de 2, indicar qué alternativa proporciona el mejor resultado.
+
+\subsubsection*{Solución}
+\paragraph*{a) Equivalencia algebraica.}
+\textbf{i) y ii).} Racionalizando:
+\begin{align*}
+\frac{1}{(\sqrt{2}+1)^6}
+&=\frac{(\sqrt{2}-1)^6}{[(\sqrt{2}+1)(\sqrt{2}-1)]^6}\\
+&=\frac{(\sqrt{2}-1)^6}{(2-1)^6}=(\sqrt{2}-1)^6.
+\end{align*}
+\textbf{i) y iii).} Por propiedades de las potencias:
+\begin{align*}
+(\sqrt{2}-1)^6&=[(\sqrt{2}-1)^2]^3\\
+&=(2-2\sqrt{2}+1)^3=(3-2\sqrt{2})^3.
+\end{align*}
+\textbf{iii) y iv).} Racionalizando nuevamente:
+\begin{align*}
+\frac{1}{(3+2\sqrt{2})^3}
+&=\frac{(3-2\sqrt{2})^3}{[(3+2\sqrt{2})(3-2\sqrt{2})]^3}\\
+&=\frac{(3-2\sqrt{2})^3}{(9-8)^3}=(3-2\sqrt{2})^3.
+\end{align*}
+\textbf{iii) y v).} Desarrollando el cubo:
+\begin{align*}
+(3-2\sqrt{2})^3&=27-54\sqrt{2}+72-16\sqrt{2}\\
+&=99-70\sqrt{2}.
+\end{align*}
+\textbf{v) y vi).} Finalmente:
+\begin{align*}
+\frac{1}{99+70\sqrt{2}}&=\frac{99-70\sqrt{2}}{99^2-70^2\cdot2}\\
+&=\frac{99-70\sqrt{2}}{9801-9800}=99-70\sqrt{2}.
+\end{align*}
+Por transitividad, las seis expresiones son algebraicamente equivalentes para \(r=\sqrt{2}\). No son necesariamente iguales al sustituir \(r\) por un valor aproximado.
+
+\paragraph*{b) Comparación mediante cotas del error absoluto.}
+Establecemos la nomenclatura:
+\[
+r=\sqrt{2},\qquad R=1.4,\qquad \varepsilon_r=r-R,
+\qquad r=R+\varepsilon_r.
+\]
+Adoptando la cota correspondiente al redondeo a un decimal,
+\[
+\Delta_r=0.05,\qquad |\varepsilon_r|\leqslant\Delta_r,
+\qquad 1.35\leqslant r\leqslant1.45.
+\]
+Para cada función \(f_i\), sea \(F_i=f_i(R)\) y \(\varepsilon_{f_i}=f_i(r)-F_i\). Acotaremos primero el error con signo por ambos lados. Si \(a_i\leqslant\varepsilon_{f_i}\leqslant b_i\), podemos tomar \(\Delta_{f_i}=\max(|a_i|,|b_i|)\). Los extremos numéricos se redondean hacia afuera para conservar las desigualdades.
+
+\textbf{i) Primera expresión.}
+\begin{align*}
+f_1(r)&=(r-1)^6,\\
+\varepsilon_{f_1}&=(R+\varepsilon_r-1)^6-(R-1)^6.
+\end{align*}
+Como \(R-\Delta_r>1\), la base es siempre positiva y su sexta potencia aumenta con \(r\). Por lo tanto,
+\begin{align*}
+(R-\Delta_r-1)^6-(R-1)^6&\leqslant\varepsilon_{f_1}\\
+&\leqslant(R+\Delta_r-1)^6-(R-1)^6,\\
+-2.258\cdot10^{-3}&\leqslant\varepsilon_{f_1}\leqslant4.21\cdot10^{-3}.
+\end{align*}
+\[\boxed{\Delta_{f_1}=4.21\cdot10^{-3}}\]
+
+\textbf{ii) Segunda expresión.}
+\begin{align*}
+f_2(r)&=\frac{1}{(r+1)^6},\\
+\varepsilon_{f_2}&=\frac{1}{(R+\varepsilon_r+1)^6}-\frac{1}{(R+1)^6}.
+\end{align*}
+El denominador es positivo y creciente; su recíproco es decreciente. Así,
+\begin{align*}
+\frac{1}{(R+\Delta_r+1)^6}-\frac{1}{(R+1)^6}&\leqslant\varepsilon_{f_2}\\
+&\leqslant\frac{1}{(R-\Delta_r+1)^6}-\frac{1}{(R+1)^6},\\
+-6.09\cdot10^{-4}&\leqslant\varepsilon_{f_2}\leqslant7.05\cdot10^{-4}.
+\end{align*}
+\[\boxed{\Delta_{f_2}=7.05\cdot10^{-4}}\]
+
+\textbf{iii) Tercera expresión.}
+\begin{align*}
+f_3(r)&=(3-2r)^3,\\
+\varepsilon_{f_3}&=[3-2(R+\varepsilon_r)]^3-(3-2R)^3.
+\end{align*}
+Como \(2.7\leqslant2r\leqslant2.9\), resulta \(0.1\leqslant3-2r\leqslant0.3\). La expresión es decreciente respecto de \(r\), pues la función cubo es creciente y su argumento decrece. Luego,
+\begin{align*}
+[3-2(R+\Delta_r)]^3-(3-2R)^3&\leqslant\varepsilon_{f_3}\\
+&\leqslant[3-2(R-\Delta_r)]^3-(3-2R)^3,\\
+-0.007&\leqslant\varepsilon_{f_3}\leqslant0.019.
+\end{align*}
+\[\boxed{\Delta_{f_3}=0.019}\]
+
+\textbf{iv) Cuarta expresión.}
+\begin{align*}
+f_4(r)&=\frac{1}{(3+2r)^3},\\
+\varepsilon_{f_4}&=\frac{1}{[3+2(R+\varepsilon_r)]^3}-\frac{1}{(3+2R)^3}.
+\end{align*}
+El denominador es positivo y creciente en todo el intervalo. Por lo tanto,
+\begin{align*}
+\frac{1}{[3+2(R+\Delta_r)]^3}-\frac{1}{(3+2R)^3}&\leqslant\varepsilon_{f_4}\\
+&\leqslant\frac{1}{[3+2(R-\Delta_r)]^3}-\frac{1}{(3+2R)^3},\\
+-2.563\cdot10^{-4}&\leqslant\varepsilon_{f_4}\leqslant2.746\cdot10^{-4}.
+\end{align*}
+\[\boxed{\Delta_{f_4}=2.746\cdot10^{-4}}\]
+
+\textbf{v) Quinta expresión.}
+\begin{align*}
+f_5(r)&=99-70r,\\
+\varepsilon_{f_5}&=99-70(R+\varepsilon_r)-(99-70R)\\
+&=-70\varepsilon_r.
+\end{align*}
+Tomando valores absolutos,
+\[
+|\varepsilon_{f_5}|=70|\varepsilon_r|\leqslant70\Delta_r=3.5.
+\]
+\[\boxed{\Delta_{f_5}=3.5}\]
+
+\textbf{vi) Sexta expresión.}
+\begin{align*}
+f_6(r)&=\frac{1}{99+70r},\\
+\varepsilon_{f_6}&=\frac{1}{99+70(R+\varepsilon_r)}-\frac{1}{99+70R}.
+\end{align*}
+El denominador es positivo y creciente; al tomar su recíproco se invierte el orden. En consecuencia,
+\begin{align*}
+\frac{1}{99+70(R+\Delta_r)}-\frac{1}{99+70R}&\leqslant\varepsilon_{f_6}\\
+&\leqslant\frac{1}{99+70(R-\Delta_r)}-\frac{1}{99+70R},\\
+-8.862\cdot10^{-5}&\leqslant\varepsilon_{f_6}\leqslant9.182\cdot10^{-5}.
+\end{align*}
+\[\boxed{\Delta_{f_6}=9.182\cdot10^{-5}}\]
+
+La sexta alternativa presenta la menor cota del error absoluto para la incertidumbre adoptada. Esto no implica por sí solo que tenga el menor error real, por lo que verificamos también este último.
+
+\paragraph*{Comprobación directa mediante los errores reales.}
+Como se conoce el valor exacto del argumento, podemos evaluar el valor común de las seis expresiones con suficiente precisión:
+\[
+f=(\sqrt{2}-1)^6\approx0.00505063388335.
+\]
+Evaluando cada alternativa en \(R=1.4\), se obtiene la siguiente comparación. Los valores de \(F_i\) y de los errores reales de la tabla se muestran redondeados para su presentación; los cálculos se realizan antes de redondear.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c|r|r|r}
+Alternativa & \(F_i\) (aprox.) & \(|f-F_i|\) (aprox.) & \(\Delta_{f_i}\)\\ \hline
+i) & \(0.004096000\) & \(9.54634\cdot10^{-4}\) & \(4.21\cdot10^{-3}\)\\
+ii) & \(0.005232781\) & \(1.82147\cdot10^{-4}\) & \(7.05\cdot10^{-4}\)\\
+iii) & \(0.008000000\) & \(2.94937\cdot10^{-3}\) & \(0.019\)\\
+iv) & \(0.005125261\) & \(7.46275\cdot10^{-5}\) & \(2.746\cdot10^{-4}\)\\
+v) & \(1.000000000\) & \(9.94949\cdot10^{-1}\) & \(3.5\)\\
+vi) & \(0.005076142\) & \(2.55082\cdot10^{-5}\) & \(9.182\cdot10^{-5}\)\\
+\end{tabular}
+\end{center}
+La sexta alternativa posee tanto la menor cota como el menor error absoluto real. En particular, la quinta expresión sufre una fuerte amplificación del error relativo por la resta de cantidades cercanas. La forma racionalizada evita esa resta.
+\[
+\boxed{\text{La alternativa vi) proporciona el mejor resultado.}}
+\]

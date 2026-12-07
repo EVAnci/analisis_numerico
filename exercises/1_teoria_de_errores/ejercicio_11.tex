@@ -1,0 +1,122 @@
+\subsection*{Ejercicio 11: Errores en el volumen de una pieza mecánica}
+Calcule los errores absoluto, relativo y porcentual de la siguiente pieza mecánica. Siendo:
+\[
+\begin{array}{ll}
+L=12.05\pm0.004\ \mathrm{cm},&D=6.32\pm0.004\ \mathrm{cm},\\
+a=3.10\pm0.003\ \mathrm{cm},&d=2.25\pm0.003\ \mathrm{cm},\\
+\Pi=3.14.&
+\end{array}
+\]
+La pieza de la figura original consta de un cilindro central de diámetro \(D\) y longitud \(a\), y dos cilindros de diámetro \(d\) cuya longitud conjunta es \(L-a\).
+
+\subsubsection*{Solución}
+\paragraph*{1. Volumen y notación.}
+Para distinguir los dos diámetros, denotamos por \(d\) el diámetro central y por \(q\) el de los cilindros pequeños. Sumando los volúmenes de los cilindros, obtenemos
+\begin{align*}
+v&=\pi\left(\frac q2\right)^2(\ell-a)+\pi\left(\frac d2\right)^2a\\
+ &=\frac{\pi}{4}\left[q^2(\ell-a)+d^2a\right].
+\end{align*}
+Los valores reales son \(\ell,d,a,q,\pi,v\). Las correspondientes aproximaciones son \(L,D,A,Q,\Pi,V\). Para cada magnitud se cumple \(x=X+\varepsilon_x\), con \(|\varepsilon_x|\leqslant\Delta_x\).
+
+Interpretamos \(\Pi=3.14\) como un redondeo a dos decimales, por lo que adoptamos \(\Delta_\pi=0.005\). Las incertidumbres de las dimensiones son cotas absolutas; por ello buscamos cotas de los errores, no sus valores exactos.
+\[
+\begin{array}{c|r|r}
+\text{Magnitud aproximada}&\text{Valor}&\text{Cota absoluta}\\\hline
+L&12.05&0.004\\
+D&6.32&0.004\\
+A&3.10&0.003\\
+Q&2.25&0.003\\
+\Pi&3.14&0.005
+\end{array}
+\]
+Las dimensiones y sus cotas están expresadas en centímetros.
+\begin{align*}
+V&=\frac{\Pi}{4}[Q^2(L-A)+D^2A]\\
+&=\frac{3.14}{4}[2.25^2(12.05-3.10)+6.32^2\cdot3.10]\\
+&=132.767689775\ \mathrm{cm^3}.
+\end{align*}
+\paragraph*{2. Cota del error absoluto.}
+Por sustitución exacta, el error con signo es
+\begin{align*}
+\varepsilon_v={}&\frac{\Pi+\varepsilon_\pi}{4}\big[ (Q+\varepsilon_q)^2
+ ((L+\varepsilon_\ell)-(A+\varepsilon_a))\\
+&\qquad +(D+\varepsilon_d)^2(A+\varepsilon_a)\big]-V.
+\end{align*}
+Acotamos los factores superior e inferiormente. Todos son positivos en los intervalos considerados; en particular,
+\[
+\ell-a\geqslant(L-\Delta_\ell)-(A+\Delta_a)=8.943>0.
+\]
+Así, elevar al cuadrado los diámetros y multiplicar los factores conserva el sentido de las desigualdades. Además,
+\[
+(L-\Delta_\ell)-(A+\Delta_a)\leqslant \ell-a
+\leqslant(L+\Delta_\ell)-(A-\Delta_a).
+\]
+Definimos las siguientes cotas del volumen:
+\begin{align*}
+v_{\mathrm{sup}}={}&\frac{\Pi+\Delta_\pi}{4}\big[(Q+\Delta_q)^2
+ ((L+\Delta_\ell)-(A-\Delta_a))\\
+&\qquad +(D+\Delta_d)^2(A+\Delta_a)\big],\\
+v_{\mathrm{inf}}={}&\frac{\Pi-\Delta_\pi}{4}\big[(Q-\Delta_q)^2
+ ((L-\Delta_\ell)-(A+\Delta_a))\\
+&\qquad +(D-\Delta_d)^2(A-\Delta_a)\big].
+\end{align*}
+Entonces \(v_{\mathrm{inf}}\leqslant v\leqslant v_{\mathrm{sup}}\). Restando el valor aproximado,
+\[
+v_{\mathrm{inf}}-V\leqslant\varepsilon_v\leqslant v_{\mathrm{sup}}-V.
+\]
+No podemos introducir valores absolutos directamente en estas desigualdades. Definimos primero las distancias a los extremos:
+\begin{align*}
+\Delta_{v_1}&=v_{\mathrm{sup}}-V=0.55201870211125\ \mathrm{cm^3},\\
+\Delta_{v_2}&=V-v_{\mathrm{inf}}=0.55034579948375\ \mathrm{cm^3}.
+\end{align*}
+Por lo tanto,
+\[
+|\varepsilon_v|\leqslant\Delta_v=\max\{\Delta_{v_1},\Delta_{v_2}\}=\Delta_{v_1}.
+\]
+El redondeo de \(V\) a \(132.7677\) introduce un desplazamiento de \(0.000010225\,\mathrm{cm^3}\). Sumándolo a la cota y redondeando por exceso a cuatro decimales, resulta
+\[
+\boxed{v=(132.7677\pm0.5521)\ \mathrm{cm^3}.}
+\]
+\paragraph*{3. Cotas de los errores relativo y porcentual.}
+Por definición, \(\rho_v=\varepsilon_v/v=1-V/v\). Como \(V-\Delta_v>0\), al tomar recíprocos en el intervalo del volumen se obtiene
+\[
+1-\frac{V}{V-\Delta_v}\leqslant\rho_v\leqslant
+1-\frac{V}{V+\Delta_v}.
+\]
+En particular, la magnitud del extremo negativo es mayor que la del positivo, puesto que
+\[
+\frac{\Delta_v}{V-\Delta_v}\geqslant
+\frac{\Delta_v}{V+\Delta_v}.
+\]
+Así, \(|\rho_v|\leqslant\Delta_v/(V-\Delta_v)\). Incluso utilizando los valores finales redondeados para acotar el error relativo del volumen informado, resulta
+\[
+\frac{0.5521}{132.7677-0.5521}\approx0.0041757554.
+\]
+Redondeando por exceso y multiplicando por \(100\%\) para el error porcentual:
+\[
+\boxed{\rho_v^\circ=0.00418,\qquad \delta_v^\circ=0.418\%.}
+\]
+\paragraph*{4. Cota óptima (cálculo adicional).}
+Las cotas anteriores no son necesariamente óptimas porque \(a\) aparece en dos términos y se lo acota de manera independiente. Para obtener una cota más ajustada, observamos que
+\[
+v=\frac{\pi}{4}[q^2\ell+(d^2-q^2)a].
+\]
+En toda la caja de incertidumbres, \(d>q>0\), \(\ell >a>0\) y \(\pi>0\). Las derivadas parciales
+\begin{align*}
+\frac{\partial v}{\partial \ell}&=\frac{\pi q^2}{4},&
+\frac{\partial v}{\partial d}&=\frac{\pi da}{2},&
+\frac{\partial v}{\partial q}&=\frac{\pi q(\ell-a)}{2},\\
+\frac{\partial v}{\partial a}&=\frac{\pi(d^2-q^2)}{4},&
+\frac{\partial v}{\partial\pi}&=\frac{q^2(\ell-a)+d^2a}{4}
+\end{align*}
+son positivas. Por monotonía, los extremos se alcanzan tomando todas las variables en sus extremos inferiores o superiores, respectivamente:
+\begin{align*}
+v_{\min}&=132.24108694033875\ \mathrm{cm^3},\\
+v_{\max}&=133.29576240465375\ \mathrm{cm^3}.
+\end{align*}
+La menor cota simétrica respecto del valor aproximado sin redondear, dentro de la caja adoptada, es
+\begin{align*}
+\Delta_v^{\mathrm{opt}}&=\max\{V-v_{\min},v_{\max}-V\}\\
+&=0.52807262965375\ \mathrm{cm^3}.
+\end{align*}
+Una cota redondeada por exceso es \(0.5281\ \mathrm{cm^3}\). Esta comparación es adicional y no reemplaza el procedimiento principal.

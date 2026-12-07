@@ -1,25 +1,11 @@
-\documentclass[11pt,a4paper]{article}
+\subsection*{Ejercicio 3: Propagación del error en una suma}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[spanish,es-nodecimaldot]{babel}
-\usepackage{amsmath,amssymb}
-\usepackage{geometry}
-\geometry{margin=2.5cm}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{0.5em}
+Suponga que los números \(X_1,X_2,\ldots,X_n\) son aproximaciones de los números \(x_1,x_2,\ldots,x_n\), respectivamente. En cada caso el error máximo posible es \(E\).
+Demuestre que el error máximo posible en la suma de las \(X_i\) es \(nE\) y luego calcule la suma de \(\sqrt{1}+\sqrt{2}+\cdots+\sqrt{100}\), con todas las raíces evaluadas hasta dos lugares decimales. ¿Cuál es el máximo error posible?
 
-\begin{document}
-
-\section*{Ejercicio 3: Propagación del error en una suma}
-
-\subsection*{Consigna}
-Suponga que los números $X_1,X_2,\ldots,X_n$ son aproximaciones de $x_1,x_2,\ldots,x_n$ y que en cada caso el error máximo posible es $E$.
-Demuestre que el error máximo posible en la suma de las $X_i$ es $nE$ y luego calcule la suma de $\sqrt{1}+\sqrt{2}+\cdots+\sqrt{100}$, con todas las raíces evaluadas hasta dos lugares decimales. ¿Cuál es el máximo error posible?
-
-\subsection*{Solución}
-\subsubsection*{1. Demostración de la cota general}
-Sean $S=\sum_{i=1}^n X_i$ la suma aproximada y $s=\sum_{i=1}^n x_i$ la suma exacta. Denotamos por $\varepsilon_i=x_i-X_i$ el error con signo de cada aproximación. Por hipótesis, $|\varepsilon_i|\leq E$, con $E\geq0$.
+\subsubsection*{Solución}
+\paragraph*{1. Demostración de la cota general.}
+Sean \(S=\sum_{i=1}^n X_i\) la suma aproximada y \(s=\sum_{i=1}^n x_i\) la suma exacta. Denotamos por \(\varepsilon_i=x_i-X_i\) el error con signo de cada aproximación. Por hipótesis, \(|\varepsilon_i|\leqslant E\), con \(E\geqslant0\).
 
 El error con signo de la suma es
 \begin{align*}
@@ -29,17 +15,17 @@ El error con signo de la suma es
 Aplicando la desigualdad triangular y la hipótesis,
 \[
     |\varepsilon_s|=\left|\sum_{i=1}^{n}\varepsilon_i\right|
-    \leq\sum_{i=1}^{n}|\varepsilon_i|
-    \leq\sum_{i=1}^{n}E=nE.
+    \leqslant\sum_{i=1}^{n}|\varepsilon_i|
+    \leqslant\sum_{i=1}^{n}E=nE.
 \]
 Por lo tanto, podemos tomar como cota de error absoluto
 \[
     \boxed{\Delta_s=nE}.
 \]
-La cota es óptima bajo las hipótesis dadas: si todos los errores son iguales a $E$ (o todos iguales a $-E$), se alcanza $|\varepsilon_s|=nE$. Por ello no es posible garantizar, en general, una cota menor.
+La cota es óptima bajo las hipótesis dadas: si todos los errores son iguales a \(E\) (o todos iguales a \(-E\)), se alcanza \(|\varepsilon_s|=nE\). Por ello no es posible garantizar, en general, una cota menor.
 
-\subsubsection*{2. Suma de las raíces redondeadas}
-Para cada $i=1,\ldots,100$, sea $X_i$ el resultado de redondear $\sqrt{i}$ a dos lugares decimales. Calculamos $S=\sum_{i=1}^{100}X_i$ mediante Python y NumPy:
+\paragraph*{2. Suma de las raíces redondeadas.}
+Para cada \(i=1,\ldots,100\), sea \(X_i\) el resultado de redondear \(\sqrt{i}\) a dos lugares decimales. Calculamos \(S=\sum_{i=1}^{100}X_i\) mediante Python y NumPy:
 \begin{verbatim}
 import numpy as np
 S = np.sum(np.round(np.sqrt(np.arange(1, 101)), 2))
@@ -47,37 +33,33 @@ print(S)
 \end{verbatim}
 Se redondea cada raíz antes de efectuar la suma. Así se obtiene
 \[
-    \boxed{S=671{,}48}.
+    \boxed{S=671.48}.
 \]
 
-
-\newpage
-\subsubsection*{3. Cota de error absoluto}
-Al redondear a dos lugares decimales, $E=\frac12\cdot10^{-2}=0{,}005$. Aplicando la cota general a los $100$ sumandos,
+\paragraph*{3. Cota de error absoluto.}
+Al redondear a dos lugares decimales, \(E=\frac12\cdot10^{-2}=0.005\). Aplicando la cota general a los \(100\) sumandos,
 \[
-    \Delta_s=100\cdot0{,}005=0{,}5.
+    \Delta_s=100\cdot0.005=0.5.
 \]
 Por lo tanto, la suma exacta satisface
 \[
-    \boxed{s=671{,}48\pm0{,}5},\qquad
-    s\in[670{,}98;\,671{,}98].
+    \boxed{s=671.48\pm0.5},\qquad
+    s\in[670.98;\,671.98].
 \]
-Esta cota garantiza una precisión de media unidad, pero no asegura que la parte entera sea $671$ ni que el redondeo al entero más próximo coincida con el de $S$.
+Esta cota garantiza una precisión de media unidad, pero no asegura que la parte entera sea \(671\) ni que el redondeo al entero más próximo coincida con el de \(S\).
 
-\subsubsection*{4. Observación: cota más ajustada}
-Entre $1$ y $100$ hay diez cuadrados perfectos:
+\paragraph*{4. Observación: cota más ajustada.}
+Entre \(1\) y \(100\) hay diez cuadrados perfectos:
 \[
     1,\ 4,\ 9,\ 16,\ 25,\ 36,\ 49,\ 64,\ 81,\ 100.
 \]
-Sus raíces son enteras y se representan exactamente con dos decimales. Por lo tanto, solo los otros $90$ términos pueden aportar error. Aplicando nuevamente la desigualdad triangular, podemos tomar
+Sus raíces son enteras y se representan exactamente con dos decimales. Por lo tanto, solo los otros \(90\) términos pueden aportar error. Aplicando nuevamente la desigualdad triangular, podemos tomar
 \[
-    \Delta_s=90\cdot0{,}005+10\cdot0=0{,}45.
+    \Delta_s=90\cdot0.005+10\cdot0=0.45.
 \]
 Obtenemos una cota garantizada más ajustada:
 \[
-    \boxed{s=671{,}48\pm0{,}45},\qquad
-    s\in[671{,}03;\,671{,}93].
+    \boxed{s=671.48\pm0.45},\qquad
+    s\in[671.03;\,671.93].
 \]
-Esta última cota garantiza que la parte entera es $671$, aunque no garantiza ningún lugar decimal ni un único redondeo al entero más próximo. No implica que el error real alcance $0{,}45$.
-
-\end{document}
+Esta última cota garantiza que la parte entera es \(671\), aunque no garantiza ningún lugar decimal ni un único redondeo al entero más próximo. No implica que el error real alcance \(0.45\).

@@ -1,0 +1,31 @@
+\subsection*{Ejercicio 14: Área de un triángulo}
+La base y la altura de un triángulo son respectivamente 20 y 30 cm, medidos con una exactitud de 1 mm. Calcular con qué exactitud se conoce el área del triángulo y estimar el error absoluto en la medida del área.
+\subsubsection*{Solución}
+Sean \(b,h\) los valores reales y \(B,H\) sus aproximaciones. Interpretamos la exactitud de 1 mm como una cota absoluta:
+\[
+ B=20\,\mathrm{cm},\quad H=30\,\mathrm{cm},\quad
+ \Delta_b=\Delta_h=0.1\,\mathrm{cm}.
+\]
+El área real y la aproximada son
+\[
+ a=\frac{bh}{2},\qquad A=\frac{BH}{2}=300\,\mathrm{cm^2}.
+\]
+Como \(b=B+\varepsilon_b\) y \(h=H+\varepsilon_h\), obtenemos la propagación exacta:
+\begin{align*}
+\varepsilon_a &=a-A=\tfrac12(bh-BH)\\
+ &=\tfrac12\big[(B+\varepsilon_b)(H+\varepsilon_h)-BH\big]\\
+ &=\tfrac12(B\varepsilon_h+H\varepsilon_b+\varepsilon_b\varepsilon_h).
+\end{align*}
+Aplicando la desigualdad triangular y las cotas de los datos,
+\begin{align*}
+|\varepsilon_a|&\leqslant\tfrac12(B|\varepsilon_h|+H|\varepsilon_b|+|\varepsilon_b||\varepsilon_h|)\\
+ &\leqslant\tfrac12(B\Delta_h+H\Delta_b+\Delta_b\Delta_h).
+\end{align*}
+Por lo tanto,
+\[
+\boxed{\Delta_a=\frac{20\cdot0.1+30\cdot0.1+0.1^2}{2}=2.505\,\mathrm{cm^2}.}
+\]
+Esta cota se alcanza cuando ambos errores son positivos e iguales a sus respectivas cotas, por lo que es la menor cota simétrica alrededor de \(A\).
+\[
+\boxed{a=(300\pm2.505)\,\mathrm{cm^2}.}
+\]
