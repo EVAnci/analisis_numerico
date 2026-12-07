@@ -1,1 +1,235 @@
-\chapter{Sistemas de ecuaciones Lineales}
+\chapter{Sistemas de ecuaciones lineales}
+
+En la unidad anterior estudiamos cómo se propagan los errores cuando operamos con datos aproximados. Ahora nos interesa saber qué sucede cuando esos datos son los coeficientes de un sistema de ecuaciones lineales. ¿Cuánto puede cambiar la solución si redondeamos los coeficientes? Si un método produce sucesivas aproximaciones, ¿cómo decidimos cuándo detenerlo?
+
+\section{Forma matricial y métodos de resolución}
+
+Un sistema de \(m\) ecuaciones lineales con \(n\) incógnitas puede escribirse como:
+\[
+  A\vec{x}=\vec{b},\qquad
+  A=(a_{ij})\in\mathbb{R}^{m\times n},\qquad
+  \vec{x}=(x_1,\ldots,x_n)^{\mathsf T},\qquad
+  \vec{b}=(b_1,\ldots,b_m)^{\mathsf T}.
+\]
+La fila \(i\) expresa la ecuación \(\sum_{j=1}^{n}a_{ij}x_j=b_i\). Si miramos la matriz por columnas, el mismo sistema pide encontrar los coeficientes \(x_j\) de una combinación lineal de las columnas de \(A\) que produzca \(\vec{b}\).
+
+En esta unidad trabajaremos con matrices cuadradas. Cuando \(A\) es invertible, el sistema tiene una única solución para cada \(\vec{b}\). Podemos obtenerla mediante un método directo, como la eliminación de Gauss, o construir una sucesión de aproximaciones mediante un método iterativo.
+
+\subsection{Eliminación de Gauss}
+
+La eliminación de Gauss utiliza operaciones entre filas de la matriz ampliada \([A\mid\vec{b}]\) para obtener un sistema triangular superior equivalente. Por ejemplo, si \(a_{11}\neq0\), para eliminar el coeficiente \(a_{i1}\) de la primera columna restamos a la fila \(i\) un múltiplo de la primera:
+\[
+  F_i\leftarrow F_i-\frac{a_{i1}}{a_{11}}F_1,\qquad i=2,\ldots,n.
+\]
+Repetimos el procedimiento en las columnas siguientes con los coeficientes ya actualizados. En el sistema triangular obtenemos primero \(x_n\) a partir de la última ecuación y luego calculamos \(x_{n-1},\ldots,x_1\) por sustitución hacia atrás.
+
+El coeficiente por el que dividimos en cada etapa se llama \textit{pivote}. Si es nulo y hay un coeficiente no nulo debajo, podemos intercambiar filas. En el \textit{pivoteo parcial} elegimos, entre las filas disponibles, el coeficiente de mayor valor absoluto de la columna. Esto evita utilizar un pivote pequeño en relación con los otros candidatos. En aritmética exacta, la eliminación resuelve un sistema invertible en un número finito de pasos. En una computadora, las operaciones pueden introducir errores de redondeo.
+
+\section{Condicionamiento}
+
+\begin{example}
+  Consideremos los dos sistemas de la presentación de la cátedra. A la izquierda está el sistema (a) y a la derecha el sistema (b):
+  \[
+    \left\{\begin{aligned}
+      0.729x+0.810y+0.900z&=0.6867\\
+      x+y+z&=0.8338\\
+      1.331x+1.210y+1.100z&=1
+    \end{aligned}\right.
+    \quad
+    \left\{\begin{aligned}
+      x+y-z&=6.5\\
+      6.875x+2.25y+4z&=1.6875\\
+      -2.5x-3y+2z&=1.75
+    \end{aligned}\right.
+  \]
+
+  Resolvemos cada sistema con los datos dados y volvemos a resolverlo después de redondear todos sus datos a dos decimales. Los resultados, redondeados aquí a cuatro decimales, son:
+  \[
+    \setlength{\arraycolsep}{3pt}
+    \begin{array}{c|rrr|rrr}
+      &\multicolumn{3}{c|}{\text{Sistema (a)}}&\multicolumn{3}{c}{\text{Sistema (b)}}\\
+      &x&y&z&x&y&z\\ \hline
+      \text{Originales}&0.2245&0.2814&0.3279&15.4677&-22.4839&-13.5161\\
+      \text{Redondeados}&0.7800&-0.8400&0.8900&15.4581&-22.4790&-13.5210
+    \end{array}
+  \]
+
+  En el sistema (a), hasta cambia el signo de \(y\). En el sistema (b), las soluciones apenas cambian en relación con su magnitud. En cada caso hemos resuelto dos sistemas distintos: la diferencia revela cómo responde el problema a una modificación de sus datos.
+\end{example}
+
+El \textit{condicionamiento} describe la sensibilidad de la solución ante perturbaciones de los datos. La \textit{estabilidad numérica} describe cómo afectan los errores de cálculo al resultado de un algoritmo. Incluso si resolvemos exactamente el sistema con datos redondeados, su solución puede diferir mucho de la correspondiente a los datos originales.
+
+\subsection{Normas y número de condición}
+
+Usaremos la norma infinito para los vectores. En las matrices, la norma infinito toma la mayor suma de valores absolutos por fila. La norma uno toma la mayor suma por columna:
+\begin{gather*}
+  \lVert\vec{v}\rVert_\infty=\max_i\lvert v_i\rvert,\\
+  \lVert A\rVert_\infty=\max_i\sum_j\lvert a_{ij}\rvert,\qquad
+  \lVert A\rVert_1=\max_j\sum_i\lvert a_{ij}\rvert.
+\end{gather*}
+La desigualdad triangular aplicada a la fila \(i\) y el máximo sobre todas las filas dan:
+\begin{gather*}
+  \lvert(A\vec{v})_i\rvert\leqslant
+  \left(\sum_j\lvert a_{ij}\rvert\right)\lVert\vec{v}\rVert_\infty,\\
+  \lVert A\vec{v}\rVert_\infty\leqslant\lVert A\rVert_\infty\lVert\vec{v}\rVert_\infty.
+\end{gather*}
+
+\begin{definition}[Número de condición]
+  Si \(A\) es invertible, su número de condición en una norma matricial inducida es:
+  \[
+    \boxed{\kappa(A)=\lVert A\rVert\,\lVert A^{-1}\rVert}.
+  \]
+  Debe usarse la misma norma en ambos factores. El número de condición es al menos uno. Cuanto mayor es, mayor puede ser la amplificación relativa de una perturbación.
+\end{definition}
+
+Veamos qué significa esta última afirmación cuando sólo cambia el término independiente. Si \(\vec{b}\) se modifica en \(\delta\vec{b}\) y la solución cambia en \(\delta\vec{x}\), entonces:
+\begin{gather*}
+  A(\vec{x}+\delta\vec{x})=\vec{b}+\delta\vec{b},\\
+  A\delta\vec{x}=\delta\vec{b},\\
+  \lVert\delta\vec{x}\rVert\leqslant\lVert A^{-1}\rVert\,\lVert\delta\vec{b}\rVert.
+\end{gather*}
+Como \(\lVert\vec{b}\rVert\leqslant\lVert A\rVert\,\lVert\vec{x}\rVert\), para \(\vec{b}\neq\vec{0}\) obtenemos:
+\[
+  \boxed{\frac{\lVert\delta\vec{x}\rVert}{\lVert\vec{x}\rVert}
+  \leqslant \kappa(A)\frac{\lVert\delta\vec{b}\rVert}{\lVert\vec{b}\rVert}}.
+\]
+Esta es una cota. La amplificación efectiva depende de la perturbación concreta. Si también cambia \(A\), el sistema perturbado satisface \((A+\delta A)\delta\vec{x}=\delta\vec{b}-\delta A\vec{x}\). Aparece así una segunda fuente de perturbación y debemos controlar también el efecto de \(\delta A\).
+
+En los sistemas del ejemplo, \(\kappa_\infty(A)\approx1467.43\) para (a) y \(\kappa_\infty(A)\approx59.49\) para (b). Esto indica que (a) es más sensible en esta norma. La comparación de las soluciones redondeadas ilustra esa diferencia para una perturbación concreta de \(A\) y \(\vec{b}\).
+
+\section{Métodos iterativos}
+
+Partimos de un vector inicial \(\vec{x}^{(0)}\) y aplicamos una regla para construir \(\vec{x}^{(1)},\vec{x}^{(2)},\ldots\). El superíndice entre paréntesis indica el número de iteración. Si la sucesión converge a la solución, podremos usar una de sus iteraciones como aproximación.
+
+Para construir la regla, suponemos que \(a_{ii}\neq0\) para toda fila y despejamos \(x_i\) de la ecuación \(i\):
+\[
+  x_i=\frac{1}{a_{ii}}\left(b_i-\sum_{j\neq i}a_{ij}x_j\right),\qquad i=1,\ldots,n.
+\]
+Jacobi y Gauss--Seidel emplean los mismos despejes. Lo que cambia es de qué iteración toman los valores del miembro derecho.
+
+\subsection{Método de Jacobi}
+
+En Jacobi, todas las componentes nuevas se calculan a partir del vector anterior:
+\[
+  \boxed{x_i^{(k+1)}=\frac{1}{a_{ii}}
+    \left(b_i-\sum_{j\neq i}a_{ij}x_j^{(k)}\right)}.
+\]
+Por ejemplo, aunque ya hayamos calculado \(x_1^{(k+1)}\), al calcular \(x_2^{(k+1)}\) seguimos usando \(x_1^{(k)}\).
+
+\subsection{Método de Gauss--Seidel}
+
+En Gauss--Seidel recorremos las ecuaciones en orden y reutilizamos cada componente apenas la calculamos. Para la fila \(i\), las componentes anteriores a \(i\) ya se actualizaron y las posteriores todavía pertenecen a la iteración previa:
+\[
+  \boxed{x_i^{(k+1)}=\frac{1}{a_{ii}}
+  \left(b_i-\sum_{j<i}a_{ij}x_j^{(k+1)}-\sum_{j>i}a_{ij}x_j^{(k)}\right)}.
+\]
+
+\begin{example}
+  Apliquemos ambos métodos al mismo sistema para ver cómo cambia el cálculo:
+  \[
+    \left\{\begin{aligned}
+      3x-y+z&=-1\\
+      -x+4y-z&=0\\
+      x+2y-5z&=4
+    \end{aligned}\right.
+    \quad\Longleftrightarrow\quad
+    \left\{\begin{aligned}
+      x&=(-1+y-z)/3\\
+      y&=(x+z)/4\\
+      z&=(x+2y-4)/5.
+    \end{aligned}\right.
+  \]
+  Tomamos \(\vec{x}^{(0)}=(0,0,0)^{\mathsf T}\). En Jacobi, sustituimos ceros en los tres despejes. La primera iteración da \((-1/3,0,-4/5)^{\mathsf T}\). Para la segunda, usamos ese vector completo y obtenemos:
+  \begin{gather*}
+    x^{(2)}=\frac{-1+0+4/5}{3}=-\frac{1}{15},\qquad
+    y^{(2)}=\frac{-1/3-4/5}{4}=-\frac{17}{60},\\
+    z^{(2)}=\frac{-1/3+2(0)-4}{5}=-\frac{13}{15}.
+  \end{gather*}
+
+  En Gauss--Seidel, el cálculo de \(x^{(1)}\) coincide con el de Jacobi porque ambos métodos parten del mismo vector. Para \(y^{(1)}\), en cambio, ya usamos \(x^{(1)}\). Para \(z^{(1)}\) usamos las dos componentes nuevas:
+  \begin{gather*}
+    x^{(1)}=-\frac{1}{3},\\
+    y^{(1)}=\frac{-1/3+0}{4}=-\frac{1}{12},\\
+    z^{(1)}=\frac{-1/3+2(-1/12)-4}{5}=-\frac{9}{10}.
+  \end{gather*}
+
+  La siguiente tabla compara las aproximaciones. La solución exacta, que podemos comprobar por sustitución, es \((-1/9,-7/27,-25/27)^{\mathsf T}\).
+  \[
+    \setlength{\arraycolsep}{3pt}
+    \begin{array}{c|rrr|rrr}
+      &\multicolumn{3}{c|}{\text{Jacobi}}&\multicolumn{3}{c}{\text{Gauss--Seidel}}\\
+      k&x^{(k)}&y^{(k)}&z^{(k)}&x^{(k)}&y^{(k)}&z^{(k)}\\ \hline
+      1&-0.33333&0.00000&-0.80000&-0.33333&-0.08333&-0.90000\\
+      2&-0.06667&-0.28333&-0.86667&-0.06111&-0.24028&-0.90833\\
+      3&-0.13889&-0.23333&-0.92667&-0.11065&-0.25475&-0.92403\\
+      6&-0.10961&-0.26052&-0.92535&-0.11109&-0.25924&-0.92591
+    \end{array}
+  \]
+\end{example}
+
+\section{Convergencia y criterios de parada}
+
+\subsection{Dominancia diagonal estricta}
+
+Que podamos calcular la próxima iteración no garantiza que la sucesión se acerque a la solución. Una condición suficiente para que Jacobi y Gauss--Seidel converjan desde cualquier vector inicial es que \(A\) sea \textit{estrictamente dominante por filas}:
+\[
+  \boxed{\lvert a_{ii}\rvert>\sum_{j\neq i}\lvert a_{ij}\rvert
+    \qquad\text{para todo }i}.
+\]
+Comparamos el valor absoluto del elemento diagonal con la suma de los valores absolutos de los demás elementos de su fila. En el ejemplo anterior se cumple \(3>2\), \(4>2\) y \(5>3\). Si el criterio falla, esta prueba no decide si el método converge. La desigualdad no estricta por sí sola tampoco garantiza la convergencia.
+
+Podemos entender el criterio observando qué pasa con el error \(\vec{e}^{(k)}=\vec{x}-\vec{x}^{(k)}\). Definimos:
+\[
+  c=\max_i\frac{\sum_{j\neq i}\lvert a_{ij}\rvert}{\lvert a_{ii}\rvert}.
+\]
+La dominancia estricta garantiza \(c<1\). También asegura que \(A\) sea invertible: si \(A\vec{v}=\vec{0}\) y alguna componente \(v_i\) alcanza una magnitud máxima positiva, la ecuación de esa fila implica \(\lvert v_i\rvert\leqslant c\lVert\vec{v}\rVert_\infty<\lvert v_i\rvert\), una contradicción.
+
+En Jacobi, al restar el despeje de la iteración al correspondiente despeje exacto, obtenemos:
+\begin{gather*}
+  e_i^{(k+1)}=-\frac{1}{a_{ii}}\sum_{j\neq i}a_{ij}e_j^{(k)},\\
+  \lvert e_i^{(k+1)}\rvert\leqslant
+  \frac{\sum_{j\neq i}\lvert a_{ij}\rvert}{\lvert a_{ii}\rvert}\,
+  \lVert\vec{e}^{(k)}\rVert_\infty,\\
+  \lVert\vec{e}^{(k+1)}\rVert_\infty\leqslant c\lVert\vec{e}^{(k)}\rVert_\infty.
+\end{gather*}
+En Gauss--Seidel, razonamos en el orden en que se actualizan las componentes. El primer error nuevo queda acotado por \(c\lVert\vec{e}^{(k)}\rVert_\infty\). Cada componente posterior combina errores viejos con errores recién calculados, todos de magnitud a lo sumo \(\lVert\vec{e}^{(k)}\rVert_\infty\). Por lo tanto, la misma cota se aplica a cada componente nueva. Al repetir la desigualdad, en ambos métodos el error queda acotado por \(c^k\lVert\vec{e}^{(0)}\rVert_\infty\), que tiende a cero.
+
+A veces basta reordenar las ecuaciones para que aparezca la dominancia. Por ejemplo, en el sistema de la presentación con filas \((1,8,1)\), \((1,1,7)\) y \((9,1,1)\), colocamos primero la tercera fila, luego la primera y finalmente la segunda. También reordenamos los términos independientes. La diagonal queda formada por \(9,8,7\) y cada suma fuera de la diagonal vale \(2\).
+
+\subsection{Diferencia entre iteraciones y residuo}
+
+Una forma práctica de controlar el proceso consiste en medir cuánto cambió el vector en el último paso:
+\[
+  d_k=\lVert\vec{x}^{(k)}-\vec{x}^{(k-1)}\rVert_\infty
+  =\max_i\lvert x_i^{(k)}-x_i^{(k-1)}\rvert.
+\]
+Podemos detenernos cuando \(d_k\) sea menor que una tolerancia elegida y fijar además un número máximo de iteraciones. Esta diferencia compara dos aproximaciones. Para usarla como garantía sobre la distancia a la solución necesitamos información adicional sobre la convergencia.
+
+Por ejemplo, bajo dominancia estricta, el razonamiento aplicado a los errores también vale para la diferencia entre dos iteraciones sucesivas, de modo que \(d_{k+1}\leqslant c\,d_k\) en aritmética exacta. Al sumar las diferencias desde la iteración \(k\) hasta la solución obtenemos la cota:
+\[
+  \boxed{\lVert\vec{x}-\vec{x}^{(k)}\rVert_\infty
+  \leqslant\sum_{j=1}^{\infty}d_{k+j}
+  \leqslant\frac{c}{1-c}\,d_k}.
+\]
+En el ejemplo, \(c=2/3\). Para Jacobi, \(d_2\approx0.28333\), lo que da una cota del error de aproximadamente \(0.56667\). El criterio permite así distinguir la tolerancia aplicada al cambio entre pasos de la tolerancia que deseamos para el error de la solución.
+
+Otra comprobación consiste en sustituir la aproximación en el sistema. Para un vector calculado \(\vec{X}\), definimos el \textit{residuo} como \(\vec{r}=\vec{b}-A\vec{X}\). El residuo mide cuánto falta para satisfacer las ecuaciones. Como \(A(\vec{x}-\vec{X})=\vec{r}\), se deduce que:
+\[
+  \lVert\vec{x}-\vec{X}\rVert_\infty
+  \leqslant\lVert A^{-1}\rVert_\infty\lVert\vec{r}\rVert_\infty.
+\]
+Esto vuelve a conectar con el condicionamiento: el significado de un residuo pequeño depende de cuánto puede amplificarlo \(A^{-1}\).
+
+\section{Resumen}
+
+\begin{summary}[title=Sistema y condicionamiento]
+En \(A\vec{x}=\vec{b}\), la solución es única si \(A\) es cuadrada e invertible. Gauss lleva el sistema a forma triangular. El número de condición \(\kappa(A)=\lVert A\rVert\lVert A^{-1}\rVert\) mide la posible amplificación de perturbaciones en los datos.
+\end{summary}
+
+\begin{summary}[title=Jacobi y Gauss--Seidel]
+Jacobi calcula cada componente con los valores de la iteración anterior. Gauss--Seidel reutiliza las componentes ya actualizadas. La dominancia diagonal estricta por filas garantiza la convergencia de ambos métodos.
+\end{summary}
+
+\begin{summary}[title=Control de la aproximación]
+La diferencia entre iteraciones mide el cambio del vector. El residuo \(\vec{b}-A\vec{X}\) mide cuánto falta para satisfacer las ecuaciones. Bajo las hipótesis de la sección anterior, ambos pueden utilizarse para obtener cotas del error.
+\end{summary}
